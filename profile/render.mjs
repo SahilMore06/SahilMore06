@@ -14,7 +14,7 @@ const CARDS_DIR = path.join(ROOT, 'profile', 'cards');
 const README_PATH = path.join(ROOT, 'README.md');
 const FONT_DIR = path.join(ROOT, 'node_modules', '@fontsource', 'jetbrains-mono', 'files');
 
-// 5x7 pixel font glyphs (5 columns wide, 7 rows tall)
+// 5x7 pixel font bitmaps
 const PIXEL_FONT = {
   A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
   B: ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
@@ -25,7 +25,7 @@ const PIXEL_FONT = {
   G: ['01110', '10001', '10000', '10111', '10001', '10001', '01111'],
   H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
   I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
-  J: ['00111', '00010', '00010', '00010', '10010', '10010', '01100'],
+  J: ['00111', '00010', '00010', '00010', '00010', '10010', '01100'],
   K: ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
   L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
   M: ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
@@ -62,12 +62,11 @@ for (const val of Object.values(simpleIcons)) {
   }
 }
 
-// Fallback crisp line icons for non-brand glyphs (globe, mail, sparkles, repo)
+// Clean minimalist geometric stroke icons
 const CUSTOM_LINE_ICONS = {
-  globe: `<circle cx="12" cy="12" r="9.5" fill="none" stroke="CURRENT" stroke-width="1.8"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 5.8 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.8-4-9.5s1.4-6.9 4-9.5z" fill="none" stroke="CURRENT" stroke-width="1.8" stroke-linecap="round"/>`,
-  mail: `<rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="CURRENT" stroke-width="1.8"/><path d="M3.5 6l8.5 6.5L20.5 6" fill="none" stroke="CURRENT" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
-  sparkles: `<path d="M12 2.5l2.2 5.8 5.8 2.2-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.2z" fill="none" stroke="CURRENT" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z" fill="CURRENT"/>`,
-  repo: `<path d="M4 3.5A1.5 1.5 0 0 1 5.5 2h12A1.5 1.5 0 0 1 19 3.5v15a1.5 1.5 0 0 1-1.5 1.5H6a2 2 0 0 0-2 2V3.5z" fill="none" stroke="CURRENT" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 18a2 2 0 0 1 2-2h13" fill="none" stroke="CURRENT" stroke-width="1.8"/>`,
+  globe: `<circle cx="12" cy="12" r="9" fill="none" stroke="CURRENT" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z" fill="none" stroke="CURRENT" stroke-width="1.6"/>`,
+  mail: `<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="CURRENT" stroke-width="1.6"/><path d="M4 6.5l8 6 8-6" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  pulse: `<path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="CURRENT" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`,
 };
 
 const FONT_BUFFERS = {};
@@ -77,8 +76,8 @@ async function loadFontBuffers() {
   FONT_BUFFERS[400] = await fs.readFile(
     path.join(FONT_DIR, 'jetbrains-mono-latin-400-normal.woff2')
   );
-  FONT_BUFFERS[700] = await fs.readFile(
-    path.join(FONT_DIR, 'jetbrains-mono-latin-700-normal.woff2')
+  FONT_BUFFERS[600] = await fs.readFile(
+    path.join(FONT_DIR, 'jetbrains-mono-latin-600-normal.woff2')
   );
 }
 
@@ -90,7 +89,7 @@ async function getEmbeddedFontCss(regularText, boldText) {
   const rules = [];
   for (const [weight, chars] of [
     [400, regChars],
-    [700, boldChars],
+    [600, boldChars],
   ]) {
     if (!chars.trim()) continue;
     const key = `${weight}:${chars}`;
@@ -175,7 +174,7 @@ function renderIcon(slug, x, y, size, mode, theme, overrideColor = null) {
     return `<g transform="translate(${x},${y}) scale(${scale})"><path d="${si.path}" fill="${color}"/></g>`;
   }
   const lineIcon = CUSTOM_LINE_ICONS[slug] || CUSTOM_LINE_ICONS.globe;
-  const color = overrideColor || theme.accent;
+  const color = overrideColor || theme.text;
   const scale = (size / 24).toFixed(4);
   return `<g transform="translate(${x},${y}) scale(${scale})">${lineIcon.replaceAll('CURRENT', color)}</g>`;
 }
@@ -232,14 +231,7 @@ function buildSampleData(username) {
   return {
     isSample: true,
     username,
-    stats: {
-      commits: 420,
-      pullRequests: 18,
-      issues: 9,
-      stars: 24,
-      repos: 12,
-      followers: 15,
-    },
+    stats: { commits: 420, pullRequests: 18, issues: 9, stars: 24, repos: 12, followers: 15 },
     contributions: {
       total,
       weeks,
@@ -258,23 +250,23 @@ function buildSampleData(username) {
       },
     },
     languages: [
-      { name: 'Python', color: '#3572A5', percent: 35 },
-      { name: 'TypeScript', color: '#3178C6', percent: 25 },
-      { name: 'JavaScript', color: '#F1E05A', percent: 20 },
-      { name: 'Dart', color: '#00B4AB', percent: 12 },
-      { name: 'C++', color: '#F34B7D', percent: 5 },
-      { name: 'Shell', color: '#89E051', percent: 3 },
+      { name: 'Python', percent: 35 },
+      { name: 'TypeScript', percent: 25 },
+      { name: 'JavaScript', percent: 20 },
+      { name: 'Dart', percent: 12 },
+      { name: 'C++', percent: 5 },
+      { name: 'Shell', percent: 3 },
     ],
   };
 }
 
 /**
- * Extract 40x40 portrait luminance grid (0 = empty background, 1..7 = tone level 1..7 dark->bright).
+ * Extract 40x40 portrait grid with smooth pre-blur, clean portrait silhouette, and orphan pixel cleanup.
  */
 async function buildAvatarGrid(config) {
   const avatarPath = path.join(ROOT, config.avatar.path);
   const meta = await sharp(avatarPath).metadata();
-  const crop = config.avatar.crop || { left: 0.12, top: 0.0, width: 0.62, height: 0.62 };
+  const crop = config.avatar.crop || { left: 0.17, top: 0.0, width: 0.52, height: 0.52 };
 
   const extractOpts = {
     left: Math.max(0, Math.round((meta.width || 460) * crop.left)),
@@ -283,9 +275,10 @@ async function buildAvatarGrid(config) {
     height: Math.min(meta.height || 460, Math.round((meta.height || 460) * crop.height)),
   };
 
-  // Keep RGB too so we can gently isolate the plain warm background wall in outer corners
+  // Smooth gently before downsampling so 40x40 halftone reads like crisp pixel art, not jagged noise
   const { data, info } = await sharp(avatarPath)
     .extract(extractOpts)
+    .blur(1.2)
     .resize(40, 40, { fit: 'cover', kernel: 'lanczos3' })
     .removeAlpha()
     .raw()
@@ -293,8 +286,8 @@ async function buildAvatarGrid(config) {
 
   const W = info.width;
   const H = info.height;
-  const maskCenter = config.avatar.maskCenter || { x: 0.5, y: 0.48 };
-  const maskRadius = config.avatar.maskRadius || { rx: 0.47, ry: 0.50 };
+  const maskCenter = config.avatar.maskCenter || { x: 0.50, y: 0.49 };
+  const maskRadius = config.avatar.maskRadius || { rx: 0.43, ry: 0.49 };
 
   const rawLum = new Float32Array(W * H);
   const fgMask = new Uint8Array(W * H);
@@ -308,37 +301,55 @@ async function buildAvatarGrid(config) {
       const lum = 0.299 * r + 0.587 * g + 0.114 * b;
       rawLum[y * W + x] = lum;
 
-      // Normalized elliptical distance from head/shoulders center
       const nx = (x / (W - 1) - maskCenter.x) / maskRadius.rx;
       const ny = (y / (H - 1) - maskCenter.y) / maskRadius.ry;
-      // Allow shoulders to flare slightly wider near the bottom
-      const shoulderFlare = y > H * 0.72 ? 0.12 * ((y - H * 0.72) / (H * 0.28)) : 0;
-      const dist = Math.hypot(nx / (1 + shoulderFlare), ny);
+      const dist = Math.hypot(nx, ny);
 
-      // Detect warm pale background wall around the portrait margins (excluding central face/skin)
+      // Remove warm beige wall & edge clutter outside head silhouette
       const isWarmWall =
-        lum > 135 &&
-        r > g - 8 &&
-        g > b + 10 &&
-        Math.abs(r - g) < 46 &&
-        dist > 0.52 &&
-        (x < W * 0.24 || x > W * 0.80 || y < H * 0.26);
+        lum > 125 &&
+        r > g - 6 &&
+        g > b + 8 &&
+        Math.abs(r - g) < 48 &&
+        (dist > 0.54 || x < W * 0.20 || x > W * 0.82);
 
-      // Also trim corner clutter outside the portrait silhouette
-      const outsideSilhouette = dist > 0.98 || (y < H * 0.35 && dist > 0.88 && lum > 110);
+      const outsideSilhouette = dist > 0.96 || (y < H * 0.34 && dist > 0.86 && lum > 105);
 
       fgMask[y * W + x] = !isWarmWall && !outsideSilhouette ? 1 : 0;
     }
   }
 
-  // Compute percentile contrast stretch over foreground pixels only
+  // Morphological cleanup: remove isolated stray pixels with < 3 foreground neighbors
+  const cleaned = new Uint8Array(fgMask);
+  for (let pass = 0; pass < 2; pass++) {
+    const src = pass === 0 ? fgMask : new Uint8Array(cleaned);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        let neighbors = 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            if (dx === 0 && dy === 0) continue;
+            const yy = y + dy;
+            const xx = x + dx;
+            if (yy >= 0 && yy < H && xx >= 0 && xx < W && src[yy * W + xx]) {
+              neighbors += 1;
+            }
+          }
+        }
+        if (src[y * W + x] && neighbors < 3) cleaned[y * W + x] = 0;
+        if (!src[y * W + x] && neighbors >= 6) cleaned[y * W + x] = 1;
+      }
+    }
+  }
+
+  // Compute percentile tonal stretch over foreground pixels
   const fgValues = [];
   for (let i = 0; i < W * H; i++) {
-    if (fgMask[i]) fgValues.push(rawLum[i]);
+    if (cleaned[i]) fgValues.push(rawLum[i]);
   }
   fgValues.sort((a, b) => a - b);
-  const pLow = fgValues[Math.floor(fgValues.length * 0.03)] ?? 15;
-  const pHigh = fgValues[Math.floor(fgValues.length * 0.96)] ?? 235;
+  const pLow = fgValues[Math.floor(fgValues.length * 0.04)] ?? 18;
+  const pHigh = fgValues[Math.floor(fgValues.length * 0.96)] ?? 232;
   const span = Math.max(1, pHigh - pLow);
 
   const grid = [];
@@ -346,13 +357,11 @@ async function buildAvatarGrid(config) {
     const row = [];
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
-      if (!fgMask[i]) {
-        row.push(0); // empty background square
+      if (!cleaned[i]) {
+        row.push(0);
       } else {
         const norm = Math.max(0, Math.min(1, (rawLum[i] - pLow) / span));
-        // Slight S-curve contrast boost so sunglasses, hair, skin, and smile separate sharply
-        const curved = Math.pow(norm, 0.92);
-        // 1 = darkest foreground, 7 = brightest foreground
+        const curved = Math.pow(norm, 0.96);
         const level = Math.max(1, Math.min(7, Math.floor(curved * 6.999) + 1));
         row.push(level);
       }
@@ -362,18 +371,15 @@ async function buildAvatarGrid(config) {
   return grid;
 }
 
-function cardHeaderMarkup(theme, title, subtitle, x = 40, y = 42, sampleBadge = false, width = 1280) {
+function cardHeaderMarkup(theme, title, subtitle, x = 36, y = 38, sampleBadge = false, width = 1280) {
   const parts = [
-    `<rect x="${x}" y="${y - 10}" width="9" height="9" rx="2" fill="${theme.accent}"/>`,
-    `<text x="${x + 18}" y="${y}" font-size="16" font-weight="700" fill="${theme.text}">${esc(title)}</text>`,
-    `<text x="${x + 18 + title.length * 10.5 + 14}" y="${y}" font-size="13" font-weight="400" fill="${theme.muted}">${esc(subtitle)}</text>`,
+    `<rect x="${x}" y="${y - 9}" width="7" height="7" rx="1.6" fill="${theme.accent}"/>`,
+    `<text x="${x + 15}" y="${y}" font-size="14" font-weight="600" fill="${theme.text}">${esc(title)}</text>`,
+    `<text x="${x + 15 + title.length * 9 + 14}" y="${y}" font-size="12" font-weight="400" fill="${theme.muted}">${esc(subtitle)}</text>`,
   ];
   if (sampleBadge) {
-    const bw = 96;
-    const bx = width - 40 - bw;
     parts.push(
-      `<rect x="${bx}" y="${y - 16}" width="${bw}" height="22" rx="6" fill="${theme.tileBg}" stroke="${theme.tileBorder}" stroke-width="1"/>`,
-      `<text x="${bx + bw / 2}" y="${y - 1}" text-anchor="middle" font-size="10.5" font-weight="400" fill="${theme.muted}">Sample data</text>`
+      `<text x="${width - 36}" y="${y}" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">Sample data</text>`
     );
   }
   return parts.join('\n  ');
@@ -390,7 +396,7 @@ function wrapSvg({ width, height, theme, fontCss, styleCss, body, title }) {
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="16" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1.5"/>
+  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="12" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1"/>
   ${body}
 </svg>
 `;
@@ -405,8 +411,8 @@ async function renderHeader(config, mode, avatarGrid) {
   const H = 420;
   const cycle = 13;
 
-  // Left: 40x40 portrait grid (x=40, y=30, pitch=9, rect=7.5)
-  const pX = 40;
+  // Left: 40x40 portrait grid (x=36, y=30, pitch=9, size=7.6)
+  const pX = 36;
   const pY = 30;
   const pPitch = 9;
   const pSize = 7.6;
@@ -419,10 +425,8 @@ async function renderHeader(config, mode, avatarGrid) {
       if (level === 0) {
         color = theme.portrait[0];
       } else if (mode === 'light') {
-        // Flip shade direction in light mode: dark image pixels -> deepest crimson (index 7)
         color = theme.portrait[8 - level];
       } else {
-        // Dark mode: bright face highlights -> glowing crimson (index 7)
         color = theme.portrait[level];
       }
       const x = (pX + c * pPitch).toFixed(1);
@@ -440,7 +444,7 @@ async function renderHeader(config, mode, avatarGrid) {
     }
   }
 
-  // Right: 5x7 pixel-font name on a contribution graph grid
+  // Right: 5x7 pixel-font name on a 33x11 contribution grid
   const nameStr = (config.displayName || config.username).toUpperCase().slice(0, 8);
   const glyphs = [...nameStr].map((ch) => PIXEL_FONT[ch] || PIXEL_FONT[' ']);
   const textCols = glyphs.length * 5 + Math.max(0, glyphs.length - 1);
@@ -449,10 +453,10 @@ async function renderHeader(config, mode, avatarGrid) {
   const rows = 11;
   const padY = 2;
 
-  const gridWidth = 794;
-  const pitch = Math.floor(gridWidth / cols);
-  const sqSize = pitch - 4;
-  const gX = 442;
+  const gridWidth = 804;
+  const pitch = Math.floor(gridWidth / cols); // 24
+  const sqSize = pitch - 4; // 20
+  const gX = 436;
   const gY = 32;
 
   const letterSet = new Set();
@@ -475,78 +479,70 @@ async function renderHeader(config, mode, avatarGrid) {
       const x = gX + c * pitch;
       const y = gY + r * pitch;
       const isLetter = letterSet.has(`${r},${c}`);
-      const rndLevel = rand() < 0.42 ? 0 : rand() < 0.72 ? 1 : rand() < 0.9 ? 2 : 3;
+      const rndLevel = rand() < 0.44 ? 0 : rand() < 0.74 ? 1 : rand() < 0.91 ? 2 : 3;
 
       if (isLetter) {
-        // Resting state is lit accent red; starts as random graph then lights up left-to-right + sweep
         const bucket = Math.min(15, Math.floor((c / cols) * 16));
-        const sweepColor = mode === 'dark' ? '#FF7578' : '#FF5A5E';
-        const litColor = mode === 'dark' ? '#EC181F' : theme.squares[3];
+        const sweepColor = mode === 'dark' ? '#FF6B6E' : '#F4484D';
+        const litColor = mode === 'dark' ? '#E5161D' : theme.squares[3];
         nameRects.push(
-          `<rect class="nl nl${bucket}" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.8" fill="${litColor}" style="--r:${theme.squares[rndLevel]};--lit:${litColor};--sw:${sweepColor}"/>`
+          `<rect class="nl nl${bucket}" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.4" fill="${litColor}" style="--r:${theme.squares[rndLevel]};--lit:${litColor};--sw:${sweepColor}"/>`
         );
       } else {
         const bgColor = theme.squares[0];
         if (rndLevel === 0) {
           nameRects.push(
-            `<rect x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.8" fill="${bgColor}"/>`
+            `<rect x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.4" fill="${bgColor}"/>`
           );
         } else {
           const bucket = Math.min(11, Math.floor((c / cols) * 12));
           nameRects.push(
-            `<rect class="nb nb${bucket}" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.8" fill="${bgColor}" style="--r:${theme.squares[rndLevel]};--empty:${bgColor}"/>`
+            `<rect class="nb nb${bucket}" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.4" fill="${bgColor}" style="--r:${theme.squares[rndLevel]};--empty:${bgColor}"/>`
           );
         }
       }
     }
   }
 
-  // Generate staggered keyframes for portrait waves, letter reveal + soft light sweep, and random bg fade
   const styleParts = [
-    `.p { transform-box: fill-box; transform-origin: center; }`,
     `@keyframes popPortrait {
-      0%, 4% { opacity: 0.08; transform: scale(0.35); }
-      14%, 87% { opacity: 1; transform: scale(1); }
-      95%, 100% { opacity: 0.08; transform: scale(0.35); }
+      0%, 4% { opacity: 0.06; }
+      14%, 88% { opacity: 1; }
+      96%, 100% { opacity: 0.06; }
     }`,
     `@keyframes nameLit {
-      0%, 10% { fill: var(--r); transform: scale(0.92); }
-      18%, 48% { fill: var(--lit); transform: scale(1); }
-      55% { fill: var(--sw); transform: scale(1.06); }
-      62%, 87% { fill: var(--lit); transform: scale(1); }
-      95%, 100% { fill: var(--r); transform: scale(0.92); }
+      0%, 10% { fill: var(--r); }
+      19%, 49% { fill: var(--lit); }
+      55% { fill: var(--sw); }
+      61%, 88% { fill: var(--lit); }
+      96%, 100% { fill: var(--r); }
     }`,
     `@keyframes bgGraph {
       0%, 10% { fill: var(--r); }
-      19%, 87% { fill: var(--empty); }
-      95%, 100% { fill: var(--r); }
+      19%, 88% { fill: var(--empty); }
+      96%, 100% { fill: var(--r); }
     }`,
-    `.nl { transform-box: fill-box; transform-origin: center; }`,
     `@keyframes metaFade {
-      0%, 12% { opacity: 0; transform: translateY(6px); }
-      22%, 88% { opacity: 1; transform: translateY(0); }
-      96%, 100% { opacity: 0; transform: translateY(4px); }
+      0%, 12% { opacity: 0; }
+      22%, 88% { opacity: 1; }
+      96%, 100% { opacity: 0; }
     }`,
     `.meta { animation: metaFade ${cycle}s ease-in-out infinite; }`,
   ];
 
   for (let i = 0; i < 15; i++) {
-    const delay = (i * 0.085).toFixed(2);
-    styleParts.push(`.p${i} { animation: popPortrait ${cycle}s ease-out ${delay}s infinite; }`);
+    styleParts.push(`.p${i} { animation: popPortrait ${cycle}s ease-out ${(i * 0.08).toFixed(2)}s infinite; }`);
   }
   for (let i = 0; i < 16; i++) {
-    const delay = (i * 0.075).toFixed(2);
-    styleParts.push(`.nl${i} { animation: nameLit ${cycle}s ease-in-out ${delay}s infinite; }`);
+    styleParts.push(`.nl${i} { animation: nameLit ${cycle}s ease-in-out ${(i * 0.075).toFixed(2)}s infinite; }`);
   }
   for (let i = 0; i < 12; i++) {
-    const delay = (i * 0.06).toFixed(2);
-    styleParts.push(`.nb${i} { animation: bgGraph ${cycle}s ease-in-out ${delay}s infinite; }`);
+    styleParts.push(`.nb${i} { animation: bgGraph ${cycle}s ease-in-out ${(i * 0.06).toFixed(2)}s infinite; }`);
   }
 
   const textY = gY + rows * pitch + 42;
   const roleText = config.role;
   const locText = config.location;
-
   const fontCss = await getEmbeddedFontCss(locText, roleText);
 
   const body = `
@@ -557,9 +553,9 @@ async function renderHeader(config, mode, avatarGrid) {
     ${nameRects.join('\n    ')}
   </g>
   <g class="meta">
-    <text x="${gX}" y="${textY}" font-size="21" font-weight="700" fill="${theme.text}">${esc(roleText)}</text>
-    <rect x="${gX}" y="${textY + 21}" width="8" height="8" rx="2" fill="${theme.accent}"/>
-    <text x="${gX + 16}" y="${textY + 30}" font-size="15" font-weight="400" fill="${theme.muted}">${esc(locText)}</text>
+    <text x="${gX}" y="${textY}" font-size="16" font-weight="600" fill="${theme.text}">${esc(roleText)}</text>
+    <rect x="${gX}" y="${textY + 17}" width="6.5" height="6.5" rx="1.5" fill="${theme.accent}"/>
+    <text x="${gX + 14}" y="${textY + 24}" font-size="13" font-weight="400" fill="${theme.muted}">${esc(locText)}</text>
   </g>`;
 
   return wrapSvg({
@@ -574,15 +570,15 @@ async function renderHeader(config, mode, avatarGrid) {
 }
 
 // ============================================================================
-// 2. ABOUT CARD (1280 x 328)
+// 2. ABOUT CARD (1280 x 288)
 // ============================================================================
 async function renderAbout(config, mode) {
   const theme = config.themes[mode];
   const W = 1280;
   const items = config.about;
-  const rowH = 38;
-  const startY = 92;
-  const H = startY + items.length * rowH + 22;
+  const rowH = 34;
+  const startY = 82;
+  const H = startY + items.length * rowH + 16;
   const cycle = 12;
 
   const lineTop = startY - 4;
@@ -603,18 +599,18 @@ async function renderAbout(config, mode) {
 
     const isHead = idx === 0;
     const nodeSvg = isHead
-      ? `<circle cx="56" cy="${y - 4}" r="6" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="2.5"/>`
-      : `<rect x="51.5" y="${y - 8.5}" width="9" height="9" rx="2.2" fill="${theme.accent}"/>`;
+      ? `<circle cx="48" cy="${y - 4}" r="4.8" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="2"/>`
+      : `<rect x="44.5" y="${y - 7.5}" width="7" height="7" rx="1.6" fill="${theme.accent}"/>`;
 
     const headTag = isHead
-      ? `<tspan dx="10" fill="${theme.accent}" font-weight="700">(HEAD -&gt; main)</tspan>`
+      ? `<tspan dx="9" fill="${theme.accent}" font-weight="600">(HEAD -&gt; main)</tspan>`
       : '';
 
-    const hashColor = mode === 'dark' ? '#B98784' : '#965A56';
+    const hashColor = mode === 'dark' ? '#9A7975' : '#8E615C';
     return `<g class="row r${idx}">
       ${nodeSvg}
-      <text x="80" y="${y}" font-size="14.5" font-weight="400" fill="${theme.text}"><tspan fill="${hashColor}">${hash}</tspan>${headTag}<tspan dx="12">${esc(item.message)}</tspan></text>
-      <text x="${W - 40}" y="${y}" text-anchor="end" font-size="13.5" font-weight="400" fill="${theme.muted}">${esc(item.date)}</text>
+      <text x="68" y="${y}" font-size="13.5" font-weight="400" fill="${theme.text}"><tspan fill="${hashColor}">${hash}</tspan>${headTag}<tspan dx="11">${esc(item.message)}</tspan></text>
+      <text x="${W - 36}" y="${y}" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(item.date)}</text>
     </g>`;
   });
 
@@ -626,20 +622,19 @@ async function renderAbout(config, mode) {
     }`,
     `.branch { stroke-dasharray: ${lineLen}; stroke-dashoffset: 0; animation: branchDraw ${cycle}s ease-in-out infinite; }`,
     `@keyframes commitIn {
-      0%, 4% { opacity: 0; transform: translateX(-8px); }
+      0%, 4% { opacity: 0; transform: translateX(-5px); }
       14%, 88% { opacity: 1; transform: translateX(0); }
-      95%, 100% { opacity: 0; transform: translateX(-4px); }
+      96%, 100% { opacity: 0; transform: translateX(-3px); }
     }`,
   ];
   for (let i = 0; i < items.length; i++) {
-    const delay = (i * 0.24).toFixed(2);
-    styleParts.push(`.r${i} { animation: commitIn ${cycle}s ease-out ${delay}s infinite; }`);
+    styleParts.push(`.r${i} { animation: commitIn ${cycle}s ease-out ${(i * 0.22).toFixed(2)}s infinite; }`);
   }
 
   const fontCss = await getEmbeddedFontCss(regularChars, boldChars);
   const body = `
   ${cardHeaderMarkup(theme, 'about', 'git log --graph')}
-  <line class="branch" x1="56" y1="${lineTop}" x2="56" y2="${lineBottom}" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round"/>
+  <line class="branch" x1="48" y1="${lineTop}" x2="48" y2="${lineBottom}" stroke="${theme.accent}" stroke-width="1.5" stroke-linecap="round"/>
   ${rowsMarkup.join('\n  ')}`;
 
   return wrapSvg({
@@ -654,7 +649,7 @@ async function renderAbout(config, mode) {
 }
 
 // ============================================================================
-// 3. STACK CARD (1280 x 312)
+// 3. STACK CARD (1280 x 284)
 // ============================================================================
 async function renderStack(config, mode) {
   const theme = config.themes[mode];
@@ -662,13 +657,13 @@ async function renderStack(config, mode) {
   const stack = config.stack.slice(0, 16);
   const cols = 8;
   const rows = Math.ceil(stack.length / cols);
-  const padX = 40;
-  const gapX = 16;
-  const gapY = 16;
-  const tileW = Math.floor((W - padX * 2 - gapX * (cols - 1)) / cols); // 136
-  const tileH = 104;
-  const startY = 74;
-  const H = startY + rows * tileH + (rows - 1) * gapY + 28;
+  const padX = 36;
+  const gapX = 12;
+  const gapY = 12;
+  const tileW = Math.floor((W - padX * 2 - gapX * (cols - 1)) / cols); // 140
+  const tileH = 92;
+  const startY = 66;
+  const H = startY + rows * tileH + (rows - 1) * gapY + 26;
   const cycle = 11.5;
 
   let regularChars = `stack ls ~/stack | wc -l ${stack.length}`;
@@ -681,25 +676,24 @@ async function renderStack(config, mode) {
     const y = startY + r * (tileH + gapY);
     regularChars += item.name;
 
-    const iconSvg = renderIcon(item.icon, x + (tileW - 34) / 2, y + 20, 34, mode, theme);
+    const iconSvg = renderIcon(item.icon, x + (tileW - 28) / 2, y + 18, 28, mode, theme);
     return `<g class="tile t${idx}">
-      <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="12" fill="${theme.tileBg}" stroke="${theme.tileBorder}" stroke-width="1.2"/>
+      <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${theme.tileBg}"/>
       ${iconSvg}
-      <text x="${x + tileW / 2}" y="${y + 82}" text-anchor="middle" font-size="13" font-weight="400" fill="${theme.text}">${esc(item.name)}</text>
+      <text x="${x + tileW / 2}" y="${y + 72}" text-anchor="middle" font-size="12" font-weight="400" fill="${theme.text}">${esc(item.name)}</text>
     </g>`;
   });
 
   const styleParts = [
     `.tile { transform-box: fill-box; transform-origin: center; }`,
     `@keyframes flipTile {
-      0%, 4% { opacity: 0; transform: scaleX(0.05) scaleY(0.92); }
-      14%, 87% { opacity: 1; transform: scaleX(1) scaleY(1); }
-      95%, 100% { opacity: 0; transform: scaleX(0.05) scaleY(0.92); }
+      0%, 4% { opacity: 0; transform: scaleX(0.08); }
+      14%, 88% { opacity: 1; transform: scaleX(1); }
+      96%, 100% { opacity: 0; transform: scaleX(0.08); }
     }`,
   ];
   for (let i = 0; i < stack.length; i++) {
-    const delay = (i * 0.11).toFixed(2);
-    styleParts.push(`.t${i} { animation: flipTile ${cycle}s ease-out ${delay}s infinite; }`);
+    styleParts.push(`.t${i} { animation: flipTile ${cycle}s ease-out ${(i * 0.1).toFixed(2)}s infinite; }`);
   }
 
   const fontCss = await getEmbeddedFontCss(regularChars, boldChars);
@@ -719,12 +713,12 @@ async function renderStack(config, mode) {
 }
 
 // ============================================================================
-// 4. STATS CARD (630 x 356) — Half width
+// 4. STATS CARD (630 x 332) — Half width
 // ============================================================================
 async function renderStats(config, mode, ghData) {
   const theme = config.themes[mode];
   const W = 630;
-  const H = 356;
+  const H = 332;
   const cycle = 11;
   const isSample = Boolean(ghData.isSample);
 
@@ -737,29 +731,28 @@ async function renderStats(config, mode, ghData) {
   ];
 
   const maxBlocks = 10;
-  const blockW = 64;
-  const blockH = 14;
+  const blockW = 46;
+  const blockH = 12;
   const blockGap = 4;
   const pitchY = blockH + blockGap;
-  const baseBottomY = 296;
+  const baseBottomY = 274;
   const colSpacing = 112;
-  const startX = 59;
+  const startX = 91;
 
-  let regularChars = 'stats gh stats --log Sample data';
+  let regularChars = 'stats log scale Sample data';
   let boldChars = 'stats';
 
   const towersMarkup = [];
   const styleParts = [
-    `.blk { transform-box: fill-box; transform-origin: center; }`,
     `@keyframes dropBlock {
-      0%, 5% { opacity: 0; transform: translateY(-28px); }
-      15%, 87% { opacity: 1; transform: translateY(0); }
-      95%, 100% { opacity: 0; transform: translateY(-10px); }
+      0%, 5% { opacity: 0; transform: translateY(-22px); }
+      15%, 88% { opacity: 1; transform: translateY(0); }
+      96%, 100% { opacity: 0; transform: translateY(-8px); }
     }`,
     `@keyframes numPop {
-      0%, 10% { opacity: 0; transform: translateY(6px); }
-      20%, 87% { opacity: 1; transform: translateY(0); }
-      95%, 100% { opacity: 0; transform: translateY(4px); }
+      0%, 10% { opacity: 0; }
+      20%, 88% { opacity: 1; }
+      96%, 100% { opacity: 0; }
     }`,
   ];
 
@@ -777,15 +770,15 @@ async function renderStats(config, mode, ghData) {
         ? 0
         : Math.max(1, Math.min(maxBlocks, Math.round(Math.log10(m.value + 1) * 2.75)));
 
-    // Ghost slots
+    // Subtle recessed slot grid
     for (let b = 0; b < maxBlocks; b++) {
       const y = baseBottomY - (b + 1) * pitchY;
       towersMarkup.push(
-        `<rect x="${bx}" y="${y}" width="${blockW}" height="${blockH}" rx="3.5" fill="${theme.squares[0]}"/>`
+        `<rect x="${bx}" y="${y}" width="${blockW}" height="${blockH}" rx="2.8" fill="${theme.squares[0]}"/>`
       );
     }
 
-    // Active dropping blocks (shade escalates richly to crimson even on shorter towers)
+    // Active dropping blocks
     for (let b = 0; b < count; b++) {
       const y = baseBottomY - (b + 1) * pitchY;
       const shadeIdx =
@@ -794,28 +787,28 @@ async function renderStats(config, mode, ghData) {
           : Math.min(4, Math.max(1, Math.round(1 + (b / (count - 1)) * (count >= 6 ? 3 : 2.3))));
       const color = theme.squares[shadeIdx];
       const cls = `b${animIdx}`;
-      const delay = (colIdx * 0.14 + b * 0.08).toFixed(2);
+      const delay = (colIdx * 0.14 + b * 0.075).toFixed(2);
       styleParts.push(`.${cls} { animation: dropBlock ${cycle}s cubic-bezier(0.22,1,0.36,1) ${delay}s infinite; }`);
       towersMarkup.push(
-        `<rect class="blk ${cls}" x="${bx}" y="${y}" width="${blockW}" height="${blockH}" rx="3.5" fill="${color}"/>`
+        `<rect class="${cls}" x="${bx}" y="${y}" width="${blockW}" height="${blockH}" rx="2.8" fill="${color}"/>`
       );
       animIdx += 1;
     }
 
-    // Number resting cleanly right above the top active block
-    const numY = count === 0 ? baseBottomY - 4 : baseBottomY - count * pitchY - 8;
+    // Clean top-aligned numbers above the 10-slot grid (zero overlap with ghost slots)
+    const numY = baseBottomY - maxBlocks * pitchY - 16;
     const numCls = `n${colIdx}`;
-    const numDelay = (colIdx * 0.14 + count * 0.08 + 0.15).toFixed(2);
+    const numDelay = (colIdx * 0.14 + count * 0.075 + 0.12).toFixed(2);
     styleParts.push(`.${numCls} { animation: numPop ${cycle}s ease-out ${numDelay}s infinite; }`);
     towersMarkup.push(
-      `<text class="${numCls}" x="${cx}" y="${numY}" text-anchor="middle" font-size="15" font-weight="700" fill="${m.value > 0 ? theme.text : theme.muted}">${esc(valStr)}</text>`,
-      `<text x="${cx}" y="${baseBottomY + 24}" text-anchor="middle" font-size="13" font-weight="400" fill="${theme.muted}">${esc(m.label)}</text>`
+      `<text class="${numCls}" x="${cx}" y="${numY}" text-anchor="middle" font-size="15" font-weight="600" fill="${m.value > 0 ? theme.text : theme.muted}">${esc(valStr)}</text>`,
+      `<text x="${cx}" y="${baseBottomY + 24}" text-anchor="middle" font-size="12" font-weight="400" fill="${theme.muted}">${esc(m.label)}</text>`
     );
   });
 
   const fontCss = await getEmbeddedFontCss(regularChars, boldChars);
   const body = `
-  ${cardHeaderMarkup(theme, 'stats', 'log scale', 36, 42, isSample, W)}
+  ${cardHeaderMarkup(theme, 'stats', 'log scale', 36, 38, isSample, W)}
   ${towersMarkup.join('\n  ')}`;
 
   return wrapSvg({
@@ -830,12 +823,12 @@ async function renderStats(config, mode, ghData) {
 }
 
 // ============================================================================
-// 5. LANGUAGES CARD (630 x 356) — Half width
+// 5. LANGUAGES CARD (630 x 332) — Half width, cohesive monochrome crimson
 // ============================================================================
 async function renderLanguages(config, mode, ghData) {
   const theme = config.themes[mode];
   const W = 630;
-  const H = 356;
+  const H = 332;
   const cycle = 12.5;
   const isSample = Boolean(ghData.isSample);
 
@@ -845,18 +838,13 @@ async function renderLanguages(config, mode, ghData) {
 
   const entries = topLangs.map((l) => ({
     name: l.name,
-    color: l.color || theme.accent,
     percent: l.percent || 0,
   }));
   if (otherPct >= 0.5) {
-    entries.push({
-      name: 'Other',
-      color: mode === 'dark' ? '#8C7470' : '#9B827E',
-      percent: otherPct,
-    });
+    entries.push({ name: 'Other', percent: otherPct });
   }
 
-  // Largest Remainder Method to allocate exact 100 squares
+  // Largest Remainder Method -> exact 100 squares
   const sumPct = entries.reduce((s, e) => s + e.percent, 0) || 1;
   const exact = entries.map((e) => (e.percent / sumPct) * 100);
   const floors = exact.map((v) => Math.floor(v));
@@ -868,11 +856,15 @@ async function renderLanguages(config, mode, ghData) {
     floors[order[k].i] += 1;
   }
 
+  const shades = theme.langShades;
   const allocated = entries
-    .map((e, i) => ({ ...e, squares: floors[i] }))
+    .map((e, i) => ({
+      ...e,
+      squares: floors[i],
+      color: shades[Math.min(i, shades.length - 1)],
+    }))
     .filter((e) => e.squares > 0);
 
-  // Build 100-cell color array
   const cells = [];
   for (const lang of allocated) {
     for (let k = 0; k < lang.squares; k++) {
@@ -882,65 +874,58 @@ async function renderLanguages(config, mode, ghData) {
   while (cells.length < 100) cells.push(theme.squares[0]);
 
   const gX = 36;
-  const gY = 82;
-  const pitch = 23;
-  const sqSize = 18.5;
+  const gY = 74;
+  const pitch = 22.5;
+  const sqSize = 18.2;
 
   const gridMarkup = [];
   const styleParts = [
-    `.sq { transform-box: fill-box; transform-origin: center; }`,
     `@keyframes fillSq {
-      0%, 4% { opacity: 0; transform: scale(0.35); }
-      11%, 87% { opacity: 1; transform: scale(1); }
-      95%, 100% { opacity: 0; transform: scale(0.35); }
+      0%, 4% { opacity: 0; }
+      11%, 88% { opacity: 1; }
+      96%, 100% { opacity: 0; }
     }`,
   ];
 
-  // Quantize into 25 smooth wave steps across the 100 squares to keep CSS compact
   for (let w = 0; w < 25; w++) {
-    const delay = (w * 0.08).toFixed(2);
-    styleParts.push(`.w${w} { animation: fillSq ${cycle}s ease-out ${delay}s infinite; }`);
+    styleParts.push(`.w${w} { animation: fillSq ${cycle}s ease-out ${(w * 0.075).toFixed(2)}s infinite; }`);
   }
 
   for (let i = 0; i < 100; i++) {
     const r = Math.floor(i / 10);
     const c = i % 10;
-    const x = gX + c * pitch;
-    const y = gY + r * pitch;
+    const x = (gX + c * pitch).toFixed(1);
+    const y = (gY + r * pitch).toFixed(1);
     const wave = Math.floor(i / 4);
     gridMarkup.push(
-      `<rect x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.5" fill="${theme.squares[0]}"/>`,
-      `<rect class="sq w${wave}" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.5" fill="${cells[i]}"/>`
+      `<rect x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.2" fill="${theme.squares[0]}"/>`,
+      `<rect class="w${wave}" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.2" fill="${cells[i]}"/>`
     );
   }
 
-  let regularChars = 'languages 1 sq = 1% Sample data total';
+  let regularChars = 'languages 1 sq = 1% Sample data';
   let boldChars = 'languages';
 
   const legX = 294;
-  const legStartY = 104;
-  const legGap = 31;
+  const legStartY = 94;
+  const legGap = 30;
   const legendMarkup = allocated.map((lang, idx) => {
     const y = legStartY + idx * legGap;
     const pctStr = `${lang.squares}%`;
     regularChars += lang.name + pctStr;
     boldChars += pctStr;
     return `<g>
-      <rect x="${legX}" y="${y - 11}" width="13" height="13" rx="3" fill="${lang.color}"/>
-      <text x="${legX + 22}" y="${y}" font-size="14" font-weight="400" fill="${theme.text}">${esc(lang.name)}</text>
-      <text x="${W - 36}" y="${y}" text-anchor="end" font-size="14" font-weight="700" fill="${theme.muted}">${pctStr}</text>
+      <rect x="${legX}" y="${y - 10}" width="11" height="11" rx="2.5" fill="${lang.color}"/>
+      <text x="${legX + 20}" y="${y}" font-size="13" font-weight="400" fill="${theme.text}">${esc(lang.name)}</text>
+      <text x="${W - 36}" y="${y}" text-anchor="end" font-size="13" font-weight="600" fill="${theme.muted}">${pctStr}</text>
     </g>`;
   });
 
-  const footerNote = `${rawLangs.length} languages across ${ghData.stats.repos} repos`;
-  regularChars += footerNote;
-
   const fontCss = await getEmbeddedFontCss(regularChars, boldChars);
   const body = `
-  ${cardHeaderMarkup(theme, 'languages', '1 sq = 1%', 36, 42, isSample, W)}
+  ${cardHeaderMarkup(theme, 'languages', '1 sq = 1%', 36, 38, isSample, W)}
   ${gridMarkup.join('\n  ')}
-  ${legendMarkup.join('\n  ')}
-  <text x="${legX}" y="310" font-size="12" font-weight="400" fill="${theme.muted}">${esc(footerNote)}</text>`;
+  ${legendMarkup.join('\n  ')}`;
 
   return wrapSvg({
     width: W,
@@ -954,12 +939,12 @@ async function renderLanguages(config, mode, ghData) {
 }
 
 // ============================================================================
-// 6. STREAK CARD (1280 x 308) — Full width
+// 6. STREAK CARD (1280 x 288) — Full width
 // ============================================================================
 async function renderStreak(config, mode, ghData) {
   const theme = config.themes[mode];
   const W = 1280;
-  const H = 308;
+  const H = 288;
   const cycle = 14;
   const isSample = Boolean(ghData.isSample);
 
@@ -972,7 +957,6 @@ async function renderStreak(config, mode, ghData) {
   (longest.dates || []).forEach((d, idx) => longestIndexMap.set(d, idx));
   const longestTotal = Math.max(1, (longest.dates || []).length);
 
-  // Determine intensity thresholds from active counts
   const activeCounts = weeks
     .flat()
     .map((d) => d.count)
@@ -990,8 +974,15 @@ async function renderStreak(config, mode, ghData) {
     return 4;
   };
 
-  const gX = 68;
-  const gY = 102;
+  // Muted base tones so the longest streak lights up cleanly without harsh borders
+  const basePalette =
+    mode === 'dark'
+      ? ['#24100F', '#420F12', '#641116', '#8A1218', '#B4131A']
+      : ['#F1E2DD', '#F4CBC5', '#EC9E96', '#DE6B63', '#C93836'];
+  const streakLitFill = mode === 'dark' ? '#F22229' : '#D91218';
+
+  const gX = 66;
+  const gY = 92;
   const pitch = 15.8;
   const sqSize = 12.2;
 
@@ -1000,37 +991,29 @@ async function renderStreak(config, mode, ghData) {
   const seenMonths = new Set();
   const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-  let regularChars = 'streak contributions Less More Mon Wed Fri Longest streak Current streak Total Sample data JanFebMarAprMayJunJulAugSepOctNovDec0123456789,-– ';
+  let regularChars = 'streak 52 weeks Less More Mon Wed Fri Longest streak Current streak Total contributions Sample data JanFebMarAprMayJunJulAugSepOctNovDec0123456789,-– ';
   let boldChars = 'streak0123456789, days';
 
   const styleParts = [
-    `.cg { transform-box: fill-box; transform-origin: center; }`,
     `@keyframes calIn {
       0%, 2% { opacity: 0.15; }
       10%, 89% { opacity: 1; }
       96%, 100% { opacity: 0.15; }
     }`,
     `@keyframes streakLight {
-      0%, 10% { opacity: 0; transform: scale(0.5); }
-      15% { opacity: 1; transform: scale(1.18); }
-      21%, 89% { opacity: 1; transform: scale(1); }
-      96%, 100% { opacity: 0; transform: scale(0.5); }
+      0%, 10% { opacity: 0; }
+      15%, 89% { opacity: 1; }
+      96%, 100% { opacity: 0; }
     }`,
   ];
 
-  // 14 week-fade buckets for base calendar
   for (let b = 0; b < 14; b++) {
     styleParts.push(`.cw${b} { animation: calIn ${cycle}s ease-out ${(b * 0.06).toFixed(2)}s infinite; }`);
   }
-  // 28 sequential buckets for longest streak lighting up day by day!
   const streakBuckets = 28;
   for (let s = 0; s < streakBuckets; s++) {
-    const delay = (1.2 + s * 0.12).toFixed(2);
-    styleParts.push(`.st${s} { transform-box: fill-box; transform-origin: center; animation: streakLight ${cycle}s ease-out ${delay}s infinite; }`);
+    styleParts.push(`.st${s} { animation: streakLight ${cycle}s ease-out ${(1.1 + s * 0.11).toFixed(2)}s infinite; }`);
   }
-
-  const streakHighlightFill = mode === 'dark' ? '#FF5A5E' : '#E1141A';
-  const streakHighlightStroke = mode === 'dark' ? '#FFD2D3' : '#7A080C';
 
   weeks.forEach((week, wi) => {
     const x = gX + wi * pitch;
@@ -1041,7 +1024,7 @@ async function renderStreak(config, mode, ghData) {
       if (!seenMonths.has(monthKey) && wi > 0 && wi < weeks.length - 1) {
         seenMonths.add(monthKey);
         monthLabels.push(
-          `<text x="${x.toFixed(1)}" y="${gY - 12}" font-size="11" font-weight="400" fill="${theme.muted}">${monthNames[mIdx]}</text>`
+          `<text x="${x.toFixed(1)}" y="${gY - 12}" font-size="10.5" font-weight="400" fill="${theme.muted}">${monthNames[mIdx]}</text>`
         );
       }
     }
@@ -1051,11 +1034,10 @@ async function renderStreak(config, mode, ghData) {
     week.forEach((day) => {
       const y = gY + day.weekday * pitch;
       const lvl = levelFor(day.count);
-      const baseColor = theme.squares[lvl];
       const streakPos = longestIndexMap.get(day.date);
 
       graphMarkup.push(
-        `<rect class="${lvl > 0 ? `cg cw${weekBucket}` : ''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sqSize}" height="${sqSize}" rx="2.4" fill="${baseColor}"/>`
+        `<rect class="${lvl > 0 ? `cw${weekBucket}` : ''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sqSize}" height="${sqSize}" rx="2.4" fill="${basePalette[lvl]}"/>`
       );
 
       if (streakPos !== undefined) {
@@ -1064,28 +1046,26 @@ async function renderStreak(config, mode, ghData) {
           Math.floor((streakPos / longestTotal) * streakBuckets)
         );
         graphMarkup.push(
-          `<rect class="st${stBucket}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sqSize}" height="${sqSize}" rx="2.4" fill="${streakHighlightFill}" stroke="${streakHighlightStroke}" stroke-width="1"/>`
+          `<rect class="st${stBucket}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sqSize}" height="${sqSize}" rx="2.4" fill="${streakLitFill}"/>`
         );
       }
     });
   });
 
-  // Weekday labels
   const weekdayMarkup = [
     { row: 1, label: 'Mon' },
     { row: 3, label: 'Wed' },
     { row: 5, label: 'Fri' },
   ].map(
     (d) =>
-      `<text x="${gX - 8}" y="${(gY + d.row * pitch + 9.5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="400" fill="${theme.muted}">${d.label}</text>`
+      `<text x="${gX - 9}" y="${(gY + d.row * pitch + 9.5).toFixed(1)}" text-anchor="end" font-size="10" font-weight="400" fill="${theme.muted}">${d.label}</text>`
   );
 
-  // Less -> More legend under the calendar
   const legY = gY + 7 * pitch + 24;
   const legendSquares = theme.squares
     .map(
       (col, idx) =>
-        `<rect x="${gX + 40 + idx * 17}" y="${legY - 10}" width="12" height="12" rx="2.4" fill="${col}"/>`
+        `<rect x="${gX + 38 + idx * 16}" y="${legY - 9.5}" width="11" height="11" rx="2.2" fill="${col}"/>`
     )
     .join('\n    ');
 
@@ -1109,44 +1089,43 @@ async function renderStreak(config, mode, ghData) {
 
   regularChars += totalRange + longestRange + currentRange;
 
-  // Right metrics panel
   const panelX = 946;
-  const panelW = W - panelX - 40;
+  const panelW = W - panelX - 36;
   const totalStr = fmtNum(totalContribs);
   const longestStr = `${longest.length} days`;
   const currentStr = `${current.length} days`;
   boldChars += totalStr + longestStr + currentStr;
 
   const sidePanel = `
-  <line x1="${panelX - 24}" y1="74" x2="${panelX - 24}" y2="${H - 32}" stroke="${theme.border}" stroke-width="1.2"/>
+  <line x1="${panelX - 24}" y1="68" x2="${panelX - 24}" y2="${H - 28}" stroke="${theme.border}" stroke-width="1"/>
   <g>
-    <text x="${panelX}" y="96" font-size="12" font-weight="400" fill="${theme.muted}">Total contributions</text>
-    <text x="${panelX}" y="124" font-size="24" font-weight="700" fill="${theme.text}">${esc(totalStr)}</text>
-    <text x="${panelX}" y="142" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(totalRange)}</text>
+    <text x="${panelX}" y="86" font-size="11.5" font-weight="400" fill="${theme.muted}">Total contributions</text>
+    <text x="${panelX}" y="112" font-size="22" font-weight="600" fill="${theme.text}">${esc(totalStr)}</text>
+    <text x="${panelX}" y="129" font-size="11" font-weight="400" fill="${theme.muted}">${esc(totalRange)}</text>
 
-    <line x1="${panelX}" y1="158" x2="${panelX + panelW}" y2="158" stroke="${theme.border}" stroke-width="1"/>
+    <line x1="${panelX}" y1="144" x2="${panelX + panelW}" y2="144" stroke="${theme.border}" stroke-width="1"/>
 
-    <text x="${panelX}" y="180" font-size="12" font-weight="400" fill="${theme.muted}">Longest streak</text>
-    <text x="${panelX}" y="208" font-size="24" font-weight="700" fill="${theme.accent}">${esc(longestStr)}</text>
-    <text x="${panelX}" y="226" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(longestRange)}</text>
+    <text x="${panelX}" y="164" font-size="11.5" font-weight="400" fill="${theme.muted}">Longest streak</text>
+    <text x="${panelX}" y="190" font-size="22" font-weight="600" fill="${theme.accent}">${esc(longestStr)}</text>
+    <text x="${panelX}" y="207" font-size="11" font-weight="400" fill="${theme.muted}">${esc(longestRange)}</text>
 
-    <line x1="${panelX}" y1="242" x2="${panelX + panelW}" y2="242" stroke="${theme.border}" stroke-width="1"/>
+    <line x1="${panelX}" y1="222" x2="${panelX + panelW}" y2="222" stroke="${theme.border}" stroke-width="1"/>
 
-    <text x="${panelX}" y="264" font-size="12" font-weight="400" fill="${theme.muted}">Current streak</text>
-    <text x="${panelX}" y="290" font-size="22" font-weight="700" fill="${theme.text}">${esc(currentStr)}</text>
-    <text x="${panelX + panelW}" y="288" text-anchor="end" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(currentRange)}</text>
+    <text x="${panelX}" y="242" font-size="11.5" font-weight="400" fill="${theme.muted}">Current streak</text>
+    <text x="${panelX}" y="266" font-size="20" font-weight="600" fill="${theme.text}">${esc(currentStr)}</text>
+    <text x="${panelX + panelW}" y="264" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">${esc(currentRange)}</text>
   </g>`;
 
   const fontCss = await getEmbeddedFontCss(regularChars, boldChars);
   const body = `
-  ${cardHeaderMarkup(theme, 'streak', '52 weeks · longest streak highlighted', 40, 42, isSample, W)}
+  ${cardHeaderMarkup(theme, 'streak', '52 weeks', 36, 38, isSample, W)}
   ${monthLabels.join('\n  ')}
   ${weekdayMarkup.join('\n  ')}
   ${graphMarkup.join('\n  ')}
   <g>
-    <text x="${gX}" y="${legY}" font-size="11" font-weight="400" fill="${theme.muted}">Less</text>
+    <text x="${gX}" y="${legY}" font-size="10.5" font-weight="400" fill="${theme.muted}">Less</text>
     ${legendSquares}
-    <text x="${gX + 40 + 5 * 17 + 6}" y="${legY}" font-size="11" font-weight="400" fill="${theme.muted}">More</text>
+    <text x="${gX + 38 + 5 * 16 + 6}" y="${legY}" font-size="10.5" font-weight="400" fill="${theme.muted}">More</text>
   </g>
   ${sidePanel}`;
 
@@ -1162,43 +1141,25 @@ async function renderStreak(config, mode, ghData) {
 }
 
 // ============================================================================
-// 7. PROJECTS HEADING (1280 x 72) & PROJECT CARDS (630 x 196)
+// 7. PROJECTS HEADING (1280 x 58) & PROJECT CARDS (630 x 172)
 // ============================================================================
 async function renderProjectsHeader(config, mode) {
   const theme = config.themes[mode];
   const W = 1280;
-  const H = 72;
-  const cycle = 11;
-  const countText = `${config.projects.length} featured repos`;
-
-  const dots = [0, 1, 2, 3, 4].map((i) => {
-    const x = W - 40 - (5 - i) * 16;
-    return `<rect class="d${i}" x="${x}" y="30" width="11" height="11" rx="2.5" fill="${theme.squares[i]}"/>`;
-  });
-
-  const styleParts = [
-    `@keyframes pulseDot {
-      0%, 8% { opacity: 0.25; }
-      18%, 86% { opacity: 1; }
-      95%, 100% { opacity: 0.25; }
-    }`,
-    ...[0, 1, 2, 3, 4].map(
-      (i) => `.d${i} { animation: pulseDot ${cycle}s ease-in-out ${(i * 0.14).toFixed(2)}s infinite; }`
-    ),
-  ];
+  const H = 58;
+  const countText = `${config.projects.length} repos`;
 
   const fontCss = await getEmbeddedFontCss(`projects ls ~/projects ${countText}`, 'projects');
   const body = `
-  ${cardHeaderMarkup(theme, 'projects', 'ls ~/projects', 40, 42)}
-  <text x="${W - 134}" y="41" text-anchor="end" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(countText)}</text>
-  ${dots.join('\n  ')}`;
+  ${cardHeaderMarkup(theme, 'projects', 'ls ~/projects', 36, 34)}
+  <text x="${W - 36}" y="34" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(countText)}</text>`;
 
   return wrapSvg({
     width: W,
     height: H,
     theme,
     fontCss,
-    styleCss: styleParts.join('\n    '),
+    styleCss: '',
     body,
     title: 'Featured Projects',
   });
@@ -1207,65 +1168,35 @@ async function renderProjectsHeader(config, mode) {
 async function renderProjectCard(config, mode, project, index) {
   const theme = config.themes[mode];
   const W = 630;
-  const H = 196;
+  const H = 172;
   const cycle = 12;
 
-  const descLines = wrapText(project.description, 56).slice(0, 2);
-  let regularChars = descLines.join('') + project.language + project.tags.join('') + '↗';
-  let boldChars = project.name;
+  const descLines = wrapText(project.description, 58).slice(0, 2);
+  const tagsLine = project.tags.join(' · ');
+  const regularChars = descLines.join('') + project.language + tagsLine + '↗';
+  const boldChars = project.name;
 
-  // Mini animated square bar in top-right corner
-  const barSquares = [1, 2, 3, 4, 3, 2].map((lvl, i) => {
-    const x = W - 36 - (6 - i) * 14;
-    return `<rect class="pb pb${i}" x="${x}" y="34" width="10" height="10" rx="2.2" fill="${theme.squares[lvl]}"/>`;
-  });
-
-  // Tag pills right-aligned along bottom bar
-  const tagPills = [];
-  let cursorX = W - 36;
-  for (let i = project.tags.length - 1; i >= 0; i--) {
-    const tag = project.tags[i];
-    const pillW = Math.max(52, tag.length * 8.2 + 22);
-    cursorX -= pillW;
-    tagPills.push(
-      `<rect x="${cursorX}" y="142" width="${pillW}" height="24" rx="6" fill="${theme.tileBg}" stroke="${theme.tileBorder}" stroke-width="1"/>`,
-      `<text x="${cursorX + pillW / 2}" y="158" text-anchor="middle" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(tag)}</text>`
-    );
-    cursorX -= 8;
-  }
-
-  const baseDelay = index * 0.25;
+  const baseDelay = index * 0.22;
   const styleParts = [
-    `.pb { transform-box: fill-box; transform-origin: center; }`,
-    `@keyframes sqPop {
-      0%, 5% { opacity: 0.15; transform: scale(0.4); }
-      16%, 87% { opacity: 1; transform: scale(1); }
-      95%, 100% { opacity: 0.15; transform: scale(0.4); }
-    }`,
     `@keyframes cardReveal {
-      0%, 4% { opacity: 0; transform: translateY(6px); }
-      15%, 88% { opacity: 1; transform: translateY(0); }
-      95%, 100% { opacity: 0; transform: translateY(4px); }
+      0%, 4% { opacity: 0; transform: translateY(4px); }
+      14%, 88% { opacity: 1; transform: translateY(0); }
+      96%, 100% { opacity: 0; transform: translateY(3px); }
     }`,
     `.content { animation: cardReveal ${cycle}s ease-out ${baseDelay.toFixed(2)}s infinite; }`,
-    ...[0, 1, 2, 3, 4, 5].map(
-      (i) =>
-        `.pb${i} { animation: sqPop ${cycle}s ease-out ${(baseDelay + i * 0.11).toFixed(2)}s infinite; }`
-    ),
   ];
 
   const fontCss = await getEmbeddedFontCss(regularChars, boldChars);
   const body = `
   <g class="content">
-    ${renderIcon('repo', 36, 28, 20, mode, theme, theme.accent)}
-    <text x="66" y="44" font-size="17" font-weight="700" fill="${theme.text}">${esc(project.name)}</text>
-    ${barSquares.join('\n    ')}
-    <text x="36" y="84" font-size="13.5" font-weight="400" fill="${theme.muted}">${esc(descLines[0] || '')}</text>
-    ${descLines[1] ? `<text x="36" y="106" font-size="13.5" font-weight="400" fill="${theme.muted}">${esc(descLines[1])}</text>` : ''}
-    <line x1="36" y1="128" x2="${W - 36}" y2="128" stroke="${theme.border}" stroke-width="1"/>
-    <circle cx="43" cy="154" r="5.5" fill="${project.languageColor || theme.accent}"/>
-    <text x="57" y="158" font-size="13" font-weight="400" fill="${theme.text}">${esc(project.language)}</text>
-    ${tagPills.join('\n    ')}
+    <text x="32" y="40" font-size="15.5" font-weight="600" fill="${theme.text}">${esc(project.name)}</text>
+    <text x="${W - 32}" y="40" text-anchor="end" font-size="14" font-weight="400" fill="${theme.muted}">↗</text>
+    <text x="32" y="74" font-size="13" font-weight="400" fill="${theme.muted}">${esc(descLines[0] || '')}</text>
+    ${descLines[1] ? `<text x="32" y="95" font-size="13" font-weight="400" fill="${theme.muted}">${esc(descLines[1])}</text>` : ''}
+    <line x1="32" y1="118" x2="${W - 32}" y2="118" stroke="${theme.border}" stroke-width="1"/>
+    <rect x="32" y="137" width="8" height="8" rx="2" fill="${theme.accent}"/>
+    <text x="48" y="145" font-size="12.5" font-weight="400" fill="${theme.text}">${esc(project.language)}</text>
+    <text x="${W - 32}" y="145" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(tagsLine)}</text>
   </g>`;
 
   return wrapSvg({
@@ -1280,44 +1211,33 @@ async function renderProjectCard(config, mode, project, index) {
 }
 
 // ============================================================================
-// 8. LINK BUTTONS (305 x 96) — 4 cards at 23% width
+// 8. LINK BUTTONS (305 x 74) — 4 cards at 23% width
 // ============================================================================
 async function renderLinkCard(config, mode, link, index) {
   const theme = config.themes[mode];
   const W = 305;
-  const H = 96;
-  const cycle = 10.5;
+  const H = 74;
+  const cycle = 11;
 
-  const baseDelay = index * 0.22;
+  const baseDelay = index * 0.18;
   const styleParts = [
-    `.btn { transform-box: fill-box; transform-origin: center; animation: btnIn ${cycle}s ease-out ${baseDelay.toFixed(2)}s infinite; }`,
     `@keyframes btnIn {
-      0%, 5% { opacity: 0; transform: translateY(6px); }
-      16%, 87% { opacity: 1; transform: translateY(0); }
-      95%, 100% { opacity: 0; transform: translateY(4px); }
+      0%, 4% { opacity: 0; transform: translateY(4px); }
+      14%, 88% { opacity: 1; transform: translateY(0); }
+      96%, 100% { opacity: 0; transform: translateY(3px); }
     }`,
-    `@keyframes dotWave {
-      0%, 6% { opacity: 0.2; }
-      18%, 87% { opacity: 1; }
-      95%, 100% { opacity: 0.2; }
-    }`,
-    `.ld0 { animation: dotWave ${cycle}s ease-out ${(baseDelay + 0.1).toFixed(2)}s infinite; }`,
-    `.ld1 { animation: dotWave ${cycle}s ease-out ${(baseDelay + 0.25).toFixed(2)}s infinite; }`,
-    `.ld2 { animation: dotWave ${cycle}s ease-out ${(baseDelay + 0.4).toFixed(2)}s infinite; }`,
+    `.btn { animation: btnIn ${cycle}s ease-out ${baseDelay.toFixed(2)}s infinite; }`,
   ];
 
-  const fontCss = await getEmbeddedFontCss(link.handle, link.label);
+  const fontCss = await getEmbeddedFontCss(link.handle + '↗', link.label);
   const iconColor = link.icon === 'github' ? theme.text : theme.accent;
 
   const body = `
   <g class="btn">
-    <rect x="20" y="23" width="50" height="50" rx="12" fill="${theme.tileBg}" stroke="${theme.tileBorder}" stroke-width="1.2"/>
-    ${renderIcon(link.icon, 32, 35, 26, mode, theme, iconColor)}
-    <text x="84" y="45" font-size="16" font-weight="700" fill="${theme.text}">${esc(link.label)}</text>
-    <text x="84" y="66" font-size="12" font-weight="400" fill="${theme.muted}">${esc(link.handle)}</text>
-    <rect class="ld0" x="${W - 44}" y="20" width="6" height="6" rx="1.5" fill="${theme.squares[2]}"/>
-    <rect class="ld1" x="${W - 35}" y="20" width="6" height="6" rx="1.5" fill="${theme.squares[3]}"/>
-    <rect class="ld2" x="${W - 26}" y="20" width="6" height="6" rx="1.5" fill="${theme.squares[4]}"/>
+    ${renderIcon(link.icon, 24, 26, 22, mode, theme, iconColor)}
+    <text x="58" y="34" font-size="14" font-weight="600" fill="${theme.text}">${esc(link.label)}</text>
+    <text x="58" y="53" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(link.handle)}</text>
+    <text x="${W - 22}" y="42" text-anchor="end" font-size="13" font-weight="400" fill="${theme.muted}">↗</text>
   </g>`;
 
   return wrapSvg({
@@ -1332,34 +1252,33 @@ async function renderLinkCard(config, mode, link, index) {
 }
 
 // ============================================================================
-// 9. FOOTER CARD (1280 x 122) — Full width
+// 9. FOOTER CARD (1280 x 84) — Full width
 // ============================================================================
 async function renderFooter(config, mode) {
   const theme = config.themes[mode];
   const W = 1280;
-  const H = 122;
+  const H = 84;
   const cycle = 10.5;
 
   const cmdText = 'git push origin main';
   const doneText = 'Everything up-to-date';
   const sqCount = 34;
-  const barStartX = 304;
-  const barY = 51;
+  const barStartX = 292;
+  const barY = 36;
   const sqPitch = 20;
-  const sqSize = 15;
+  const sqSize = 13;
 
   const barRects = [];
   const styleParts = [
-    `.fs { transform-box: fill-box; transform-origin: center; }`,
     `@keyframes barFill {
-      0%, 5% { opacity: 0; transform: scale(0.3); }
-      10%, 88% { opacity: 1; transform: scale(1); }
-      96%, 100% { opacity: 0; transform: scale(0.3); }
+      0%, 5% { opacity: 0; }
+      10%, 88% { opacity: 1; }
+      96%, 100% { opacity: 0; }
     }`,
     `@keyframes doneIn {
-      0%, 22% { opacity: 0; transform: translateX(-6px); }
-      30%, 88% { opacity: 1; transform: translateX(0); }
-      96%, 100% { opacity: 0; transform: translateX(-4px); }
+      0%, 22% { opacity: 0; }
+      30%, 88% { opacity: 1; }
+      96%, 100% { opacity: 0; }
     }`,
     `.done { animation: doneIn ${cycle}s ease-out infinite; }`,
   ];
@@ -1370,20 +1289,17 @@ async function renderFooter(config, mode) {
     const delay = (0.35 + i * 0.055).toFixed(2);
     styleParts.push(`.f${i} { animation: barFill ${cycle}s ease-out ${delay}s infinite; }`);
     barRects.push(
-      `<rect x="${x}" y="${barY}" width="${sqSize}" height="${sqSize}" rx="3.2" fill="${theme.squares[0]}"/>`,
-      `<rect class="fs f${i}" x="${x}" y="${barY}" width="${sqSize}" height="${sqSize}" rx="3.2" fill="${theme.squares[shadeIdx]}"/>`
+      `<rect x="${x}" y="${barY}" width="${sqSize}" height="${sqSize}" rx="2.6" fill="${theme.squares[0]}"/>`,
+      `<rect class="f${i}" x="${x}" y="${barY}" width="${sqSize}" height="${sqSize}" rx="2.6" fill="${theme.squares[shadeIdx]}"/>`
     );
   }
 
   const fontCss = await getEmbeddedFontCss(`$ ${cmdText} ${doneText}`, `$ ${doneText}`);
   const body = `
-  <text x="40" y="64" font-size="16" font-weight="700" fill="${theme.accent}">$</text>
-  <text x="60" y="64" font-size="15.5" font-weight="400" fill="${theme.text}">${esc(cmdText)}</text>
+  <text x="36" y="47" font-size="14" font-weight="600" fill="${theme.accent}">$</text>
+  <text x="54" y="47" font-size="14" font-weight="400" fill="${theme.text}">${esc(cmdText)}</text>
   ${barRects.join('\n  ')}
-  <g class="done">
-    <rect x="${W - 266}" y="53" width="11" height="11" rx="2.5" fill="${theme.accent}"/>
-    <text x="${W - 246}" y="64" font-size="15" font-weight="700" fill="${theme.text}">${esc(doneText)}</text>
-  </g>`;
+  <text class="done" x="${W - 36}" y="47" text-anchor="end" font-size="13.5" font-weight="600" fill="${theme.muted}">${esc(doneText)}</text>`;
 
   return wrapSvg({
     width: W,
