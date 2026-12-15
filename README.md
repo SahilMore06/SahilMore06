@@ -1,16 +1,29 @@
-## Hi there 👋
+<div align="center">
 
-<!--
-**SahilMore06/SahilMore06** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="Sahil More — Full-Stack, AI/ML &amp; macOS Developer" src="profile/cards/header-dark.svg" width="100%"></picture>
 
-Here are some ideas to get you started:
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img alt="About Sahil More as git log" src="profile/cards/about-dark.svg" width="100%"></picture>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img alt="Sahil More&apos;s tech stack" src="profile/cards/stack-dark.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub stats in contribution blocks" src="profile/cards/stats-dark.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Programming languages as a 10x10 percentage grid" src="profile/cards/languages-dark.svg" width="49%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="Yearly contribution calendar and longest streak" src="profile/cards/streak-dark.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-header-light.svg"><img alt="Featured projects" src="profile/cards/projects-header-dark.svg" width="100%"></picture>
+
+<a href="https://github.com/SahilMore06/Fluxora"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img alt="Fluxora: Offline macOS file conversion suite with Finder drag wheel &amp; 266 format pairs." src="profile/cards/project-1-dark.svg" width="49%"></picture></a>
+<a href="https://github.com/SahilMore06/AURA-AQI-WEBSITE"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img alt="AURA-AQI-WEBSITE: AI air quality intelligence platform with ML predictions across 60 cities." src="profile/cards/project-2-dark.svg" width="49%"></picture></a>
+
+<a href="https://github.com/SahilMore06/Autonomous-Vehicle-Using-RL"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img alt="Autonomous-Vehicle-Using-RL: 2D autonomous driving Q-Learning sim with LiDAR sensing &amp; telemetry UI." src="profile/cards/project-3-dark.svg" width="49%"></picture></a>
+<a href="https://github.com/SahilMore06/realtime-weather-app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img alt="realtime-weather-app: Real-time global weather dashboard with saved preferences &amp; unit toggle." src="profile/cards/project-4-dark.svg" width="49%"></picture></a>
+
+<a href="https://github.com/SahilMore06"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg"><img alt="GitHub (@SahilMore06)" src="profile/cards/link-1-dark.svg" width="23%"></picture></a>
+<a href="https://fluxora.live"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img alt="Fluxora (fluxora.live)" src="profile/cards/link-2-dark.svg" width="23%"></picture></a>
+<a href="https://aura-aqi-website.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg"><img alt="AURA (aura-aqi.vercel.app)" src="profile/cards/link-3-dark.svg" width="23%"></picture></a>
+<a href="mailto:sahiljayendramore126@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg"><img alt="Email (sahiljayendramore126)" src="profile/cards/link-4-dark.svg" width="23%"></picture></a>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg"><img alt="git push origin main — Everything up-to-date" src="profile/cards/footer-dark.svg" width="100%"></picture>
+
+</div>
