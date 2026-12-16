@@ -1,5 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="305" height="74" viewBox="0 0 305 74" role="img" aria-label="Email — sahiljayendramore126">
+<svg xmlns="http://www.w3.org/2000/svg" width="305" height="82" viewBox="0 0 305 82" role="img" aria-label="Email — sahiljayendramore126">
   <title>Email — sahiljayendramore126</title>
+  <defs>
+    <linearGradient id="cardStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D6AEA3"/>
+      <stop offset="35%" stop-color="#E5CAC2"/>
+      <stop offset="100%" stop-color="#E5CAC2"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBF3EC"/>
+      <stop offset="100%" stop-color="#F4E8E0"/>
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="68%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#E1141A" stop-opacity="0.055"/>
+      <stop offset="100%" stop-color="#E1141A" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
   <style>
     @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAPQABAAAAAAB2AAAAN1AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhxaBmA/U1RBVDYAVBEICoNIgwELFgABNgIkAygEIAWEHAcgDAcb6wXIHoVN2V748OCamWTGrNRcjuPUR/lfuvT9XR2ZcY0IOpYdAILp4y6EbSZ9xAP/a9/um12fNVGSWjOR6F75JDKHTKjmkUS29mXdbceD/3y9hPgWWwu4F0jL6phwPv2p+l82YDz54rlSASvYK/2LdXO/FveksYBKsHECjQVaKkgBo72CSa17qzUS1WPsUUwmczdzj8Q9EQRwAgAAwxCOaGgRAjgIEoQWLm7shJ4EgKoCGEamcsx5cVieNQUuAFq9skHAAVRVAMcmOnzMNAl6ACEkAPpHtBhCOCnqjdbTALsF6wENYz9tlR7mAgMDcid/pX4+gGfaTM5K/p+AJymxDZR432A90U8gaBCixwBeCBCJndtnn0UA5bQ8iUpBGI6w4AYACAAwAAd44QjgRVIKcKLHSIQqMsXkjMpCJlVlfquPMsczB5qnAIQez6hKAYADAPAC6ADLwW7gRwOcsGvarCPYXhQcF7rGFsUaZziBqq5bN1yMOM7Zu/DWqsNvcvHtIyokh4QLE2s3RggOG7oLb+LgyB3ImTnC+THLNtZIyzyO4ZjDvO7iuzeRiek1KuTLW+Gt+lsO3Rrh4oxvuwuvN/28bp39ttECv842/DV07extah3rGdmuAyOpCataTupXnO8bNM80dc+ZYfTMKRqojurJqc5NrN4qyZ7+JWg++LzjXKl7dOWgJdPN8QlNma9eKb1JoZEh5xU5PXKt17/Rnrik1OoiOfL7aErIyG8sPZkTdN+v7kjw8+4EPwOy5IMYvBz1RLTvjureHda2C1EPCaBlKJeDXgA0AxvOKqv3EIDNyK56evD6ttKZ//M5/wPw/uOLA9D48/2fX5AJZ+t327QYACD4ZSwxQ0tXTUHI76D9/YwB5FubEYQcpwHgowBwsF2+W3IR4HEcAzhYgqNsA4BHfgklyW5RxsUZyhWzD0o21QjQbGolCi8hwIlPgqvs8NpuHADtpppMNkWdWWSTKEx6WChs7GapZzFLuRlkiilmajLVFFMl6WAxmaLcVJOYdbOYYSalvyukS5YuTVqfvQL1yhVEon09m9kmkc1wRUVxLTorTDXNfDOOSQjpUjkmdCpYuojb1GqGqcZYmLyNZWabxW7qoVyIjWT4daaZKV+KFDaKWexmM0pmMtVkKR9MmnKDeByOfFMt0gEk/17IrH6ZfRcAAA==) format('woff2');}
@@ -14,12 +30,14 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="304" height="73" rx="12" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="303.5" height="80.5" rx="14" fill="url(#cardBg)" stroke="url(#cardStroke)" stroke-width="1.15"/>
+  
   
   <g class="btn">
-    <g transform="translate(24,26) scale(0.9167)"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#E1141A" stroke-width="1.6"/><path d="M4 6.5l8 6 8-6" fill="none" stroke="#E1141A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <text x="58" y="34" font-size="14" font-weight="600" fill="#1E0B0C">Email</text>
-    <text x="58" y="53" font-size="11.5" font-weight="400" fill="#7A5E5A">sahiljayendramore126</text>
-    <text x="283" y="42" text-anchor="end" font-size="13" font-weight="400" fill="#7A5E5A">↗</text>
+    <rect x="16" y="19" width="44" height="44" rx="10" fill="#F5E9E1" stroke="#E3C7BE" stroke-width="0.9"/>
+    <g transform="translate(27,30) scale(0.9167)"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#E1141A" stroke-width="1.6"/><path d="M4 6.5l8 6 8-6" fill="none" stroke="#E1141A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="72" y="38" font-size="14" font-weight="600" fill="#190809">Email</text>
+    <text x="72" y="57" font-size="11.5" font-weight="400" fill="#7A5D58">sahiljayendramore126</text>
+    <text x="287" y="45" text-anchor="end" font-size="13" font-weight="400" fill="#7A5D58">↗</text>
   </g>
 </svg>

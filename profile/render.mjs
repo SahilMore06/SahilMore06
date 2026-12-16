@@ -62,11 +62,10 @@ for (const val of Object.values(simpleIcons)) {
   }
 }
 
-// Clean minimalist geometric stroke icons
 const CUSTOM_LINE_ICONS = {
   globe: `<circle cx="12" cy="12" r="9" fill="none" stroke="CURRENT" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z" fill="none" stroke="CURRENT" stroke-width="1.6"/>`,
   mail: `<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="CURRENT" stroke-width="1.6"/><path d="M4 6.5l8 6 8-6" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-  pulse: `<path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="CURRENT" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`,
+  pulse: `<path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="CURRENT" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>`,
 };
 
 const FONT_BUFFERS = {};
@@ -79,18 +78,21 @@ async function loadFontBuffers() {
   FONT_BUFFERS[600] = await fs.readFile(
     path.join(FONT_DIR, 'jetbrains-mono-latin-600-normal.woff2')
   );
+  FONT_BUFFERS[700] = await fs.readFile(
+    path.join(FONT_DIR, 'jetbrains-mono-latin-700-normal.woff2')
+  );
 }
 
-async function getEmbeddedFontCss(regularText, boldText) {
+async function getEmbeddedFontCss(regularText, semiText, boldText = '') {
   const cleanChars = (str) => [...new Set((str || ' ').replace(/\s+/g, ' '))].sort().join('');
-  const regChars = cleanChars(regularText + ' ');
-  const boldChars = cleanChars(boldText + ' ');
+  const entries = [
+    [400, cleanChars(regularText + ' ')],
+    [600, cleanChars(semiText + ' ')],
+    [700, cleanChars(boldText)],
+  ];
 
   const rules = [];
-  for (const [weight, chars] of [
-    [400, regChars],
-    [600, boldChars],
-  ]) {
+  for (const [weight, chars] of entries) {
     if (!chars.trim()) continue;
     const key = `${weight}:${chars}`;
     let b64 = FONT_SUBSET_CACHE.get(key);
@@ -164,6 +166,12 @@ function resolveBrandColor(hex, mode, theme) {
   if (mode === 'dark' && lum < 0.16) return theme.text;
   if (mode === 'light' && lum > 0.85) return '#B89B00';
   return fullHex;
+}
+
+function getBrandHex(slug, mode, theme) {
+  const si = ICON_MAP.get(slug);
+  if (si) return resolveBrandColor(si.hex, mode, theme);
+  return theme.accent;
 }
 
 function renderIcon(slug, x, y, size, mode, theme, overrideColor = null) {
@@ -261,12 +269,13 @@ function buildSampleData(username) {
 }
 
 /**
- * Extract 40x40 portrait grid with smooth pre-blur, clean portrait silhouette, and orphan pixel cleanup.
+ * Extract 40x40 portrait grid with smooth pre-blur, largest-connected-component head silhouette,
+ * and cinematic ruby/crimson tonal mapping (zero skull glare, zero stray islands).
  */
 async function buildAvatarGrid(config) {
   const avatarPath = path.join(ROOT, config.avatar.path);
   const meta = await sharp(avatarPath).metadata();
-  const crop = config.avatar.crop || { left: 0.17, top: 0.0, width: 0.52, height: 0.52 };
+  const crop = config.avatar.crop || { left: 0.16, top: 0.0, width: 0.51, height: 0.52 };
 
   const extractOpts = {
     left: Math.max(0, Math.round((meta.width || 460) * crop.left)),
@@ -275,10 +284,9 @@ async function buildAvatarGrid(config) {
     height: Math.min(meta.height || 460, Math.round((meta.height || 460) * crop.height)),
   };
 
-  // Smooth gently before downsampling so 40x40 halftone reads like crisp pixel art, not jagged noise
   const { data, info } = await sharp(avatarPath)
     .extract(extractOpts)
-    .blur(1.2)
+    .blur(0.75)
     .resize(40, 40, { fit: 'cover', kernel: 'lanczos3' })
     .removeAlpha()
     .raw()
@@ -286,7 +294,7 @@ async function buildAvatarGrid(config) {
 
   const W = info.width;
   const H = info.height;
-  const maskCenter = config.avatar.maskCenter || { x: 0.50, y: 0.49 };
+  const maskCenter = config.avatar.maskCenter || { x: 0.47, y: 0.50 };
   const maskRadius = config.avatar.maskRadius || { rx: 0.43, ry: 0.49 };
 
   const rawLum = new Float32Array(W * H);
@@ -305,21 +313,21 @@ async function buildAvatarGrid(config) {
       const ny = (y / (H - 1) - maskCenter.y) / maskRadius.ry;
       const dist = Math.hypot(nx, ny);
 
-      // Remove warm beige wall & edge clutter outside head silhouette
+      // Suppress right-side foreground phone prop and warm beige backdrop
+      const phoneZone = (x >= 32 && y >= 20) || (x >= 34 && y >= 15);
       const isWarmWall =
-        lum > 125 &&
-        r > g - 6 &&
-        g > b + 8 &&
-        Math.abs(r - g) < 48 &&
-        (dist > 0.54 || x < W * 0.20 || x > W * 0.82);
+        lum > 118 &&
+        r > g - 8 &&
+        g > b + 6 &&
+        Math.abs(r - g) < 52 &&
+        (dist > 0.58 || x < 7 || x > 32);
 
-      const outsideSilhouette = dist > 0.96 || (y < H * 0.34 && dist > 0.86 && lum > 105);
-
-      fgMask[y * W + x] = !isWarmWall && !outsideSilhouette ? 1 : 0;
+      const outsideSilhouette = dist > 0.96 || (y < 14 && dist > 0.87 && lum > 100);
+      fgMask[y * W + x] = !phoneZone && !isWarmWall && !outsideSilhouette ? 1 : 0;
     }
   }
 
-  // Morphological cleanup: remove isolated stray pixels with < 3 foreground neighbors
+  // Morphological cleanup
   const cleaned = new Uint8Array(fgMask);
   for (let pass = 0; pass < 2; pass++) {
     const src = pass === 0 ? fgMask : new Uint8Array(cleaned);
@@ -342,14 +350,44 @@ async function buildAvatarGrid(config) {
     }
   }
 
-  // Compute percentile tonal stretch over foreground pixels
+  // Keep only the largest connected silhouette so floating islands disappear
+  const visited = new Uint8Array(W * H);
+  let bestComp = [];
+  for (let i = 0; i < W * H; i++) {
+    if (!cleaned[i] || visited[i]) continue;
+    const q = [i];
+    visited[i] = 1;
+    const comp = [];
+    while (q.length) {
+      const cur = q.pop();
+      comp.push(cur);
+      const cx = cur % W;
+      const cy = Math.floor(cur / W);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = cx + dx;
+        const ny = cy + dy;
+        if (nx >= 0 && nx < W && ny >= 0 && ny < H) {
+          const ni = ny * W + nx;
+          if (cleaned[ni] && !visited[ni]) {
+            visited[ni] = 1;
+            q.push(ni);
+          }
+        }
+      }
+    }
+    if (comp.length > bestComp.length) bestComp = comp;
+  }
+
+  const finalMask = new Uint8Array(W * H);
+  for (const idx of bestComp) finalMask[idx] = 1;
+
   const fgValues = [];
   for (let i = 0; i < W * H; i++) {
-    if (cleaned[i]) fgValues.push(rawLum[i]);
+    if (finalMask[i]) fgValues.push(rawLum[i]);
   }
   fgValues.sort((a, b) => a - b);
-  const pLow = fgValues[Math.floor(fgValues.length * 0.04)] ?? 18;
-  const pHigh = fgValues[Math.floor(fgValues.length * 0.96)] ?? 232;
+  const pLow = fgValues[Math.floor(fgValues.length * 0.03)] ?? 15;
+  const pHigh = fgValues[Math.floor(fgValues.length * 0.97)] ?? 235;
   const span = Math.max(1, pHigh - pLow);
 
   const grid = [];
@@ -357,12 +395,11 @@ async function buildAvatarGrid(config) {
     const row = [];
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
-      if (!cleaned[i]) {
+      if (!finalMask[i]) {
         row.push(0);
       } else {
-        const norm = Math.max(0, Math.min(1, (rawLum[i] - pLow) / span));
-        const curved = Math.pow(norm, 0.96);
-        const level = Math.max(1, Math.min(7, Math.floor(curved * 6.999) + 1));
+        const norm = Math.pow(Math.max(0, Math.min(1, (rawLum[i] - pLow) / span)), 0.85);
+        const level = Math.max(1, Math.min(7, Math.floor(norm * 6.999) + 1));
         row.push(level);
       }
     }
@@ -373,9 +410,9 @@ async function buildAvatarGrid(config) {
 
 function cardHeaderMarkup(theme, title, subtitle, x = 36, y = 38, sampleBadge = false, width = 1280) {
   const parts = [
-    `<rect x="${x}" y="${y - 9}" width="7" height="7" rx="1.6" fill="${theme.accent}"/>`,
-    `<text x="${x + 15}" y="${y}" font-size="14" font-weight="600" fill="${theme.text}">${esc(title)}</text>`,
-    `<text x="${x + 15 + title.length * 9 + 14}" y="${y}" font-size="12" font-weight="400" fill="${theme.muted}">${esc(subtitle)}</text>`,
+    `<rect x="${x}" y="${y - 9}" width="7.5" height="7.5" rx="1.8" fill="${theme.accent}"/>`,
+    `<text x="${x + 16}" y="${y}" font-size="14" font-weight="600" fill="${theme.text}">${esc(title)}</text>`,
+    `<text x="${x + 16 + title.length * 9.2 + 14}" y="${y}" font-size="12" font-weight="400" fill="${theme.muted}">${esc(subtitle)}</text>`,
   ];
   if (sampleBadge) {
     parts.push(
@@ -385,9 +422,39 @@ function cardHeaderMarkup(theme, title, subtitle, x = 36, y = 38, sampleBadge = 
   return parts.join('\n  ');
 }
 
-function wrapSvg({ width, height, theme, fontCss, styleCss, body, title }) {
+function cornerBrackets(x, y, w, h, len, color, opacity = 0.4) {
+  const d = [
+    `M${x},${y + len}V${y}H${x + len}`,
+    `M${x + w - len},${y}H${x + w}V${y + len}`,
+    `M${x},${y + h - len}V${y + h}H${x + len}`,
+    `M${x + w - len},${y + h}H${x + w}V${y + h - len}`,
+  ].join(' ');
+  return `<path d="${d}" fill="none" stroke="${color}" stroke-opacity="${opacity}" stroke-width="1.2" stroke-linecap="round"/>`;
+}
+
+function wrapSvg({ width, height, mode, theme, fontCss, styleCss, defs = '', body, title, ambient = false }) {
+  const glowOpacity = mode === 'dark' ? '0.13' : '0.055';
+  const ambientBg = ambient
+    ? `<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="13.5" fill="url(#ambientGlow)"/>`
+    : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">
   <title>${esc(title)}</title>
+  <defs>
+    <linearGradient id="cardStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${theme.borderTop}"/>
+      <stop offset="35%" stop-color="${theme.border}"/>
+      <stop offset="100%" stop-color="${theme.border}"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${theme.bg}"/>
+      <stop offset="100%" stop-color="${theme.bgDeep}"/>
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="68%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="${theme.accent}" stop-opacity="${glowOpacity}"/>
+      <stop offset="100%" stop-color="${theme.accent}" stop-opacity="0"/>
+    </radialGradient>
+    ${defs}
+  </defs>
   <style>
     ${fontCss}
     svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -396,55 +463,60 @@ function wrapSvg({ width, height, theme, fontCss, styleCss, body, title }) {
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="12" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="14" fill="url(#cardBg)" stroke="url(#cardStroke)" stroke-width="1.15"/>
+  ${ambientBg}
   ${body}
 </svg>
 `;
 }
 
 // ============================================================================
-// 1. HEADER CARD (1280 x 420)
+// 1. HEADER CARD (1280 x 444) — Flagship OLED LED Matrix Hero
 // ============================================================================
-async function renderHeader(config, mode, avatarGrid) {
+async function renderHeader(config, mode, avatarGrid, ghData) {
   const theme = config.themes[mode];
   const W = 1280;
-  const H = 420;
+  const H = 444;
   const cycle = 13;
 
-  // Left: 40x40 portrait grid (x=36, y=30, pitch=9, size=7.6)
-  const pX = 36;
-  const pY = 30;
+  // Left: 40x40 portrait matrix in a hardware viewport bezel (optimized empty-cell batching)
+  const frameX = 32;
+  const frameY = 32;
+  const frameSize = 380;
+  const pX = frameX + 10;
+  const pY = frameY + 10;
   const pPitch = 9;
   const pSize = 7.6;
-  const portraitRects = [];
+
+  const emptyPortraitCoords = [];
+  const portraitFgRects = [];
 
   for (let r = 0; r < 40; r++) {
     for (let c = 0; c < 40; c++) {
       const level = avatarGrid[r][c];
-      let color;
+      const x = pX + c * pPitch;
+      const y = pY + r * pPitch;
       if (level === 0) {
-        color = theme.portrait[0];
-      } else if (mode === 'light') {
-        color = theme.portrait[8 - level];
+        emptyPortraitCoords.push(`M${x},${y}h${pSize}v${pSize}h-${pSize}z`);
       } else {
-        color = theme.portrait[level];
-      }
-      const x = (pX + c * pPitch).toFixed(1);
-      const y = (pY + r * pPitch).toFixed(1);
-      if (level === 0) {
-        portraitRects.push(
-          `<rect x="${x}" y="${y}" width="${pSize}" height="${pSize}" rx="1.6" fill="${color}"/>`
-        );
-      } else {
+        const color = mode === 'light' ? theme.portrait[8 - level] : theme.portrait[level];
         const wave = Math.floor(((r + c) / 78) * 14);
-        portraitRects.push(
-          `<rect class="p p${wave}" x="${x}" y="${y}" width="${pSize}" height="${pSize}" rx="1.6" fill="${color}"/>`
+        portraitFgRects.push(
+          `<use class="p${wave}" href="#ps" x="${x}" y="${y}" fill="${color}"/>`
         );
       }
     }
   }
 
-  // Right: 5x7 pixel-font name on a 33x11 contribution grid
+  // Right top telemetry bar
+  const gX = 444;
+  const topBarY = 44;
+  const totalStr = fmtNum(ghData?.contributions?.total || 0);
+  const longestLen = ghData?.contributions?.streaks?.longest?.length || 0;
+  const topLeftLabel = `${config.username.toUpperCase()}  //  PROFILE`;
+  const topRightLabel = `${totalStr} CONTRIBS · ${longestLen}D STREAK`;
+
+  // Right LED Matrix Viewport containing 5x7 SAHIL
   const nameStr = (config.displayName || config.username).toUpperCase().slice(0, 8);
   const glyphs = [...nameStr].map((ch) => PIXEL_FONT[ch] || PIXEL_FONT[' ']);
   const textCols = glyphs.length * 5 + Math.max(0, glyphs.length - 1);
@@ -453,11 +525,16 @@ async function renderHeader(config, mode, avatarGrid) {
   const rows = 11;
   const padY = 2;
 
-  const gridWidth = 804;
-  const pitch = Math.floor(gridWidth / cols); // 24
-  const sqSize = pitch - 4; // 20
-  const gX = 436;
-  const gY = 32;
+  const matrixX = gX;
+  const matrixY = 60;
+  const matrixW = W - matrixX - 32; // 804
+  const pitch = 24;
+  const sqSize = 19.6;
+  const innerPadX = Math.floor((matrixW - (cols * pitch - 4.4)) / 2);
+  const innerPadY = 12;
+  const matrixH = rows * pitch - 4 + innerPadY * 2; // 284
+  const sqOriginX = matrixX + innerPadX;
+  const sqOriginY = matrixY + innerPadY;
 
   const letterSet = new Set();
   for (let li = 0; li < glyphs.length; li++) {
@@ -473,31 +550,43 @@ async function renderHeader(config, mode, avatarGrid) {
   }
 
   const rand = seededRand(2026);
-  const nameRects = [];
+  const nameBgStatic = [];
+  const nameBgAnim = [];
+  const nameGlowRects = [];
+  const nameLetterRects = [];
+  const nameSpecularRects = [];
+
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      const x = gX + c * pitch;
-      const y = gY + r * pitch;
+      const x = sqOriginX + c * pitch;
+      const y = sqOriginY + r * pitch;
       const isLetter = letterSet.has(`${r},${c}`);
       const rndLevel = rand() < 0.44 ? 0 : rand() < 0.74 ? 1 : rand() < 0.91 ? 2 : 3;
 
       if (isLetter) {
         const bucket = Math.min(15, Math.floor((c / cols) * 16));
-        const sweepColor = mode === 'dark' ? '#FF6B6E' : '#F4484D';
-        const litColor = mode === 'dark' ? '#E5161D' : theme.squares[3];
-        nameRects.push(
-          `<rect class="nl nl${bucket}" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.4" fill="${litColor}" style="--r:${theme.squares[rndLevel]};--lit:${litColor};--sw:${sweepColor}"/>`
+        const sweepColor = mode === 'dark' ? '#FF8B8E' : '#FF5A5E';
+        const litColor = mode === 'dark' ? '#EE1A22' : theme.squares[3];
+        if (mode === 'dark') {
+          nameGlowRects.push(
+            `<use class="ng${bucket}" href="#ns" x="${x}" y="${y}" fill="#FF242B" fill-opacity="0.44"/>`
+          );
+        }
+        nameLetterRects.push(
+          `<use class="nl${bucket}" href="#ns" x="${x}" y="${y}" fill="${litColor}" style="--r:${theme.squares[rndLevel]};--lit:${litColor};--sw:${sweepColor}"/>`
+        );
+        // Subtle 1.5px top LED glass sheen (resting fill-opacity ensures reduced-motion stays delicate)
+        nameSpecularRects.push(
+          `<rect class="gl${bucket}" x="${x + 3}" y="${y + 2}" width="${(sqSize - 6).toFixed(1)}" height="1.5" rx="0.75" fill="#FFFFFF" fill-opacity="${mode === 'dark' ? '0.20' : '0.16'}"/>`
         );
       } else {
         const bgColor = theme.squares[0];
         if (rndLevel === 0) {
-          nameRects.push(
-            `<rect x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.4" fill="${bgColor}"/>`
-          );
+          nameBgStatic.push(`<use href="#ns" x="${x}" y="${y}" fill="${bgColor}"/>`);
         } else {
           const bucket = Math.min(11, Math.floor((c / cols) * 12));
-          nameRects.push(
-            `<rect class="nb nb${bucket}" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3.4" fill="${bgColor}" style="--r:${theme.squares[rndLevel]};--empty:${bgColor}"/>`
+          nameBgAnim.push(
+            `<use class="nb${bucket}" href="#ns" x="${x}" y="${y}" fill="${bgColor}" style="--r:${theme.squares[rndLevel]};--empty:${bgColor}"/>`
           );
         }
       }
@@ -512,10 +601,20 @@ async function renderHeader(config, mode, avatarGrid) {
     }`,
     `@keyframes nameLit {
       0%, 10% { fill: var(--r); }
-      19%, 49% { fill: var(--lit); }
-      55% { fill: var(--sw); }
+      19%, 48% { fill: var(--lit); }
+      54% { fill: var(--sw); }
       61%, 88% { fill: var(--lit); }
       96%, 100% { fill: var(--r); }
+    }`,
+    `@keyframes nameGlow {
+      0%, 14% { opacity: 0; }
+      22%, 88% { opacity: 1; }
+      96%, 100% { opacity: 0; }
+    }`,
+    `@keyframes glintOn {
+      0%, 14% { opacity: 0; }
+      22%, 88% { opacity: 1; }
+      96%, 100% { opacity: 0; }
     }`,
     `@keyframes bgGraph {
       0%, 10% { fill: var(--r); }
@@ -527,66 +626,139 @@ async function renderHeader(config, mode, avatarGrid) {
       22%, 88% { opacity: 1; }
       96%, 100% { opacity: 0; }
     }`,
+    `@keyframes blink {
+      0%, 48% { opacity: 1; }
+      52%, 100% { opacity: 0.14; }
+    }`,
+    `@keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }`,
     `.meta { animation: metaFade ${cycle}s ease-in-out infinite; }`,
+    `.cursor { animation: blink 1.1s steps(1) infinite; }`,
+    `.liveDot { animation: pulseDot 2.2s ease-in-out infinite; }`,
   ];
 
   for (let i = 0; i < 15; i++) {
     styleParts.push(`.p${i} { animation: popPortrait ${cycle}s ease-out ${(i * 0.08).toFixed(2)}s infinite; }`);
   }
   for (let i = 0; i < 16; i++) {
-    styleParts.push(`.nl${i} { animation: nameLit ${cycle}s ease-in-out ${(i * 0.075).toFixed(2)}s infinite; }`);
+    const d = (i * 0.075).toFixed(2);
+    styleParts.push(`.nl${i} { animation: nameLit ${cycle}s ease-in-out ${d}s infinite; }`);
+    styleParts.push(`.ng${i} { animation: nameGlow ${cycle}s ease-in-out ${d}s infinite; }`);
+    styleParts.push(`.gl${i} { animation: glintOn ${cycle}s ease-in-out ${d}s infinite; }`);
   }
   for (let i = 0; i < 12; i++) {
     styleParts.push(`.nb${i} { animation: bgGraph ${cycle}s ease-in-out ${(i * 0.06).toFixed(2)}s infinite; }`);
   }
 
-  const textY = gY + rows * pitch + 42;
+  const roleY = matrixY + matrixH + 34;
   const roleText = config.role;
   const locText = config.location;
-  const fontCss = await getEmbeddedFontCss(locText, roleText);
+  const statusText = config.status || 'Shipping open source';
+  const domainText = `github.com/${config.username}`;
+  const cursorX = Math.min(W - 44, gX + Math.round(roleText.length * 10.22) + 6);
+
+  const fontCss = await getEmbeddedFontCss(
+    `${locText} ${statusText} ${topLeftLabel} ${topRightLabel} ${domainText} ·`,
+    `${roleText} ${topLeftLabel}`
+  );
+
+  const defs = `
+    <rect id="ps" width="${pSize}" height="${pSize}" rx="1.6"/>
+    <rect id="ns" width="${sqSize}" height="${sqSize}" rx="3.8"/>
+    <filter id="ledGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+    </filter>`;
+
+  const bezelFill = mode === 'dark' ? '#080304' : '#F3E5DC';
+  const matrixFill = mode === 'dark' ? '#0B0405' : '#F5E8E0';
 
   const body = `
+  <rect x="${frameX}" y="${frameY}" width="${frameSize}" height="${frameSize}" rx="10" fill="${bezelFill}" stroke="${theme.border}" stroke-width="1"/>
+  ${cornerBrackets(frameX + 4, frameY + 4, frameSize - 8, frameSize - 8, 10, theme.accent, 0.45)}
   <g aria-label="Portrait grid">
-    ${portraitRects.join('\n    ')}
+    <path d="${emptyPortraitCoords.join('')}" fill="${theme.portrait[0]}"/>
+    ${portraitFgRects.join('')}
   </g>
+
+  <g>
+    <circle class="liveDot" cx="${gX + 4}" cy="${topBarY - 3.5}" r="3.2" fill="${theme.accent}"/>
+    <text x="${gX + 15}" y="${topBarY}" font-size="11" font-weight="600" letter-spacing="0.8" fill="${theme.muted}">${esc(topLeftLabel)}</text>
+    <text x="${W - 32}" y="${topBarY}" text-anchor="end" font-size="11" font-weight="400" letter-spacing="0.5" fill="${theme.muted}">${esc(topRightLabel)}</text>
+  </g>
+
+  <rect x="${matrixX}" y="${matrixY}" width="${matrixW}" height="${matrixH}" rx="10" fill="${matrixFill}" stroke="${theme.border}" stroke-width="1"/>
+  ${cornerBrackets(matrixX + 4, matrixY + 4, matrixW - 8, matrixH - 8, 10, theme.accent, 0.35)}
   <g aria-label="Name contribution grid">
-    ${nameRects.join('\n    ')}
+    ${nameBgStatic.join('')}
+    ${nameBgAnim.join('')}
+    ${mode === 'dark' ? `<g filter="url(#ledGlow)">${nameGlowRects.join('')}</g>` : ''}
+    ${nameLetterRects.join('')}
+    ${nameSpecularRects.join('')}
   </g>
+
   <g class="meta">
-    <text x="${gX}" y="${textY}" font-size="16" font-weight="600" fill="${theme.text}">${esc(roleText)}</text>
-    <rect x="${gX}" y="${textY + 17}" width="6.5" height="6.5" rx="1.5" fill="${theme.accent}"/>
-    <text x="${gX + 14}" y="${textY + 24}" font-size="13" font-weight="400" fill="${theme.muted}">${esc(locText)}</text>
+    <text x="${gX}" y="${roleY}" font-size="17" font-weight="600" fill="${theme.text}">${esc(roleText)}</text>
+    <rect class="cursor" x="${cursorX}" y="${roleY - 13.5}" width="8" height="15.5" rx="1.5" fill="${theme.accent}"/>
+    <line x1="${gX}" y1="${roleY + 13}" x2="${W - 32}" y2="${roleY + 13}" stroke="${theme.border}" stroke-width="1"/>
+    <rect x="${gX}" y="${roleY + 25}" width="6.5" height="6.5" rx="1.5" fill="${theme.accent}"/>
+    <text x="${gX + 14}" y="${roleY + 32}" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(locText)}  ·  ${esc(statusText)}</text>
+    <text x="${W - 32}" y="${roleY + 32}" text-anchor="end" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(domainText)}</text>
   </g>`;
 
   return wrapSvg({
     width: W,
     height: H,
+    mode,
     theme,
     fontCss,
     styleCss: styleParts.join('\n    '),
+    defs,
     body,
     title: `${config.fullName} — ${config.role}`,
+    ambient: true,
   });
 }
 
 // ============================================================================
-// 2. ABOUT CARD (1280 x 288)
+// 2. ABOUT CARD (1280 x 312) — Multi-Lane Animated git log --graph
 // ============================================================================
 async function renderAbout(config, mode) {
   const theme = config.themes[mode];
   const W = 1280;
   const items = config.about;
-  const rowH = 34;
-  const startY = 82;
+  const rowH = 38;
+  const startY = 86;
   const H = startY + items.length * rowH + 16;
   const cycle = 12;
 
-  const lineTop = startY - 4;
-  const lineBottom = startY + (items.length - 1) * rowH - 4;
-  const lineLen = Math.max(10, lineBottom - lineTop);
+  const mainX = 48;
+  const featX = 68;
+  const yOf = (i) => startY + i * rowH - 4;
+  const lineTop = yOf(0);
+  const lineBottom = yOf(items.length - 1);
+  const mainLen = Math.max(10, lineBottom - lineTop);
 
-  let regularChars = 'about git log --graph (HEAD -> main)';
-  let boldChars = 'about (HEAD -> main)';
+  // Build organic side branch curve for commits on lane 1 (indices 2..3 branching from 4 and merging into 1)
+  const featIndices = items.map((it, i) => (it.lane === 1 ? i : -1)).filter((i) => i >= 0);
+  let featPathMarkup = '';
+  let featLen = 0;
+  if (featIndices.length > 0) {
+    const fTop = featIndices[0];
+    const fBot = featIndices[featIndices.length - 1];
+    const mergeY = yOf(Math.max(0, fTop - 1));
+    const topY = yOf(fTop);
+    const botY = yOf(fBot);
+    const forkY = yOf(Math.min(items.length - 1, fBot + 1));
+    const d = `M ${mainX} ${mergeY} C ${mainX} ${mergeY + 18}, ${featX} ${topY - 18}, ${featX} ${topY} L ${featX} ${botY} C ${featX} ${botY + 18}, ${mainX} ${forkY - 18}, ${mainX} ${forkY}`;
+    featLen = Math.round((forkY - mergeY) + 40);
+    const featColor = mode === 'dark' ? '#9A252A' : '#D86A66';
+    featPathMarkup = `<path class="featBranch" d="${d}" fill="none" stroke="${featColor}" stroke-width="1.6" stroke-linecap="round"/>`;
+  }
+
+  let regularChars = 'about git log --graph --oneline HEAD -> main feat/labs';
+  let semiChars = 'about HEAD -> main';
 
   const rowsMarkup = items.map((item, idx) => {
     const hash = crypto
@@ -595,32 +767,66 @@ async function renderAbout(config, mode) {
       .digest('hex')
       .slice(0, 7);
     const y = startY + idx * rowH;
+    const cx = item.lane === 1 ? featX : mainX;
     regularChars += hash + item.message + item.date;
+    if (item.highlight) semiChars += item.highlight;
 
     const isHead = idx === 0;
+
     const nodeSvg = isHead
-      ? `<circle cx="48" cy="${y - 4}" r="4.8" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="2"/>`
-      : `<rect x="44.5" y="${y - 7.5}" width="7" height="7" rx="1.6" fill="${theme.accent}"/>`;
+      ? `<circle cx="${cx}" cy="${y - 4}" r="8.5" fill="${theme.accent}" fill-opacity="0.18"/>
+         <circle cx="${cx}" cy="${y - 4}" r="4.8" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="2.1"/>`
+      : item.lane === 1
+      ? `<circle cx="${cx}" cy="${y - 4}" r="3.8" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="1.8"/>`
+      : `<rect x="${cx - 3.5}" y="${y - 7.5}" width="7" height="7" rx="1.8" fill="${theme.accent}" fill-opacity="${(1 - idx * 0.08).toFixed(2)}"/>`;
 
-    const headTag = isHead
-      ? `<tspan dx="9" fill="${theme.accent}" font-weight="600">(HEAD -&gt; main)</tspan>`
-      : '';
+    let msgMarkup = esc(item.message);
+    if (item.highlight && item.message.includes(item.highlight)) {
+      const [before, ...rest] = item.message.split(item.highlight);
+      const after = rest.join(item.highlight);
+      msgMarkup = `${esc(before)}<tspan font-weight="600" fill="${theme.text}">${esc(item.highlight)}</tspan>${esc(after)}`;
+    }
 
-    const hashColor = mode === 'dark' ? '#9A7975' : '#8E615C';
+    const hashColor = mode === 'dark' ? '#9B7571' : '#8F5F5A';
+    const msgBaseColor = mode === 'dark' ? '#E4D4CE' : '#351D1E';
+    const hashX = 92;
+
+    if (isHead) {
+      const badgeX = 162;
+      const badgeW = 114;
+      return `<g class="row r${idx}">
+      ${nodeSvg}
+      <text x="${hashX}" y="${y}" font-size="13.5" font-weight="400" fill="${hashColor}">${hash}</text>
+      <rect x="${badgeX}" y="${y - 14.5}" width="${badgeW}" height="20" rx="5" fill="${theme.accentSoft}" stroke="${theme.accent}" stroke-opacity="0.48" stroke-width="0.9"/>
+      <text x="${badgeX + badgeW / 2}" y="${y - 0.5}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${theme.accent}">HEAD -&gt; main</text>
+      <text x="${badgeX + badgeW + 14}" y="${y}" font-size="13.5" font-weight="400" fill="${msgBaseColor}">${msgMarkup}</text>
+      <text x="${W - 38}" y="${y}" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(item.date)}</text>
+    </g>`;
+    }
+
     return `<g class="row r${idx}">
       ${nodeSvg}
-      <text x="68" y="${y}" font-size="13.5" font-weight="400" fill="${theme.text}"><tspan fill="${hashColor}">${hash}</tspan>${headTag}<tspan dx="11">${esc(item.message)}</tspan></text>
-      <text x="${W - 36}" y="${y}" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(item.date)}</text>
+      <text x="${hashX}" y="${y}" font-size="13.5" font-weight="400" fill="${hashColor}">${hash}</text>
+      <text x="162" y="${y}" font-size="13.5" font-weight="400" fill="${msgBaseColor}">${msgMarkup}</text>
+      <text x="${W - 38}" y="${y}" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(item.date)}</text>
     </g>`;
   });
 
   const styleParts = [
     `@keyframes branchDraw {
-      0%, 3% { stroke-dashoffset: ${lineLen}; }
+      0%, 3% { stroke-dashoffset: ${mainLen}; }
       22%, 88% { stroke-dashoffset: 0; }
-      96%, 100% { stroke-dashoffset: ${lineLen}; }
+      96%, 100% { stroke-dashoffset: ${mainLen}; }
     }`,
-    `.branch { stroke-dasharray: ${lineLen}; stroke-dashoffset: 0; animation: branchDraw ${cycle}s ease-in-out infinite; }`,
+    `.branch { stroke-dasharray: ${mainLen}; stroke-dashoffset: 0; animation: branchDraw ${cycle}s ease-in-out infinite; }`,
+    featLen > 0
+      ? `@keyframes featDraw {
+          0%, 8% { stroke-dashoffset: ${featLen}; }
+          26%, 88% { stroke-dashoffset: 0; }
+          96%, 100% { stroke-dashoffset: ${featLen}; }
+        }
+        .featBranch { stroke-dasharray: ${featLen}; stroke-dashoffset: 0; animation: featDraw ${cycle}s ease-in-out infinite; }`
+      : '',
     `@keyframes commitIn {
       0%, 4% { opacity: 0; transform: translateX(-5px); }
       14%, 88% { opacity: 1; transform: translateX(0); }
@@ -628,28 +834,38 @@ async function renderAbout(config, mode) {
     }`,
   ];
   for (let i = 0; i < items.length; i++) {
-    styleParts.push(`.r${i} { animation: commitIn ${cycle}s ease-out ${(i * 0.22).toFixed(2)}s infinite; }`);
+    styleParts.push(`.r${i} { animation: commitIn ${cycle}s ease-out ${(i * 0.2).toFixed(2)}s infinite; }`);
   }
 
-  const fontCss = await getEmbeddedFontCss(regularChars, boldChars);
+  const defs = `
+    <linearGradient id="branchGrad" gradientUnits="userSpaceOnUse" x1="${mainX}" y1="${lineTop}" x2="${mainX}" y2="${lineBottom}">
+      <stop offset="0%" stop-color="${theme.accent}"/>
+      <stop offset="100%" stop-color="${theme.accent}" stop-opacity="0.35"/>
+    </linearGradient>`;
+
+  const fontCss = await getEmbeddedFontCss(regularChars, semiChars);
   const body = `
-  ${cardHeaderMarkup(theme, 'about', 'git log --graph')}
-  <line class="branch" x1="48" y1="${lineTop}" x2="48" y2="${lineBottom}" stroke="${theme.accent}" stroke-width="1.5" stroke-linecap="round"/>
+  ${cardHeaderMarkup(theme, 'about', 'git log --graph --oneline')}
+  <rect class="r0" x="28" y="${startY - 20}" width="${W - 56}" height="30" rx="7" fill="${theme.tileBg}" stroke="${theme.border}" stroke-width="0.8"/>
+  <line class="branch" x1="${mainX}" y1="${lineTop}" x2="${mainX}" y2="${lineBottom}" stroke="url(#branchGrad)" stroke-width="1.8" stroke-linecap="round"/>
+  ${featPathMarkup}
   ${rowsMarkup.join('\n  ')}`;
 
   return wrapSvg({
     width: W,
     height: H,
+    mode,
     theme,
     fontCss,
-    styleCss: styleParts.join('\n    '),
+    styleCss: styleParts.filter(Boolean).join('\n    '),
+    defs,
     body,
     title: 'About Sahil More — git log',
   });
 }
 
 // ============================================================================
-// 3. STACK CARD (1280 x 284)
+// 3. STACK CARD (1280 x 308) — Precision Hardware Dock with Brand Auras
 // ============================================================================
 async function renderStack(config, mode) {
   const theme = config.themes[mode];
@@ -661,26 +877,38 @@ async function renderStack(config, mode) {
   const gapX = 12;
   const gapY = 12;
   const tileW = Math.floor((W - padX * 2 - gapX * (cols - 1)) / cols); // 140
-  const tileH = 92;
-  const startY = 66;
+  const tileH = 100;
+  const startY = 70;
   const H = startY + rows * tileH + (rows - 1) * gapY + 26;
   const cycle = 11.5;
 
-  let regularChars = `stack ls ~/stack | wc -l ${stack.length}`;
-  const boldChars = 'stack';
+  const rightMeta = 'LANGUAGES · APPS · AI/ML · INFRA';
+  let regularChars = `stack ls ~/stack | wc -l ${stack.length} 0123456789 ${rightMeta}`;
+  const semiChars = 'stack';
 
+  const auraDefs = [];
   const tilesMarkup = stack.map((item, idx) => {
     const r = Math.floor(idx / cols);
     const c = idx % cols;
     const x = padX + c * (tileW + gapX);
     const y = startY + r * (tileH + gapY);
+    const num = String(idx + 1).padStart(2, '0');
+    const brandCol = getBrandHex(item.icon, mode, theme);
     regularChars += item.name;
 
-    const iconSvg = renderIcon(item.icon, x + (tileW - 28) / 2, y + 18, 28, mode, theme);
+    if (mode === 'dark') {
+      auraDefs.push(
+        `<radialGradient id="au${idx}" cx="50%" cy="42%" r="48%"><stop offset="0%" stop-color="${brandCol}" stop-opacity="0.16"/><stop offset="100%" stop-color="${brandCol}" stop-opacity="0"/></radialGradient>`
+      );
+    }
+
+    const iconSvg = renderIcon(item.icon, x + (tileW - 28) / 2, y + 23, 28, mode, theme);
     return `<g class="tile t${idx}">
-      <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${theme.tileBg}"/>
+      <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="url(#tileGrad)" stroke="url(#tileStroke)" stroke-width="0.95"/>
+      ${mode === 'dark' ? `<rect x="${x + 1}" y="${y + 1}" width="${tileW - 2}" height="${tileH - 2}" rx="9" fill="url(#au${idx})"/>` : ''}
+      <text x="${x + tileW - 10}" y="${y + 16}" text-anchor="end" font-size="9.5" font-weight="400" fill="${theme.muted}" fill-opacity="0.46">${num}</text>
       ${iconSvg}
-      <text x="${x + tileW / 2}" y="${y + 72}" text-anchor="middle" font-size="12" font-weight="400" fill="${theme.text}">${esc(item.name)}</text>
+      <text x="${x + tileW / 2}" y="${y + 80}" text-anchor="middle" font-size="12" font-weight="400" fill="${theme.text}">${esc(item.name)}</text>
     </g>`;
   });
 
@@ -693,32 +921,47 @@ async function renderStack(config, mode) {
     }`,
   ];
   for (let i = 0; i < stack.length; i++) {
-    styleParts.push(`.t${i} { animation: flipTile ${cycle}s ease-out ${(i * 0.1).toFixed(2)}s infinite; }`);
+    styleParts.push(`.t${i} { animation: flipTile ${cycle}s ease-out ${(i * 0.095).toFixed(2)}s infinite; }`);
   }
 
-  const fontCss = await getEmbeddedFontCss(regularChars, boldChars);
+  const defs = `
+    <linearGradient id="tileGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${theme.tileBg}"/>
+      <stop offset="100%" stop-color="${theme.tileBgBottom}"/>
+    </linearGradient>
+    <linearGradient id="tileStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${theme.borderTop}" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="${theme.tileBorder}"/>
+      <stop offset="100%" stop-color="${theme.tileBorder}"/>
+    </linearGradient>
+    ${auraDefs.join('\n    ')}`;
+
+  const fontCss = await getEmbeddedFontCss(regularChars, semiChars);
   const body = `
   ${cardHeaderMarkup(theme, 'stack', `ls ~/stack | wc -l ${stack.length}`)}
+  <text x="${W - 36}" y="38" text-anchor="end" font-size="10.5" font-weight="400" letter-spacing="0.6" fill="${theme.muted}" fill-opacity="0.8">${esc(rightMeta)}</text>
   ${tilesMarkup.join('\n  ')}`;
 
   return wrapSvg({
     width: W,
     height: H,
+    mode,
     theme,
     fontCss,
     styleCss: styleParts.join('\n    '),
+    defs,
     body,
     title: 'Tech Stack',
   });
 }
 
 // ============================================================================
-// 4. STATS CARD (630 x 332) — Half width
+// 4. STATS CARD (630 x 356) — Precision VU-Meter Towers + Active Days Strip
 // ============================================================================
 async function renderStats(config, mode, ghData) {
   const theme = config.themes[mode];
   const W = 630;
-  const H = 332;
+  const H = 356;
   const cycle = 11;
   const isSample = Boolean(ghData.isSample);
 
@@ -730,24 +973,32 @@ async function renderStats(config, mode, ghData) {
     { label: 'Repos', value: ghData.stats.repos },
   ];
 
+  const activeDays = (ghData.contributions?.weeks || [])
+    .flat()
+    .filter((d) => d.count > 0).length;
+  const totalContribs = ghData.contributions?.total || 0;
+
   const maxBlocks = 10;
-  const blockW = 46;
-  const blockH = 12;
+  const blockW = 48;
+  const blockH = 11.5;
   const blockGap = 4;
   const pitchY = blockH + blockGap;
-  const baseBottomY = 274;
-  const colSpacing = 112;
-  const startX = 91;
+  const baseBottomY = 266;
+  const colSpacing = 108;
+  const startX = 112;
 
-  let regularChars = 'stats log scale Sample data';
-  let boldChars = 'stats';
+  const footerLeft = `${fmtNum(activeDays)} active days`;
+  const footerRight = `${fmtNum(totalContribs)} yearly contribs`;
+  let regularChars = `stats log scale Sample data 1k+ 10 0 ${footerLeft} ${footerRight} ·`;
+  let semiChars = `stats ${footerLeft}`;
 
   const towersMarkup = [];
+  const capGlowMarkup = [];
   const styleParts = [
     `@keyframes dropBlock {
-      0%, 5% { opacity: 0; transform: translateY(-22px); }
+      0%, 5% { opacity: 0; transform: translateY(-18px); }
       15%, 88% { opacity: 1; transform: translateY(0); }
-      96%, 100% { opacity: 0; transform: translateY(-8px); }
+      96%, 100% { opacity: 0; transform: translateY(-7px); }
     }`,
     `@keyframes numPop {
       0%, 10% { opacity: 0; }
@@ -763,72 +1014,102 @@ async function renderStats(config, mode, ghData) {
     const bx = cx - blockW / 2;
     const valStr = fmtNum(m.value);
     regularChars += m.label;
-    boldChars += valStr;
+    semiChars += valStr;
 
     const count =
       m.value <= 0
         ? 0
         : Math.max(1, Math.min(maxBlocks, Math.round(Math.log10(m.value + 1) * 2.75)));
 
-    // Subtle recessed slot grid
     for (let b = 0; b < maxBlocks; b++) {
       const y = baseBottomY - (b + 1) * pitchY;
       towersMarkup.push(
-        `<rect x="${bx}" y="${y}" width="${blockW}" height="${blockH}" rx="2.8" fill="${theme.squares[0]}"/>`
+        `<rect x="${bx}" y="${y.toFixed(1)}" width="${blockW}" height="${blockH}" rx="2.6" fill="${theme.squares[0]}"/>`
       );
     }
 
-    // Active dropping blocks
     for (let b = 0; b < count; b++) {
       const y = baseBottomY - (b + 1) * pitchY;
-      const shadeIdx =
-        count === 1
-          ? 3
-          : Math.min(4, Math.max(1, Math.round(1 + (b / (count - 1)) * (count >= 6 ? 3 : 2.3))));
+      const isTop = b === count - 1;
+      const shadeIdx = isTop
+        ? 4
+        : Math.min(3, Math.max(1, Math.round(1 + (b / Math.max(1, count - 1)) * 2.2)));
       const color = theme.squares[shadeIdx];
       const cls = `b${animIdx}`;
       const delay = (colIdx * 0.14 + b * 0.075).toFixed(2);
       styleParts.push(`.${cls} { animation: dropBlock ${cycle}s cubic-bezier(0.22,1,0.36,1) ${delay}s infinite; }`);
+      if (isTop && mode === 'dark') {
+        capGlowMarkup.push(
+          `<rect class="${cls}" x="${bx}" y="${y.toFixed(1)}" width="${blockW}" height="${blockH}" rx="2.6" fill="#FF3B40" fill-opacity="0.58"/>`
+        );
+      }
       towersMarkup.push(
-        `<rect class="${cls}" x="${bx}" y="${y}" width="${blockW}" height="${blockH}" rx="2.8" fill="${color}"/>`
+        `<rect class="${cls}" x="${bx}" y="${y.toFixed(1)}" width="${blockW}" height="${blockH}" rx="2.6" fill="${color}"/>`
       );
       animIdx += 1;
     }
 
-    // Clean top-aligned numbers above the 10-slot grid (zero overlap with ghost slots)
-    const numY = baseBottomY - maxBlocks * pitchY - 16;
+    const numY = baseBottomY - maxBlocks * pitchY - 14;
     const numCls = `n${colIdx}`;
     const numDelay = (colIdx * 0.14 + count * 0.075 + 0.12).toFixed(2);
     styleParts.push(`.${numCls} { animation: numPop ${cycle}s ease-out ${numDelay}s infinite; }`);
     towersMarkup.push(
-      `<text class="${numCls}" x="${cx}" y="${numY}" text-anchor="middle" font-size="15" font-weight="600" fill="${m.value > 0 ? theme.text : theme.muted}">${esc(valStr)}</text>`,
-      `<text x="${cx}" y="${baseBottomY + 24}" text-anchor="middle" font-size="12" font-weight="400" fill="${theme.muted}">${esc(m.label)}</text>`
+      `<text class="${numCls}" x="${cx}" y="${numY.toFixed(1)}" text-anchor="middle" font-size="15.5" font-weight="600" fill="${m.value > 0 ? theme.text : theme.muted}">${esc(valStr)}</text>`,
+      `<text x="${cx}" y="${baseBottomY + 23}" text-anchor="middle" font-size="12" font-weight="400" fill="${theme.muted}">${esc(m.label)}</text>`
     );
   });
 
-  const fontCss = await getEmbeddedFontCss(regularChars, boldChars);
+  const axisMarkup = `
+  <line x1="76" y1="${(baseBottomY - 9 * pitchY - 5).toFixed(1)}" x2="${W - 36}" y2="${(baseBottomY - 9 * pitchY - 5).toFixed(1)}" stroke="${theme.border}" stroke-dasharray="2 5" stroke-opacity="0.55"/>
+  <line x1="76" y1="${(baseBottomY - 4 * pitchY - 5).toFixed(1)}" x2="${W - 36}" y2="${(baseBottomY - 4 * pitchY - 5).toFixed(1)}" stroke="${theme.border}" stroke-dasharray="2 5" stroke-opacity="0.55"/>
+  <text x="64" y="${(baseBottomY - 9 * pitchY - 2).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="400" fill="${theme.muted}" fill-opacity="0.55">1k+</text>
+  <text x="64" y="${(baseBottomY - 4 * pitchY - 2).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="400" fill="${theme.muted}" fill-opacity="0.55">10</text>
+  <text x="64" y="${baseBottomY - 2}" text-anchor="end" font-size="9.5" font-weight="400" fill="${theme.muted}" fill-opacity="0.55">0</text>
+  <line x1="76" y1="${baseBottomY + 4}" x2="${W - 36}" y2="${baseBottomY + 4}" stroke="${theme.border}" stroke-width="1"/>`;
+
+  const footerStrip = `
+  <rect x="1" y="308" width="${W - 2}" height="47" fill="${theme.tileBg}"/>
+  <line x1="1" y1="308" x2="${W - 1}" y2="308" stroke="${theme.border}" stroke-width="1"/>
+  <rect x="36" y="328" width="7" height="7" rx="1.6" fill="${theme.accent}"/>
+  <text x="51" y="336" font-size="12" font-weight="600" fill="${theme.text}">${esc(footerLeft)}</text>
+  <text x="${W - 36}" y="336" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(footerRight)}</text>`;
+
+  const defs = `
+    <clipPath id="statsClip"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="13.2"/></clipPath>
+    <filter id="capGlow" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>`;
+
+  const fontCss = await getEmbeddedFontCss(regularChars, semiChars);
   const body = `
-  ${cardHeaderMarkup(theme, 'stats', 'log scale', 36, 38, isSample, W)}
-  ${towersMarkup.join('\n  ')}`;
+  <g clip-path="url(#statsClip)">
+    ${cardHeaderMarkup(theme, 'stats', 'log scale', 36, 38, isSample, W)}
+    ${axisMarkup}
+    ${mode === 'dark' ? `<g filter="url(#capGlow)">${capGlowMarkup.join('')}</g>` : ''}
+    ${towersMarkup.join('\n    ')}
+    ${footerStrip}
+  </g>`;
 
   return wrapSvg({
     width: W,
     height: H,
+    mode,
     theme,
     fontCss,
     styleCss: styleParts.join('\n    '),
+    defs,
     body,
     title: 'GitHub Stats',
   });
 }
 
 // ============================================================================
-// 5. LANGUAGES CARD (630 x 332) — Half width, cohesive monochrome crimson
+// 5. LANGUAGES CARD (630 x 356) — Monotonic Ruby 10x10 Grid + Micro Bars
 // ============================================================================
 async function renderLanguages(config, mode, ghData) {
   const theme = config.themes[mode];
   const W = 630;
-  const H = 332;
+  const H = 356;
   const cycle = 12.5;
   const isSample = Boolean(ghData.isSample);
 
@@ -836,47 +1117,31 @@ async function renderLanguages(config, mode, ghData) {
   const topLangs = rawLangs.slice(0, 6);
   const otherPct = rawLangs.slice(6).reduce((s, l) => s + (l.percent || 0), 0);
 
-  const entries = topLangs.map((l) => ({
-    name: l.name,
-    percent: l.percent || 0,
-  }));
-  if (otherPct >= 0.5) {
-    entries.push({ name: 'Other', percent: otherPct });
-  }
+  const entries = topLangs.map((l) => ({ name: l.name, percent: l.percent || 0 }));
+  if (otherPct >= 0.5) entries.push({ name: 'Other', percent: otherPct });
 
-  // Largest Remainder Method -> exact 100 squares
   const sumPct = entries.reduce((s, e) => s + e.percent, 0) || 1;
   const exact = entries.map((e) => (e.percent / sumPct) * 100);
   const floors = exact.map((v) => Math.floor(v));
   let remainder = 100 - floors.reduce((s, v) => s + v, 0);
-  const order = exact
-    .map((v, i) => ({ i, frac: v - floors[i] }))
-    .sort((a, b) => b.frac - a.frac);
-  for (let k = 0; k < remainder && k < order.length; k++) {
-    floors[order[k].i] += 1;
-  }
+  const order = exact.map((v, i) => ({ i, frac: v - floors[i] })).sort((a, b) => b.frac - a.frac);
+  for (let k = 0; k < remainder && k < order.length; k++) floors[order[k].i] += 1;
 
   const shades = theme.langShades;
   const allocated = entries
-    .map((e, i) => ({
-      ...e,
-      squares: floors[i],
-      color: shades[Math.min(i, shades.length - 1)],
-    }))
+    .map((e, i) => ({ ...e, squares: floors[i], color: shades[Math.min(i, shades.length - 1)] }))
     .filter((e) => e.squares > 0);
 
   const cells = [];
   for (const lang of allocated) {
-    for (let k = 0; k < lang.squares; k++) {
-      cells.push(lang.color);
-    }
+    for (let k = 0; k < lang.squares; k++) cells.push(lang.color);
   }
   while (cells.length < 100) cells.push(theme.squares[0]);
 
   const gX = 36;
-  const gY = 74;
-  const pitch = 22.5;
-  const sqSize = 18.2;
+  const gY = 72;
+  const pitch = 21.8;
+  const sqSize = 17.6;
 
   const gridMarkup = [];
   const styleParts = [
@@ -886,7 +1151,6 @@ async function renderLanguages(config, mode, ghData) {
       96%, 100% { opacity: 0; }
     }`,
   ];
-
   for (let w = 0; w < 25; w++) {
     styleParts.push(`.w${w} { animation: fillSq ${cycle}s ease-out ${(w * 0.075).toFixed(2)}s infinite; }`);
   }
@@ -903,48 +1167,68 @@ async function renderLanguages(config, mode, ghData) {
     );
   }
 
-  let regularChars = 'languages 1 sq = 1% Sample data';
-  let boldChars = 'languages';
+  const topLangName = allocated[0]?.name || 'Code';
+  const summaryLeft = `Top: ${topLangName}`;
+  const summaryRight = `${rawLangs.length} languages · ${ghData.stats.repos} repos`;
+  let regularChars = `languages 1 sq = 1% Sample data ${summaryLeft} ${summaryRight}`;
+  let semiChars = `languages ${summaryLeft}`;
 
-  const legX = 294;
-  const legStartY = 94;
-  const legGap = 30;
+  const legX = 286;
+  const barMaxW = W - legX - 36; // 308
+  const legStartY = 86;
+  const legGap = 31;
   const legendMarkup = allocated.map((lang, idx) => {
     const y = legStartY + idx * legGap;
     const pctStr = `${lang.squares}%`;
+    const barW = Math.max(4, Math.round((lang.squares / 100) * barMaxW));
     regularChars += lang.name + pctStr;
-    boldChars += pctStr;
+    semiChars += pctStr;
     return `<g>
-      <rect x="${legX}" y="${y - 10}" width="11" height="11" rx="2.5" fill="${lang.color}"/>
-      <text x="${legX + 20}" y="${y}" font-size="13" font-weight="400" fill="${theme.text}">${esc(lang.name)}</text>
-      <text x="${W - 36}" y="${y}" text-anchor="end" font-size="13" font-weight="600" fill="${theme.muted}">${pctStr}</text>
+      <rect x="${legX}" y="${y - 9.5}" width="10" height="10" rx="2.4" fill="${lang.color}"/>
+      <text x="${legX + 18}" y="${y}" font-size="12.5" font-weight="400" fill="${theme.text}">${esc(lang.name)}</text>
+      <text x="${W - 36}" y="${y}" text-anchor="end" font-size="12.5" font-weight="600" fill="${theme.muted}">${pctStr}</text>
+      <rect x="${legX}" y="${y + 6.5}" width="${barMaxW}" height="3" rx="1.5" fill="${theme.squares[0]}"/>
+      <rect x="${legX}" y="${y + 6.5}" width="${barW}" height="3" rx="1.5" fill="${lang.color}"/>
     </g>`;
   });
 
-  const fontCss = await getEmbeddedFontCss(regularChars, boldChars);
+  const footerStrip = `
+  <rect x="1" y="308" width="${W - 2}" height="47" fill="${theme.tileBg}"/>
+  <line x1="1" y1="308" x2="${W - 1}" y2="308" stroke="${theme.border}" stroke-width="1"/>
+  <rect x="36" y="328" width="7" height="7" rx="1.6" fill="${theme.accent}"/>
+  <text x="51" y="336" font-size="12" font-weight="600" fill="${theme.text}">${esc(summaryLeft)}</text>
+  <text x="${W - 36}" y="336" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(summaryRight)}</text>`;
+
+  const defs = `<clipPath id="langClip"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="13.2"/></clipPath>`;
+  const fontCss = await getEmbeddedFontCss(regularChars, semiChars);
   const body = `
-  ${cardHeaderMarkup(theme, 'languages', '1 sq = 1%', 36, 38, isSample, W)}
-  ${gridMarkup.join('\n  ')}
-  ${legendMarkup.join('\n  ')}`;
+  <g clip-path="url(#langClip)">
+    ${cardHeaderMarkup(theme, 'languages', '1 sq = 1%', 36, 38, isSample, W)}
+    ${gridMarkup.join('\n    ')}
+    ${legendMarkup.join('\n    ')}
+    ${footerStrip}
+  </g>`;
 
   return wrapSvg({
     width: W,
     height: H,
+    mode,
     theme,
     fontCss,
     styleCss: styleParts.join('\n    '),
+    defs,
     body,
     title: 'Languages Breakdown',
   });
 }
 
 // ============================================================================
-// 6. STREAK CARD (1280 x 288) — Full width
+// 6. STREAK CARD (1280 x 314) — Textured 124-Day Glow + Elevated Hero KPI
 // ============================================================================
 async function renderStreak(config, mode, ghData) {
   const theme = config.themes[mode];
   const W = 1280;
-  const H = 288;
+  const H = 314;
   const cycle = 14;
   const isSample = Boolean(ghData.isSample);
 
@@ -974,25 +1258,32 @@ async function renderStreak(config, mode, ghData) {
     return 4;
   };
 
-  // Muted base tones so the longest streak lights up cleanly without harsh borders
   const basePalette =
     mode === 'dark'
-      ? ['#24100F', '#420F12', '#641116', '#8A1218', '#B4131A']
-      : ['#F1E2DD', '#F4CBC5', '#EC9E96', '#DE6B63', '#C93836'];
-  const streakLitFill = mode === 'dark' ? '#F22229' : '#D91218';
+      ? ['#210E0E', '#3E0E12', '#601016', '#851218', '#AE141A']
+      : ['#EFE0DA', '#F4C9C2', '#EB9A92', '#DC675F', '#C63432'];
+
+  // Preserve day-by-day texture INSIDE the glowing longest streak!
+  const streakTierColors =
+    mode === 'dark'
+      ? ['#CC151C', '#E81920', '#F7383E', '#FF6C70']
+      : ['#F05D58', '#E1141A', '#BC0E14', '#8C090D'];
 
   const gX = 66;
-  const gY = 92;
+  const gY = 100;
   const pitch = 15.8;
   const sqSize = 12.2;
 
   const graphMarkup = [];
+  const streakGlowMarkup = [];
+  const streakLitMarkup = [];
   const monthLabels = [];
   const seenMonths = new Set();
   const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   let regularChars = 'streak 52 weeks Less More Mon Wed Fri Longest streak Current streak Total contributions Sample data JanFebMarAprMayJunJulAugSepOctNovDec0123456789,-– ';
-  let boldChars = 'streak0123456789, days';
+  let semiChars = 'streak';
+  let boldChars = '0123456789, days';
 
   const styleParts = [
     `@keyframes calIn {
@@ -1012,7 +1303,7 @@ async function renderStreak(config, mode, ghData) {
   }
   const streakBuckets = 28;
   for (let s = 0; s < streakBuckets; s++) {
-    styleParts.push(`.st${s} { animation: streakLight ${cycle}s ease-out ${(1.1 + s * 0.11).toFixed(2)}s infinite; }`);
+    styleParts.push(`.st${s} { animation: streakLight ${cycle}s ease-out ${(1.0 + s * 0.11).toFixed(2)}s infinite; }`);
   }
 
   weeks.forEach((week, wi) => {
@@ -1045,8 +1336,14 @@ async function renderStreak(config, mode, ghData) {
           streakBuckets - 1,
           Math.floor((streakPos / longestTotal) * streakBuckets)
         );
-        graphMarkup.push(
-          `<rect class="st${stBucket}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sqSize}" height="${sqSize}" rx="2.4" fill="${streakLitFill}"/>`
+        const tierCol = streakTierColors[Math.max(0, Math.min(3, lvl - 1))];
+        if (mode === 'dark') {
+          streakGlowMarkup.push(
+            `<rect class="st${stBucket}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sqSize}" height="${sqSize}" rx="2.4" fill="#FF242B" fill-opacity="0.34"/>`
+          );
+        }
+        streakLitMarkup.push(
+          `<rect class="st${stBucket}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sqSize}" height="${sqSize}" rx="2.4" fill="${tierCol}"/>`
         );
       }
     });
@@ -1061,7 +1358,7 @@ async function renderStreak(config, mode, ghData) {
       `<text x="${gX - 9}" y="${(gY + d.row * pitch + 9.5).toFixed(1)}" text-anchor="end" font-size="10" font-weight="400" fill="${theme.muted}">${d.label}</text>`
   );
 
-  const legY = gY + 7 * pitch + 24;
+  const legY = gY + 7 * pitch + 28;
   const legendSquares = theme.squares
     .map(
       (col, idx) =>
@@ -1089,39 +1386,47 @@ async function renderStreak(config, mode, ghData) {
 
   regularChars += totalRange + longestRange + currentRange;
 
-  const panelX = 946;
-  const panelW = W - panelX - 36;
+  const panelX = 940;
+  const panelW = W - panelX - 32;
   const totalStr = fmtNum(totalContribs);
   const longestStr = `${longest.length} days`;
   const currentStr = `${current.length} days`;
   boldChars += totalStr + longestStr + currentStr;
 
+  const kpiFill = mode === 'dark' ? '#1C0B0D' : '#F4E2DC';
+  const kpiStroke = mode === 'dark' ? '#4C1B20' : '#E3B8AE';
+
   const sidePanel = `
-  <line x1="${panelX - 24}" y1="68" x2="${panelX - 24}" y2="${H - 28}" stroke="${theme.border}" stroke-width="1"/>
+  <line x1="${panelX - 22}" y1="68" x2="${panelX - 22}" y2="${H - 26}" stroke="${theme.border}" stroke-width="1"/>
   <g>
-    <text x="${panelX}" y="86" font-size="11.5" font-weight="400" fill="${theme.muted}">Total contributions</text>
-    <text x="${panelX}" y="112" font-size="22" font-weight="600" fill="${theme.text}">${esc(totalStr)}</text>
+    <text x="${panelX}" y="82" font-size="11.5" font-weight="400" fill="${theme.muted}">Total contributions</text>
+    <text x="${panelX}" y="111" font-size="25" font-weight="700" fill="${theme.text}">${esc(totalStr)}</text>
     <text x="${panelX}" y="129" font-size="11" font-weight="400" fill="${theme.muted}">${esc(totalRange)}</text>
 
-    <line x1="${panelX}" y1="144" x2="${panelX + panelW}" y2="144" stroke="${theme.border}" stroke-width="1"/>
+    <rect x="${panelX - 6}" y="146" width="${panelW + 6}" height="82" rx="10" fill="${kpiFill}" stroke="${kpiStroke}" stroke-width="1"/>
+    <rect x="${panelX + 4}" y="160" width="3.5" height="54" rx="1.75" fill="${theme.accent}"/>
+    <text x="${panelX + 18}" y="170" font-size="11.5" font-weight="400" fill="${theme.muted}">Longest streak</text>
+    <text x="${panelX + 18}" y="200" font-size="26" font-weight="700" fill="${theme.accent}">${esc(longestStr)}</text>
+    <text x="${panelX + 18}" y="218" font-size="11" font-weight="400" fill="${theme.muted}">${esc(longestRange)}</text>
 
-    <text x="${panelX}" y="164" font-size="11.5" font-weight="400" fill="${theme.muted}">Longest streak</text>
-    <text x="${panelX}" y="190" font-size="22" font-weight="600" fill="${theme.accent}">${esc(longestStr)}</text>
-    <text x="${panelX}" y="207" font-size="11" font-weight="400" fill="${theme.muted}">${esc(longestRange)}</text>
-
-    <line x1="${panelX}" y1="222" x2="${panelX + panelW}" y2="222" stroke="${theme.border}" stroke-width="1"/>
-
-    <text x="${panelX}" y="242" font-size="11.5" font-weight="400" fill="${theme.muted}">Current streak</text>
-    <text x="${panelX}" y="266" font-size="20" font-weight="600" fill="${theme.text}">${esc(currentStr)}</text>
-    <text x="${panelX + panelW}" y="264" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">${esc(currentRange)}</text>
+    <text x="${panelX}" y="256" font-size="11.5" font-weight="400" fill="${theme.muted}">Current streak</text>
+    <text x="${panelX}" y="284" font-size="21" font-weight="700" fill="${theme.text}">${esc(currentStr)}</text>
+    <text x="${panelX + panelW}" y="282" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">${esc(currentRange)}</text>
   </g>`;
 
-  const fontCss = await getEmbeddedFontCss(regularChars, boldChars);
+  const defs = `
+    <filter id="streakGlow" x="-15%" y="-30%" width="130%" height="160%">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>`;
+
+  const fontCss = await getEmbeddedFontCss(regularChars, semiChars, boldChars);
   const body = `
   ${cardHeaderMarkup(theme, 'streak', '52 weeks', 36, 38, isSample, W)}
   ${monthLabels.join('\n  ')}
   ${weekdayMarkup.join('\n  ')}
   ${graphMarkup.join('\n  ')}
+  ${mode === 'dark' ? `<g filter="url(#streakGlow)">${streakGlowMarkup.join('')}</g>` : ''}
+  ${streakLitMarkup.join('\n  ')}
   <g>
     <text x="${gX}" y="${legY}" font-size="10.5" font-weight="400" fill="${theme.muted}">Less</text>
     ${legendSquares}
@@ -1132,31 +1437,35 @@ async function renderStreak(config, mode, ghData) {
   return wrapSvg({
     width: W,
     height: H,
+    mode,
     theme,
     fontCss,
     styleCss: styleParts.join('\n    '),
+    defs,
     body,
     title: `Contribution Streak — ${totalStr} contributions`,
+    ambient: true,
   });
 }
 
 // ============================================================================
-// 7. PROJECTS HEADING (1280 x 58) & PROJECT CARDS (630 x 172)
+// 7. PROJECTS HEADING (1280 x 60) & FLAGSHIP PROJECT CARDS (630 x 192)
 // ============================================================================
 async function renderProjectsHeader(config, mode) {
   const theme = config.themes[mode];
   const W = 1280;
-  const H = 58;
-  const countText = `${config.projects.length} repos`;
+  const H = 60;
+  const countText = `${config.projects.length} featured repos`;
 
   const fontCss = await getEmbeddedFontCss(`projects ls ~/projects ${countText}`, 'projects');
   const body = `
-  ${cardHeaderMarkup(theme, 'projects', 'ls ~/projects', 36, 34)}
-  <text x="${W - 36}" y="34" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(countText)}</text>`;
+  ${cardHeaderMarkup(theme, 'projects', 'ls ~/projects', 36, 35)}
+  <text x="${W - 36}" y="35" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(countText)}</text>`;
 
   return wrapSvg({
     width: W,
     height: H,
+    mode,
     theme,
     fontCss,
     styleCss: '',
@@ -1168,15 +1477,36 @@ async function renderProjectsHeader(config, mode) {
 async function renderProjectCard(config, mode, project, index) {
   const theme = config.themes[mode];
   const W = 630;
-  const H = 172;
+  const H = 192;
   const cycle = 12;
 
-  const descLines = wrapText(project.description, 58).slice(0, 2);
+  const badge = project.badge || 'repo';
+  const isLive = badge === 'live';
+  const descLines = wrapText(project.description, 56).slice(0, 2);
   const tagsLine = project.tags.join(' · ');
-  const regularChars = descLines.join('') + project.language + tagsLine + '↗';
-  const boldChars = project.name;
+  const regularChars = descLines.join('') + project.language + tagsLine + badge + '↗';
+  const semiChars = project.name + badge;
 
-  const baseDelay = index * 0.22;
+  // Subtle decorative 4x3 dot matrix watermark in upper-right background
+  const wmDots = [];
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 5; c++) {
+      wmDots.push(
+        `<rect x="${W - 102 + c * 14}" y="${66 + r * 14}" width="8" height="8" rx="1.8" fill="${theme.squares[0]}" fill-opacity="${(0.32 + ((r + c) % 3) * 0.14).toFixed(2)}"/>`
+      );
+    }
+  }
+
+  const badgeW = isLive ? 58 : 48;
+  const badgeX = W - 54 - badgeW;
+  const badgeMarkup = isLive
+    ? `<rect x="${badgeX}" y="26" width="${badgeW}" height="21" rx="5.5" fill="${theme.accentSoft}" stroke="${theme.accent}" stroke-opacity="0.4" stroke-width="0.85"/>
+       <circle cx="${badgeX + 12}" cy="36.5" r="2.8" fill="${theme.accent}"/>
+       <text x="${badgeX + 22}" y="40" font-size="10.5" font-weight="600" fill="${theme.accent}">live</text>`
+    : `<rect x="${badgeX}" y="26" width="${badgeW}" height="21" rx="5.5" fill="${theme.tileBg}" stroke="${theme.tileBorder}" stroke-width="0.85"/>
+       <text x="${badgeX + badgeW / 2}" y="40" text-anchor="middle" font-size="10.5" font-weight="400" fill="${theme.muted}">${esc(badge)}</text>`;
+
+  const baseDelay = index * 0.2;
   const styleParts = [
     `@keyframes cardReveal {
       0%, 4% { opacity: 0; transform: translateY(4px); }
@@ -1186,37 +1516,55 @@ async function renderProjectCard(config, mode, project, index) {
     `.content { animation: cardReveal ${cycle}s ease-out ${baseDelay.toFixed(2)}s infinite; }`,
   ];
 
-  const fontCss = await getEmbeddedFontCss(regularChars, boldChars);
+  const defs = `
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="13.2"/>
+    </clipPath>
+    <radialGradient id="projSpot" cx="88%" cy="14%" r="55%">
+      <stop offset="0%" stop-color="${theme.accent}" stop-opacity="${mode === 'dark' ? '0.10' : '0.04'}"/>
+      <stop offset="100%" stop-color="${theme.accent}" stop-opacity="0"/>
+    </radialGradient>`;
+
+  const fontCss = await getEmbeddedFontCss(regularChars, semiChars);
   const body = `
-  <g class="content">
-    <text x="32" y="40" font-size="15.5" font-weight="600" fill="${theme.text}">${esc(project.name)}</text>
-    <text x="${W - 32}" y="40" text-anchor="end" font-size="14" font-weight="400" fill="${theme.muted}">↗</text>
-    <text x="32" y="74" font-size="13" font-weight="400" fill="${theme.muted}">${esc(descLines[0] || '')}</text>
-    ${descLines[1] ? `<text x="32" y="95" font-size="13" font-weight="400" fill="${theme.muted}">${esc(descLines[1])}</text>` : ''}
-    <line x1="32" y1="118" x2="${W - 32}" y2="118" stroke="${theme.border}" stroke-width="1"/>
-    <rect x="32" y="137" width="8" height="8" rx="2" fill="${theme.accent}"/>
-    <text x="48" y="145" font-size="12.5" font-weight="400" fill="${theme.text}">${esc(project.language)}</text>
-    <text x="${W - 32}" y="145" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(tagsLine)}</text>
+  <g class="content" clip-path="url(#cardClip)">
+    <rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="url(#projSpot)"/>
+    ${wmDots.join('')}
+    <rect x="30" y="29" width="3.2" height="17" rx="1.6" fill="${theme.accent}"/>
+    <text x="44" y="43" font-size="16" font-weight="600" fill="${theme.text}">${esc(project.name)}</text>
+    ${badgeMarkup}
+    <text x="${W - 30}" y="41" text-anchor="end" font-size="14" font-weight="400" fill="${theme.muted}">↗</text>
+
+    <text x="32" y="81" font-size="13" font-weight="400" fill="${theme.muted}">${esc(descLines[0] || '')}</text>
+    ${descLines[1] ? `<text x="32" y="102" font-size="13" font-weight="400" fill="${theme.muted}">${esc(descLines[1])}</text>` : ''}
+
+    <rect x="0" y="138" width="${W}" height="${H - 138}" fill="${theme.tileBg}"/>
+    <line x1="0" y1="138" x2="${W}" y2="138" stroke="${theme.border}" stroke-width="1"/>
+    <rect x="32" y="161" width="8" height="8" rx="2" fill="${theme.accent}"/>
+    <text x="48" y="169" font-size="12.5" font-weight="400" fill="${theme.text}">${esc(project.language)}</text>
+    <text x="${W - 32}" y="169" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(tagsLine)}</text>
   </g>`;
 
   return wrapSvg({
     width: W,
     height: H,
+    mode,
     theme,
     fontCss,
     styleCss: styleParts.join('\n    '),
+    defs,
     body,
     title: `${project.name} — ${project.description}`,
   });
 }
 
 // ============================================================================
-// 8. LINK BUTTONS (305 x 74) — 4 cards at 23% width
+// 8. LINK BUTTONS (305 x 82) — 4 tactile cards at 23% width
 // ============================================================================
 async function renderLinkCard(config, mode, link, index) {
   const theme = config.themes[mode];
   const W = 305;
-  const H = 74;
+  const H = 82;
   const cycle = 11;
 
   const baseDelay = index * 0.18;
@@ -1234,15 +1582,17 @@ async function renderLinkCard(config, mode, link, index) {
 
   const body = `
   <g class="btn">
-    ${renderIcon(link.icon, 24, 26, 22, mode, theme, iconColor)}
-    <text x="58" y="34" font-size="14" font-weight="600" fill="${theme.text}">${esc(link.label)}</text>
-    <text x="58" y="53" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(link.handle)}</text>
-    <text x="${W - 22}" y="42" text-anchor="end" font-size="13" font-weight="400" fill="${theme.muted}">↗</text>
+    <rect x="16" y="19" width="44" height="44" rx="10" fill="${theme.tileBg}" stroke="${theme.tileBorder}" stroke-width="0.9"/>
+    ${renderIcon(link.icon, 27, 30, 22, mode, theme, iconColor)}
+    <text x="72" y="38" font-size="14" font-weight="600" fill="${theme.text}">${esc(link.label)}</text>
+    <text x="72" y="57" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(link.handle)}</text>
+    <text x="${W - 18}" y="45" text-anchor="end" font-size="13" font-weight="400" fill="${theme.muted}">↗</text>
   </g>`;
 
   return wrapSvg({
     width: W,
     height: H,
+    mode,
     theme,
     fontCss,
     styleCss: styleParts.join('\n    '),
@@ -1252,23 +1602,25 @@ async function renderLinkCard(config, mode, link, index) {
 }
 
 // ============================================================================
-// 9. FOOTER CARD (1280 x 84) — Full width
+// 9. FOOTER CARD (1280 x 90) — Glowing LED git push origin main
 // ============================================================================
 async function renderFooter(config, mode) {
   const theme = config.themes[mode];
   const W = 1280;
-  const H = 84;
+  const H = 90;
   const cycle = 10.5;
 
-  const cmdText = 'git push origin main';
+  const cmdText = 'git push origin';
+  const branchText = 'main';
   const doneText = 'Everything up-to-date';
-  const sqCount = 34;
-  const barStartX = 292;
-  const barY = 36;
+  const sqCount = 32;
+  const barStartX = 312;
+  const barY = 39;
   const sqPitch = 20;
   const sqSize = 13;
 
   const barRects = [];
+  const barGlowRects = [];
   const styleParts = [
     `@keyframes barFill {
       0%, 5% { opacity: 0; }
@@ -1285,28 +1637,46 @@ async function renderFooter(config, mode) {
 
   for (let i = 0; i < sqCount; i++) {
     const x = barStartX + i * sqPitch;
-    const shadeIdx = i < 6 ? 1 : i < 15 ? 2 : i < 26 ? 3 : 4;
+    const shadeIdx = i < 6 ? 1 : i < 14 ? 2 : i < 24 ? 3 : 4;
     const delay = (0.35 + i * 0.055).toFixed(2);
     styleParts.push(`.f${i} { animation: barFill ${cycle}s ease-out ${delay}s infinite; }`);
     barRects.push(
       `<rect x="${x}" y="${barY}" width="${sqSize}" height="${sqSize}" rx="2.6" fill="${theme.squares[0]}"/>`,
       `<rect class="f${i}" x="${x}" y="${barY}" width="${sqSize}" height="${sqSize}" rx="2.6" fill="${theme.squares[shadeIdx]}"/>`
     );
+    if (mode === 'dark' && i >= 22) {
+      barGlowRects.push(
+        `<rect class="f${i}" x="${x}" y="${barY}" width="${sqSize}" height="${sqSize}" rx="2.6" fill="#FF3B40" fill-opacity="0.48"/>`
+      );
+    }
   }
 
-  const fontCss = await getEmbeddedFontCss(`$ ${cmdText} ${doneText}`, `$ ${doneText}`);
+  const defs = `
+    <filter id="barGlow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>`;
+
+  const fontCss = await getEmbeddedFontCss(`$ ${cmdText} ${branchText} ${doneText}`, `$ ${branchText} ${doneText}`);
   const body = `
-  <text x="36" y="47" font-size="14" font-weight="600" fill="${theme.accent}">$</text>
-  <text x="54" y="47" font-size="14" font-weight="400" fill="${theme.text}">${esc(cmdText)}</text>
+  <text x="36" y="50" font-size="14" font-weight="600" fill="${theme.accent}">$</text>
+  <text x="54" y="50" font-size="14" font-weight="400" fill="${theme.text}">${esc(cmdText)}</text>
+  <rect x="190" y="34" width="52" height="22" rx="5.5" fill="${theme.accentSoft}" stroke="${theme.accent}" stroke-opacity="0.45" stroke-width="0.9"/>
+  <text x="216" y="49" text-anchor="middle" font-size="12" font-weight="600" fill="${theme.accent}">${esc(branchText)}</text>
+  ${mode === 'dark' ? `<g filter="url(#barGlow)">${barGlowRects.join('')}</g>` : ''}
   ${barRects.join('\n  ')}
-  <text class="done" x="${W - 36}" y="47" text-anchor="end" font-size="13.5" font-weight="600" fill="${theme.muted}">${esc(doneText)}</text>`;
+  <g class="done">
+    <path d="M${W - 230} 45.5 l3.2 3.2 l6.2 -6.8" fill="none" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="${W - 36}" y="50" text-anchor="end" font-size="13.5" font-weight="600" fill="${theme.text}">${esc(doneText)}</text>
+  </g>`;
 
   return wrapSvg({
     width: W,
     height: H,
+    mode,
     theme,
     fontCss,
     styleCss: styleParts.join('\n    '),
+    defs,
     body,
     title: 'git push origin main — Everything up-to-date',
   });
@@ -1374,7 +1744,7 @@ async function main() {
   const writes = [];
 
   for (const mode of modes) {
-    writes.push([`header-${mode}.svg`, await renderHeader(config, mode, avatarGrid)]);
+    writes.push([`header-${mode}.svg`, await renderHeader(config, mode, avatarGrid, ghData)]);
     writes.push([`about-${mode}.svg`, await renderAbout(config, mode)]);
     writes.push([`stack-${mode}.svg`, await renderStack(config, mode)]);
     writes.push([`stats-${mode}.svg`, await renderStats(config, mode, ghData)]);

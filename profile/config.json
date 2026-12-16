@@ -2,19 +2,20 @@
   "username": "SahilMore06",
   "displayName": "SAHIL",
   "fullName": "Sahil More",
-  "role": "Full-stack & AI/ML developer building tools, apps & systems",
+  "role": "Full-stack, AI/ML & macOS developer",
+  "status": "Building Fluxora & AURA",
   "location": "India",
   "avatar": {
     "path": "profile/avatar.jpg",
     "crop": {
-      "left": 0.17,
+      "left": 0.16,
       "top": 0.0,
-      "width": 0.52,
+      "width": 0.51,
       "height": 0.52
     },
     "maskCenter": {
-      "x": 0.50,
-      "y": 0.49
+      "x": 0.47,
+      "y": 0.50
     },
     "maskRadius": {
       "rx": 0.43,
@@ -23,27 +24,39 @@
   },
   "about": [
     {
-      "message": "shipping realtime-weather-app — React, Vite & OpenWeatherMap",
+      "message": "shipping realtime-weather-app — React 19, Vite & OpenWeatherMap",
+      "highlight": "realtime-weather-app",
+      "lane": 0,
       "date": "Dec 2026"
     },
     {
       "message": "built AURA, real-time AQI intelligence & ML forecasts across 60 cities",
+      "highlight": "AURA",
+      "lane": 0,
       "date": "Nov 2026"
     },
     {
       "message": "shipped Fluxora, offline macOS file converter with Finder drag wheel",
+      "highlight": "Fluxora",
+      "lane": 1,
       "date": "Nov 2026"
     },
     {
       "message": "experimenting with PyTorch ensembles & Cloudflare Workers at the edge",
+      "highlight": "PyTorch",
+      "lane": 1,
       "date": "Oct 2026"
     },
     {
       "message": "trained a Q-Learning agent to drive a 2D car in C++ & SFML",
+      "highlight": "Q-Learning",
+      "lane": 0,
       "date": "Oct 2026"
     },
     {
       "message": "init: Sahil More, building software from India",
+      "highlight": "Sahil More",
+      "lane": 0,
       "date": "Jan 2025"
     }
   ],
@@ -69,6 +82,7 @@
     {
       "name": "Fluxora",
       "url": "https://github.com/SahilMore06/Fluxora",
+      "badge": "live",
       "description": "Offline macOS file converter with Finder drag wheel & 266 format pairs.",
       "language": "Python",
       "tags": ["macOS", "PySide6", "CLI"]
@@ -76,6 +90,7 @@
     {
       "name": "AURA-AQI-WEBSITE",
       "url": "https://github.com/SahilMore06/AURA-AQI-WEBSITE",
+      "badge": "live",
       "description": "Real-time air quality intelligence platform with ML forecasts for 60 cities.",
       "language": "TypeScript",
       "tags": ["React", "PyTorch", "Flutter"]
@@ -83,6 +98,7 @@
     {
       "name": "Autonomous-Vehicle-Using-RL",
       "url": "https://github.com/SahilMore06/Autonomous-Vehicle-Using-RL",
+      "badge": "sim",
       "description": "2D autonomous driving simulation using Q-Learning, LiDAR & React telemetry.",
       "language": "C++",
       "tags": ["SFML", "RL", "WebSockets"]
@@ -90,6 +106,7 @@
     {
       "name": "realtime-weather-app",
       "url": "https://github.com/SahilMore06/realtime-weather-app",
+      "badge": "live",
       "description": "Minimal global weather dashboard with saved preferences and unit toggle.",
       "language": "JavaScript",
       "tags": ["React", "Vite", "MUI"]
@@ -124,27 +141,35 @@
   "themes": {
     "light": {
       "bg": "#FBF3EC",
-      "border": "#EAD3CC",
-      "tileBg": "#F3E6DE",
-      "tileBorder": "#E8D2CA",
-      "text": "#1E0B0C",
-      "muted": "#7A5E5A",
+      "bgDeep": "#F4E8E0",
+      "border": "#E5CAC2",
+      "borderTop": "#D6AEA3",
+      "tileBg": "#F5E9E1",
+      "tileBgBottom": "#EFE0D6",
+      "tileBorder": "#E3C7BE",
+      "text": "#190809",
+      "muted": "#7A5D58",
       "accent": "#E1141A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
-      "langShades": ["#9A0B10", "#E1141A", "#ED5B54", "#F28B82", "#F6B5AD", "#E4C5BE", "#D6B7B1"],
-      "portrait": ["#F1E2DD", "#F7D5CF", "#F3AFA6", "#EA7D73", "#DF3E38", "#C21217", "#8B0A0F", "#4B0609"]
+      "accentSoft": "#F6DCD7",
+      "squares": ["#EFE0DA", "#F7C3BC", "#EE8278", "#E1141A", "#9A0B10"],
+      "langShades": ["#8C0A0F", "#D9141A", "#EB4F48", "#F28178", "#F5B0A8", "#DFC0B9", "#CEBDB9"],
+      "portrait": ["#EFE0DA", "#F7D3CC", "#F3AEA5", "#EB7E74", "#E1443E", "#C31217", "#8E0B10", "#4E0609"]
     },
     "dark": {
-      "bg": "#140A0B",
-      "border": "#2E1A1C",
-      "tileBg": "#1B0E10",
-      "tileBorder": "#2C181A",
-      "text": "#FBF3EC",
-      "muted": "#A98F8B",
-      "accent": "#E1141A",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
-      "langShades": ["#FF5A5E", "#E1141A", "#B21319", "#821116", "#5C1115", "#431416", "#311416"],
-      "portrait": ["#24100F", "#380B0E", "#5A0D12", "#841016", "#B31319", "#E1141A", "#F24448", "#FF7A7E"]
+      "bg": "#110809",
+      "bgDeep": "#0A0405",
+      "border": "#2A1518",
+      "borderTop": "#52272B",
+      "tileBg": "#1A0C0E",
+      "tileBgBottom": "#12080A",
+      "tileBorder": "#2F181C",
+      "text": "#FCF4EE",
+      "muted": "#A38783",
+      "accent": "#E81920",
+      "accentSoft": "#290F12",
+      "squares": ["#210E0E", "#5A0D12", "#9A1218", "#E5161D", "#FF5E62"],
+      "langShades": ["#FF6B70", "#F01D24", "#C41319", "#941117", "#691015", "#491317", "#311215"],
+      "portrait": ["#1A0A0B", "#330B0E", "#570E13", "#821117", "#B21319", "#DC1820", "#F43C42", "#FF6E72"]
     }
   }
 }

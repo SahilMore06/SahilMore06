@@ -1,5 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="305" height="74" viewBox="0 0 305 74" role="img" aria-label="Fluxora — fluxora.live">
+<svg xmlns="http://www.w3.org/2000/svg" width="305" height="82" viewBox="0 0 305 82" role="img" aria-label="Fluxora — fluxora.live">
   <title>Fluxora — fluxora.live</title>
+  <defs>
+    <linearGradient id="cardStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#52272B"/>
+      <stop offset="35%" stop-color="#2A1518"/>
+      <stop offset="100%" stop-color="#2A1518"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#110809"/>
+      <stop offset="100%" stop-color="#0A0405"/>
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="68%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#E81920" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#E81920" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
   <style>
     @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,d09GMgABAAAAAAYQABAAAAAAC7wAAAW0AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhyDIAZgP1NUQVReAHwRCAqIJIZsCywAATYCJANUBCAFhD4HIAwHG8AJERWrkSD7cZCTnZruVMrMo1lZqA5BXy69r/qg5z+Pl/25L5nZaVIjhZxM4cVUTD3VAlbxBfBAHO5fawPPRZ13AXXx1nCBdgEvwLL6g+JPHz/pxFLuBOTBZPH1/99v1ncRTWSqeOgcEi2TPg8RTeoTs8hZiZrdE2ntkwlp+7EsbtFNgpiXGkFs1wYKBDAFAADDIQzh8YiWgBBA4MoVDbMLS6DDA/C/ACCAIEEZRnnYa6WO6YE5RzQ2FEgQuGhBqwwE/gq2VLvGwHY1vKkL5gBiAuAAnEEE33jPCw0MXnghQRB7BCA6RIshhJ/6A9YDptbOAbzn5IddgI5H6Ctcrxp1CiXwYYkDkF5Mr14E0MqjTSk3ZOMBDQ4zz6yQI4AG/GSAbABnA9jhA+HMxLkWO3d3GTR4ug6jBfByJZCYI7nzM8vvAGtvAgaQ25YrLmGaW9rRawkmntPN8MEKWgENsEOTBVBgXk8TRAVkgIGJWJf8Q/kDADdIJoT++a83cD8UIoEu7w8ArMLeAiDRIESHAWxxAB9s19Y+hgAY12oXWYD4safFISxgCQAgAAdgAZ5WAOwdABtOpglATwCEFDjITqoEvHan/Q/7upYkjKqVUZfhRhlnwr+Q2C20sWe4/9+3w1abE6o3Wm+tNRHEfSD0rxwAsAMAQQAroDxAWwD5gBAAADAMryniYkwKsv+Y9IDALeUs2AoW1ub21maOpnbmpqWL+mnmgCjSzFfCol5XYWBAXNwHliTBYUZv2eIBImHRC8x4qfL4+8nCS819gKkZfc345x5ib281zewXmwSYpTiBRCQbzPgFoEwERSKUzZgIM2ncHYifcVUUsVpoRu9OJhyM3KERIY5nHgXBRLIziTRxItvYOVD3pVesEyu3nnTafNqjWqwRq6vE0rUb7dZvdigXKyqFsnWb7NdssC1RF12jmdfFxVcx40o5yWGsoEDbGvRUJkoWCQOO7hU6Wcn+26S8qaKwqKm89FB89L2ESCVAX6XLHl1cXt+tlkyqMFp8l1KTFZctD0uPGnwgNDI47BMEJ5SG6Ji69HVyTG3tUHrFWlkti23Iz0yN+aW5Spc5Zqi/3leRs9JSlSzFTYN3TjsMO+qVYfm5Ow07PUzd6j80fLgVpaPbsw4Z+N6LBozv5fj6Z4V/a7zKJt2rTDpuQHBMXx8ZU6es0sfUag69JlOrrFZi6sYoQ5IVRV4l54nkJH1NwDdjeKXCaOcqVxZWFZa3dtV6VjkpaZlJiXKWXIegRP3IEWpdVV1aemZ8gpyZFrxGHT0C3999ayaO3OEaIbuuGDey2iEPUU/nc0JH18GOh/H+Dzu6DxrPiTedOsae7niSm/DNpHGnEZzwe+zr/9TP76m/72O8+jgTJednJydnb1Smlk7Nbo1JqNcnhleVxI4yprx0tnLWY+5uH0SnWzsjeO85zM3d4OlpmPx8GFgFGoCWTa7rgD+z378svtkt9X0OgXGQdkyZ/5nDM1cIgRtAKbAmZ1Kd8d9rv1E4tvyzXEEu3P/W9hrG3gIBWJ9vmj8stt4i5Vcdx30BAG9/7tukfP7rxU9/JgpmFdxHALQYACD4PxEkgsJ5j31AYrvd1FaVcaFAKaRolrrdK/dwHoiHKHgTzef899r/z3JAa5UAAJ/+HgHsrITOGWj3+xqHAUSLwKGwCYAr+KMTE1fviBlzz8ScFKvEvBCtYg1nhSKtIF5qBJiyX8Nj+MmCxBQG2RICwGC4bqoeecZQdTFqUq6FUZt2Y+RrMYbeKCqjHqMVGa7HcKEMmBZtxuqiGqVMi1FGM9KokkQJEyVSpLxXsrRIcyVOVrJ8esm7zx8sfcfZGYYbYaJRd7RL4IzI4pKSCbQs48zxoUZVlQ4tmmTjirFQaTfcKC5nAGZ8jBGDyUnChWtjpFI3VqMwTYbrFr7DVsPvmwnEifX7v0UUgLRfIHNv/AAAAA==) format('woff2');}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAPkABAAAAAAB2QAAAOIAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbHhwoBmA/U1RBVDYAbBEICoQEgy8LFAABNgIkAxQEIAWEHAcgDAcb5QVRlDDKDrKfCaabI9KPuDmH5J5ENBkV193U0d6EtqE4/iO+xkPP2u/vzC6imjiEpBka6TUypRCqaOZbSKZZNIom84b8vJ31fuL5C3OSlTCKvdLkyP62vb0SLK2mFgHuuiriAJu3FnCUJo+/PfiLPJD8FjLhApMIw5MfwDb/l9Mb0w/s7pMcnfHRmFHh/9gL17ZoLKAINrafB7JsTSzgLI0IG8YueIHbEWgEpBCqhUC9QSlQH4OTIFPCGdAhTssjeDfqohwmCIMhsIwVJ4mYfCMBrEyOhQxLIKmjlOEPsdwA3DfKk45PP1D8MTMKfb8/kyVfYpRYCLUSnRAmCZ6tcSCs35QBtQipEDK0AgRIFOgkFOgkUgHaRRBKo7pRDMxsnDwH1U84++SWI4f27dq2mQA3H+LQAupAO1CHIzwElICQEo+5yolUHB4VFheVgMWhEAKgUDDFf0JbnzGmia8I/kUC8TlbTvAjJIGI4s0P08HPCBH8fdh8Gcp/+oSEBAoVbT7AGCipDTcHwo9A6BR7H9h6h4a+AZtvsRgDntyaCWM1+XJCEAmxoE3racZP+AEvzOOpy9djr96Mn8Gzc8T0lRtxl67FTE5+f2wYfq00kEr4XTdFzw6N6mZWzlcWrVQU747YZAOeuUXWzky7bHR0TdNCd+5MTXdtSffZgv95heuwXjVcVDykfH5Xm1+anpN2rIViWRerqFlt59t9DaKubibHtwUx5rg45fUavvaaUnGnlq85BjrPrE3Nap0bnh+a4wxUnjetNkgqAjXzUCRXuezsrHOmRl9J+mtmnLOsxw75j5NP5HvzZ/Q/agt+6NWMvRPiUdIed1tvwpu6uu9+sGwgkLWcf8BvrbXM/a8tik/w6sWlG/Dq5bM/fxrOsrLSNFS1BMFfhXJ2cKedLSC2L6rfNm9SvRT9aMPygUCdbbUuqx6+WCFRb4NQ5Drc9jEDYdY9kJpdAoUFmuqyG1TpNyxVm5GVFTTqhngLXX/ZrQisMjOimPRxoBhoMWZwtNQ0HPpxHNrZULRM7IaYmZiVmsAx0mpnZsCaxrGx0+qvZiCVIVWq1NuvQb92DUvi44OpORlQbJP8GVw+o7iDmYWX7TLhDKQKD2WYrGBcKcuhUbYorMNhpqI2ThjWMLMN8hVkv8jBwcKuXrlyaloOGk60Mgwzo/INmi1/glAhIVvdWZFASL0e9uUBAAAA) format('woff2');}
@@ -14,12 +30,14 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="304" height="73" rx="12" fill="#140A0B" stroke="#2E1A1C" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="303.5" height="80.5" rx="14" fill="url(#cardBg)" stroke="url(#cardStroke)" stroke-width="1.15"/>
+  
   
   <g class="btn">
-    <g transform="translate(24,26) scale(0.9167)"><circle cx="12" cy="12" r="9" fill="none" stroke="#E1141A" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z" fill="none" stroke="#E1141A" stroke-width="1.6"/></g>
-    <text x="58" y="34" font-size="14" font-weight="600" fill="#FBF3EC">Fluxora</text>
-    <text x="58" y="53" font-size="11.5" font-weight="400" fill="#A98F8B">fluxora.live</text>
-    <text x="283" y="42" text-anchor="end" font-size="13" font-weight="400" fill="#A98F8B">↗</text>
+    <rect x="16" y="19" width="44" height="44" rx="10" fill="#1A0C0E" stroke="#2F181C" stroke-width="0.9"/>
+    <g transform="translate(27,30) scale(0.9167)"><circle cx="12" cy="12" r="9" fill="none" stroke="#E81920" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z" fill="none" stroke="#E81920" stroke-width="1.6"/></g>
+    <text x="72" y="38" font-size="14" font-weight="600" fill="#FCF4EE">Fluxora</text>
+    <text x="72" y="57" font-size="11.5" font-weight="400" fill="#A38783">fluxora.live</text>
+    <text x="287" y="45" text-anchor="end" font-size="13" font-weight="400" fill="#A38783">↗</text>
   </g>
 </svg>

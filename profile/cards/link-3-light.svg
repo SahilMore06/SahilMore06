@@ -1,5 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="305" height="74" viewBox="0 0 305 74" role="img" aria-label="AURA — aura-aqi.vercel.app">
+<svg xmlns="http://www.w3.org/2000/svg" width="305" height="82" viewBox="0 0 305 82" role="img" aria-label="AURA — aura-aqi.vercel.app">
   <title>AURA — aura-aqi.vercel.app</title>
+  <defs>
+    <linearGradient id="cardStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D6AEA3"/>
+      <stop offset="35%" stop-color="#E5CAC2"/>
+      <stop offset="100%" stop-color="#E5CAC2"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBF3EC"/>
+      <stop offset="100%" stop-color="#F4E8E0"/>
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="68%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#E1141A" stop-opacity="0.055"/>
+      <stop offset="100%" stop-color="#E1141A" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
   <style>
     @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAL4ABAAAAAABgAAAAKfAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbHhwoBmA/U1RBVDYATBEICoFQgUALDAABNgIkAwwEIAWEHAcgDAcbzgTIrgKcsuEF4VQkmqyFc03o1EIH8W5/vmsvHj72+3Xufe8jllwSQ1RJopmhW7TGkGmERCPDmpewabduqNuQ/5PTf0npSVcSoS/Fpg3iDI4d+zrBmNv//gGNq2a2XPPzv7Dsf27GtZ8H2CcJMeoFkuZj0qSpEyiCsSw68ujWRj4QOHNXey3a4/Cg9tIlLQ/JJgINgBRCIQTqdDOH1hLS8kBDCa8AxBnlgEK+NTqlETHowYpcZlFxgSp50xmwsR6H4BNRAEktAMGfwfoKgF/QL7/474DiaW79gO6uj0GO5hn6qQqhRqIZwjDKJYdLEHB0RhMifQipEDIMAAIkCjSjCjRTMQXUqZFSv2g58l8BfnGv/2xaeAUBIMQr+qAC6lDBLLANQAlIKaip1dc0qq/ULtcq0Mor1S6YPjLrPcDaqtoth4dw/TupWKtEi0LVXfuoYU9Li9Z8hFS1Vep3kzjMA8eN08F6N9UuK1vOKxEmY+7bDbI9PfWzliHrz1Mi1y+4Kjo5WfjYHdDUOFrl2C73wf+THFxr+UTB1CHaAQf+fsIAbaLDVCgAIJAT5Zjvb22lftj/Gir1Bf7uzQ/n6NnO31A2WTRbq5Ig+I0gAqFrbgAEW0cWQQlHWdKBQMUtDe+oCQBQSNS5QhWlJvDNnUMYtwKpyT0UFnDzJYeKThlslTE2IQQatAqiT9TttwEt7JMQoRFLRtAI8TAUYuHh4CJSsBAx5Gh4xBTSSYhJuMvFIsITQ0KIqQCLnALPPsV8ePDhzdvaFypFjNBIJGcah5IQjXxLwsqNs7EkpOrIr3EwH15tGSwPFwuO+5WyyEnwsTAQWDQlgktCTgFzwkUQUgohPHni4CG4lOg8MEiIeB6o6/kCxRkV+L3GBwjeT+GH8g==) format('woff2');}
@@ -14,12 +30,14 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="304" height="73" rx="12" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="303.5" height="80.5" rx="14" fill="url(#cardBg)" stroke="url(#cardStroke)" stroke-width="1.15"/>
+  
   
   <g class="btn">
-    <g transform="translate(24,26) scale(0.9167)"><path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="#E1141A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <text x="58" y="34" font-size="14" font-weight="600" fill="#1E0B0C">AURA</text>
-    <text x="58" y="53" font-size="11.5" font-weight="400" fill="#7A5E5A">aura-aqi.vercel.app</text>
-    <text x="283" y="42" text-anchor="end" font-size="13" font-weight="400" fill="#7A5E5A">↗</text>
+    <rect x="16" y="19" width="44" height="44" rx="10" fill="#F5E9E1" stroke="#E3C7BE" stroke-width="0.9"/>
+    <g transform="translate(27,30) scale(0.9167)"><path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="#E1141A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="72" y="38" font-size="14" font-weight="600" fill="#190809">AURA</text>
+    <text x="72" y="57" font-size="11.5" font-weight="400" fill="#7A5D58">aura-aqi.vercel.app</text>
+    <text x="287" y="45" text-anchor="end" font-size="13" font-weight="400" fill="#7A5D58">↗</text>
   </g>
 </svg>

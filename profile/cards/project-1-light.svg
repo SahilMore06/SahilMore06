@@ -1,8 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="630" height="172" viewBox="0 0 630 172" role="img" aria-label="Fluxora — Offline macOS file converter with Finder drag wheel &amp; 266 format pairs.">
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="192" viewBox="0 0 630 192" role="img" aria-label="Fluxora — Offline macOS file converter with Finder drag wheel &amp; 266 format pairs.">
   <title>Fluxora — Offline macOS file converter with Finder drag wheel &amp; 266 format pairs.</title>
+  <defs>
+    <linearGradient id="cardStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D6AEA3"/>
+      <stop offset="35%" stop-color="#E5CAC2"/>
+      <stop offset="100%" stop-color="#E5CAC2"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBF3EC"/>
+      <stop offset="100%" stop-color="#F4E8E0"/>
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="68%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#E1141A" stop-opacity="0.055"/>
+      <stop offset="100%" stop-color="#E1141A" stop-opacity="0"/>
+    </radialGradient>
+    
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="628" height="190" rx="13.2"/>
+    </clipPath>
+    <radialGradient id="projSpot" cx="88%" cy="14%" r="55%">
+      <stop offset="0%" stop-color="#E1141A" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#E1141A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
   <style>
     @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAPkABAAAAAAB2QAAAOIAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbHhwoBmA/U1RBVDYAbBEICoQEgy8LFAABNgIkAxQEIAWEHAcgDAcb5QVRlDDKDrKfCaabI9KPuDmH5J5ENBkV193U0d6EtqE4/iO+xkPP2u/vzC6imjiEpBka6TUypRCqaOZbSKZZNIom84b8vJ31fuL5C3OSlTCKvdLkyP62vb0SLK2mFgHuuiriAJu3FnCUJo+/PfiLPJD8FjLhApMIw5MfwDb/l9Mb0w/s7pMcnfHRmFHh/9gL17ZoLKAINrafB7JsTSzgLI0IG8YueIHbEWgEpBCqhUC9QSlQH4OTIFPCGdAhTssjeDfqohwmCIMhsIwVJ4mYfCMBrEyOhQxLIKmjlOEPsdwA3DfKk45PP1D8MTMKfb8/kyVfYpRYCLUSnRAmCZ6tcSCs35QBtQipEDK0AgRIFOgkFOgkUgHaRRBKo7pRDMxsnDwH1U84++SWI4f27dq2mQA3H+LQAupAO1CHIzwElICQEo+5yolUHB4VFheVgMWhEAKgUDDFf0JbnzGmia8I/kUC8TlbTvAjJIGI4s0P08HPCBH8fdh8Gcp/+oSEBAoVbT7AGCipDTcHwo9A6BR7H9h6h4a+AZtvsRgDntyaCWM1+XJCEAmxoE3racZP+AEvzOOpy9djr96Mn8Gzc8T0lRtxl67FTE5+f2wYfq00kEr4XTdFzw6N6mZWzlcWrVQU747YZAOeuUXWzky7bHR0TdNCd+5MTXdtSffZgv95heuwXjVcVDykfH5Xm1+anpN2rIViWRerqFlt59t9DaKubibHtwUx5rg45fUavvaaUnGnlq85BjrPrE3Nap0bnh+a4wxUnjetNkgqAjXzUCRXuezsrHOmRl9J+mtmnLOsxw75j5NP5HvzZ/Q/agt+6NWMvRPiUdIed1tvwpu6uu9+sGwgkLWcf8BvrbXM/a8tik/w6sWlG/Dq5bM/fxrOsrLSNFS1BMFfhXJ2cKedLSC2L6rfNm9SvRT9aMPygUCdbbUuqx6+WCFRb4NQ5Drc9jEDYdY9kJpdAoUFmuqyG1TpNyxVm5GVFTTqhngLXX/ZrQisMjOimPRxoBhoMWZwtNQ0HPpxHNrZULRM7IaYmZiVmsAx0mpnZsCaxrGx0+qvZiCVIVWq1NuvQb92DUvi44OpORlQbJP8GVw+o7iDmYWX7TLhDKQKD2WYrGBcKcuhUbYorMNhpqI2ThjWMLMN8hVkv8jBwcKuXrlyaloOGk60Mgwzo/INmi1/glAhIVvdWZFASL0e9uUBAAAA) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAASoABAAAAAACQwAAARMAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhxaBmA/U1RBVDYAfBEICoYwhQoLIAABNgIkAzwEIAWEHAcgDAcbMAfILgbsNuXgSLGpBW2QciNl2/IpwzOo5/f7zZ73vt371dFmiWxVpUKSEqzSKIVQzEsyTYRC5v/Py79voFoplc6p4Kgz6aSTAky+wB24A7CG1gUBtrt/gn9JKd9E1k2In62baLOuKUWqctP/AO2wazd/4pr6/2sfSIrvRjMeZXFR0dOKsoEmGE1RgQOJxASajUw36G5CMK86EQSSAMAYCUmUIwJOkyu0ZhdWgkoI+F8LQMAZkk7SMxg7iF4jmAPV8gIMNL+K+4z6OniKAxUQ9oFB4vshTBi62LhqBHLYE+OBicbaAA+pAIYERS8txxcA7qHTYLO8+grGXxiFdAJ6vz4CVuwDQCc5kTgDRQj0klw6fS8C2DwJDlkgJiAWsgAgAAYCUCQlUCSzASizJBXVKRuBweLwuvUb/EUb1FfGcdgBe90P2G2n7bYlTj3Rv1YGgMH2ZmnwC6gAVAFFAIAYe3e2gWMIAYyVW97ZaTL5tH3ezDFpEkmRBHYel4Q3mnrrTbT3xAmPqpq3b03E11iW69t9tSy+FXL7N9h9vCa8eUBor4vZtzlJu8+9+LBh8upVA5p64YRnsNIjHzilzJMayc6TCndvehMmCncnGKrFl5LsVczkHl+ntgXgtolshlZSb5tIXib3+8o3m9Ttvlzbe7XRYNJo0lBvUrV9d2nn3kqNSW2dpnrHnvK2XcVKg3BLU7e9eJPdG4sf73DFT7UcroV/iSqytqi0vaZlc2RQS0TwbEm3qmCwrpHuoar7u0mbmKSGbN+amOzYkOyNAct+geMQnDIZbUxr6obUgAlVmVl0YQ+oyuCE87GhPNdjmjVU4ZTpkbAhLuZivMMPYHq/W3GKdbxxYQvGp+Kg4CLtgyusf6iHj/tpFoK7LDoqpjVdSEdMpMzKphAuTQSofWe0u2OE2F3aqFOxQsxpWC886+aVWldcX1THcITfkHusiEeNxtRDUGrr76Fr+2piDJH4SExNXy092APfr/sOcNUHzCPHzMfbq/uv+YL/53JVPVe/wfApNuCTQbWYO3K3neeY/YbPcXG/RsAPoe/23YZ5bvf13e6JbQMryEFUelBNNYBpYGNgCbdBwObwbUrg5RaLxD+VNPgF4PXFiT3A9sOz/xPWvKy2jRBl0AifkgmZPdhV2wSAOKJMXVSPRZU+GA/mUxfLXBGKBINB/28C4B0EMg4g7hii684XMOBsk1KbAK7hJ6fIoGsUk3ZICQzTh4f9lIi6YnJUPy8rQVIZghmU2+MsGjCP14FglKcXgcOi1GCwdPR65WP0SteNwDLqUYRnxAtVgdGBlY7HoVVjdDMQ7KMYXBhcpEgj+xLkS5ewJlhemk4fDqF7lgLjtDHXDLxOQ7pvA2NwEb4SU1kDmQDWU5bqxnA7BjVXmaYvhvV43aMkAWt269WpR7xw4XTYXvM+pDDUC8cK3yHe8DfQBZJyGPtn4AAxPUdrcwvXAwAAAA==) format('woff2');}
     svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     @keyframes cardReveal {
       0%, 4% { opacity: 0; transform: translateY(4px); }
@@ -14,16 +37,26 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="629" height="171" rx="12" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="628.5" height="190.5" rx="14" fill="url(#cardBg)" stroke="url(#cardStroke)" stroke-width="1.15"/>
   
-  <g class="content">
-    <text x="32" y="40" font-size="15.5" font-weight="600" fill="#1E0B0C">Fluxora</text>
-    <text x="598" y="40" text-anchor="end" font-size="14" font-weight="400" fill="#7A5E5A">↗</text>
-    <text x="32" y="74" font-size="13" font-weight="400" fill="#7A5E5A">Offline macOS file converter with Finder drag wheel &amp; 266</text>
-    <text x="32" y="95" font-size="13" font-weight="400" fill="#7A5E5A">format pairs.</text>
-    <line x1="32" y1="118" x2="598" y2="118" stroke="#EAD3CC" stroke-width="1"/>
-    <rect x="32" y="137" width="8" height="8" rx="2" fill="#E1141A"/>
-    <text x="48" y="145" font-size="12.5" font-weight="400" fill="#1E0B0C">Python</text>
-    <text x="598" y="145" text-anchor="end" font-size="12" font-weight="400" fill="#7A5E5A">macOS · PySide6 · CLI</text>
+  
+  <g class="content" clip-path="url(#cardClip)">
+    <rect x="1" y="1" width="628" height="190" fill="url(#projSpot)"/>
+    <rect x="528" y="66" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.32"/><rect x="542" y="66" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.46"/><rect x="556" y="66" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.60"/><rect x="570" y="66" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.32"/><rect x="584" y="66" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.46"/><rect x="528" y="80" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.46"/><rect x="542" y="80" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.60"/><rect x="556" y="80" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.32"/><rect x="570" y="80" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.46"/><rect x="584" y="80" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.60"/><rect x="528" y="94" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.60"/><rect x="542" y="94" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.32"/><rect x="556" y="94" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.46"/><rect x="570" y="94" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.60"/><rect x="584" y="94" width="8" height="8" rx="1.8" fill="#EFE0DA" fill-opacity="0.32"/>
+    <rect x="30" y="29" width="3.2" height="17" rx="1.6" fill="#E1141A"/>
+    <text x="44" y="43" font-size="16" font-weight="600" fill="#190809">Fluxora</text>
+    <rect x="518" y="26" width="58" height="21" rx="5.5" fill="#F6DCD7" stroke="#E1141A" stroke-opacity="0.4" stroke-width="0.85"/>
+       <circle cx="530" cy="36.5" r="2.8" fill="#E1141A"/>
+       <text x="540" y="40" font-size="10.5" font-weight="600" fill="#E1141A">live</text>
+    <text x="600" y="41" text-anchor="end" font-size="14" font-weight="400" fill="#7A5D58">↗</text>
+
+    <text x="32" y="81" font-size="13" font-weight="400" fill="#7A5D58">Offline macOS file converter with Finder drag wheel &amp;</text>
+    <text x="32" y="102" font-size="13" font-weight="400" fill="#7A5D58">266 format pairs.</text>
+
+    <rect x="0" y="138" width="630" height="54" fill="#F5E9E1"/>
+    <line x1="0" y1="138" x2="630" y2="138" stroke="#E5CAC2" stroke-width="1"/>
+    <rect x="32" y="161" width="8" height="8" rx="2" fill="#E1141A"/>
+    <text x="48" y="169" font-size="12.5" font-weight="400" fill="#190809">Python</text>
+    <text x="598" y="169" text-anchor="end" font-size="12" font-weight="400" fill="#7A5D58">macOS · PySide6 · CLI</text>
   </g>
 </svg>
