@@ -172,7 +172,7 @@
     <rect x="123.2" y="181.0" width="17.6" height="17.6" rx="3.2" fill="#EFE0DA"/>
     <rect class="w13" x="123.2" y="181.0" width="17.6" height="17.6" rx="3.2" fill="#D9141A"/>
     <rect x="145.0" y="181.0" width="17.6" height="17.6" rx="3.2" fill="#EFE0DA"/>
-    <rect class="w13" x="145.0" y="181.0" width="17.6" height="17.6" rx="3.2" fill="#EB4F48"/>
+    <rect class="w13" x="145.0" y="181.0" width="17.6" height="17.6" rx="3.2" fill="#D9141A"/>
     <rect x="166.8" y="181.0" width="17.6" height="17.6" rx="3.2" fill="#EFE0DA"/>
     <rect class="w14" x="166.8" y="181.0" width="17.6" height="17.6" rx="3.2" fill="#EB4F48"/>
     <rect x="188.6" y="181.0" width="17.6" height="17.6" rx="3.2" fill="#EFE0DA"/>
@@ -216,7 +216,7 @@
     <rect x="166.8" y="224.6" width="17.6" height="17.6" rx="3.2" fill="#EFE0DA"/>
     <rect class="w19" x="166.8" y="224.6" width="17.6" height="17.6" rx="3.2" fill="#EB4F48"/>
     <rect x="188.6" y="224.6" width="17.6" height="17.6" rx="3.2" fill="#EFE0DA"/>
-    <rect class="w19" x="188.6" y="224.6" width="17.6" height="17.6" rx="3.2" fill="#F28178"/>
+    <rect class="w19" x="188.6" y="224.6" width="17.6" height="17.6" rx="3.2" fill="#EB4F48"/>
     <rect x="210.4" y="224.6" width="17.6" height="17.6" rx="3.2" fill="#EFE0DA"/>
     <rect class="w19" x="210.4" y="224.6" width="17.6" height="17.6" rx="3.2" fill="#F28178"/>
     <rect x="232.2" y="224.6" width="17.6" height="17.6" rx="3.2" fill="#EFE0DA"/>
@@ -246,7 +246,7 @@
     <rect x="57.8" y="268.2" width="17.6" height="17.6" rx="3.2" fill="#EFE0DA"/>
     <rect class="w22" x="57.8" y="268.2" width="17.6" height="17.6" rx="3.2" fill="#F28178"/>
     <rect x="79.6" y="268.2" width="17.6" height="17.6" rx="3.2" fill="#EFE0DA"/>
-    <rect class="w23" x="79.6" y="268.2" width="17.6" height="17.6" rx="3.2" fill="#F5B0A8"/>
+    <rect class="w23" x="79.6" y="268.2" width="17.6" height="17.6" rx="3.2" fill="#F28178"/>
     <rect x="101.4" y="268.2" width="17.6" height="17.6" rx="3.2" fill="#EFE0DA"/>
     <rect class="w23" x="101.4" y="268.2" width="17.6" height="17.6" rx="3.2" fill="#F5B0A8"/>
     <rect x="123.2" y="268.2" width="17.6" height="17.6" rx="3.2" fill="#EFE0DA"/>
@@ -271,9 +271,9 @@
     <g>
       <rect x="286" y="107.5" width="10" height="10" rx="2.4" fill="#D9141A"/>
       <text x="304" y="117" font-size="12.5" font-weight="400" fill="#190809">JavaScript</text>
-      <text x="594" y="117" text-anchor="end" font-size="12.5" font-weight="600" fill="#7A5D58">22%</text>
+      <text x="594" y="117" text-anchor="end" font-size="12.5" font-weight="600" fill="#7A5D58">23%</text>
       <rect x="286" y="123.5" width="308" height="3" rx="1.5" fill="#EFE0DA"/>
-      <rect x="286" y="123.5" width="68" height="3" rx="1.5" fill="#D9141A"/>
+      <rect x="286" y="123.5" width="71" height="3" rx="1.5" fill="#D9141A"/>
     </g>
     <g>
       <rect x="286" y="138.5" width="10" height="10" rx="2.4" fill="#EB4F48"/>
@@ -292,9 +292,9 @@
     <g>
       <rect x="286" y="200.5" width="10" height="10" rx="2.4" fill="#F5B0A8"/>
       <text x="304" y="210" font-size="12.5" font-weight="400" fill="#190809">Shell</text>
-      <text x="594" y="210" text-anchor="end" font-size="12.5" font-weight="600" fill="#7A5D58">3%</text>
+      <text x="594" y="210" text-anchor="end" font-size="12.5" font-weight="600" fill="#7A5D58">2%</text>
       <rect x="286" y="216.5" width="308" height="3" rx="1.5" fill="#EFE0DA"/>
-      <rect x="286" y="216.5" width="9" height="3" rx="1.5" fill="#F5B0A8"/>
+      <rect x="286" y="216.5" width="6" height="3" rx="1.5" fill="#F5B0A8"/>
     </g>
     <g>
       <rect x="286" y="231.5" width="10" height="10" rx="2.4" fill="#DFC0B9"/>
