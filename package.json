@@ -8,7 +8,7 @@
     "fetch": "node profile/fetch.mjs",
     "render": "node profile/render.mjs",
     "build": "node profile/fetch.mjs && node profile/render.mjs",
-    "test": "node --test profile/fetch.test.mjs"
+    "test": "node --test profile/*.test.mjs"
   },
   "engines": {
     "node": ">=22.0.0"
