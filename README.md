@@ -11,6 +11,8 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="Yearly contribution calendar and longest streak" src="profile/cards/streak-dark.svg" width="100%"></picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/achievements-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/achievements-light.svg"><img alt="GitHub achievements and ranked developer trophies" src="profile/cards/achievements-dark.svg" width="100%"></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-header-light.svg"><img alt="Featured projects" src="profile/cards/projects-header-dark.svg" width="100%"></picture>
 
 <a href="https://github.com/SahilMore06/Fluxora"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img alt="Fluxora: Offline macOS file converter with Finder drag wheel &amp; 266 format pairs." src="profile/cards/project-1-dark.svg" width="49%"></picture></a>

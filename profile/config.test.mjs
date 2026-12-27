@@ -44,5 +44,13 @@ describe('profile/config.json', async () => {
       assert.ok(link.label);
       assert.match(link.url, /^(https:\/\/|mailto:)/);
     }
+
+    assert.equal(config.achievements.length, 4);
+    for (const badge of config.achievements) {
+      assert.ok(badge.title);
+      assert.ok(badge.detail);
+      assert.ok(badge.rank);
+      assert.ok(badge.icon);
+    }
   });
 });

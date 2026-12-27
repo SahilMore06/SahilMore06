@@ -78,6 +78,40 @@
     { "name": "PostgreSQL", "icon": "postgresql" },
     { "name": "Git", "icon": "git" }
   ],
+  "achievements": [
+    {
+      "title": "GitHub PRO",
+      "detail": "Verified Pro highlight",
+      "rank": "PRO",
+      "tag": "HIGHLIGHT",
+      "level": 5,
+      "icon": "star"
+    },
+    {
+      "title": "Pull Shark",
+      "detail": "Merged pull requests",
+      "rank": "EARNED",
+      "tag": "OFFICIAL",
+      "level": 4,
+      "icon": "pr"
+    },
+    {
+      "title": "YOLO",
+      "detail": "Merged PR w/o review",
+      "rank": "EARNED",
+      "tag": "OFFICIAL",
+      "level": 4,
+      "icon": "bolt"
+    },
+    {
+      "title": "Quickdraw",
+      "detail": "Closed in under 5m",
+      "rank": "EARNED",
+      "tag": "OFFICIAL",
+      "level": 4,
+      "icon": "crosshair"
+    }
+  ],
   "projects": [
     {
       "name": "Fluxora",
