@@ -1,8 +1,9 @@
 {
   "username": "SahilMore06",
-  "displayName": "SAHIL",
+  "displayName": "SAHIL MORE",
   "fullName": "Sahil More",
-  "role": "Full-stack, AI/ML & macOS developer",
+  "role": "Full-Stack, AI/ML & macOS Systems Engineer",
+  "summary": "Building Fluxora and AURA from India — applied machine learning, native macOS software, and web systems.",
   "status": "Building Fluxora & AURA",
   "location": "India",
   "avatar": {
@@ -24,90 +25,90 @@
   },
   "about": [
     {
-      "message": "shipping realtime-weather-app — React 19, Vite & OpenWeatherMap",
+      "message": "Shipping realtime-weather-app with React 19, Vite, and OpenWeatherMap",
       "highlight": "realtime-weather-app",
       "lane": 0,
       "date": "Dec 2026"
     },
     {
-      "message": "built AURA, real-time AQI intelligence & ML forecasts across 60 cities",
+      "message": "Built AURA, real-time air quality intelligence and ML forecasts for 60 cities",
       "highlight": "AURA",
       "lane": 0,
       "date": "Nov 2026"
     },
     {
-      "message": "shipped Fluxora, offline macOS file converter with Finder drag wheel",
+      "message": "Shipped Fluxora, offline macOS file converter with Finder radial drag wheel",
       "highlight": "Fluxora",
       "lane": 1,
       "date": "Nov 2026"
     },
     {
-      "message": "experimenting with PyTorch ensembles & Cloudflare Workers at the edge",
+      "message": "Researching PyTorch ensemble architectures and Cloudflare Workers at the edge",
       "highlight": "PyTorch",
       "lane": 1,
       "date": "Oct 2026"
     },
     {
-      "message": "trained a Q-Learning agent to drive a 2D car in C++ & SFML",
+      "message": "Trained a Q-Learning autonomous vehicle agent in C++ and SFML",
       "highlight": "Q-Learning",
       "lane": 0,
       "date": "Oct 2026"
     },
     {
-      "message": "init: Sahil More, building software from India",
-      "highlight": "Sahil More",
+      "message": "Started building production full-stack, desktop, and ML software from India",
+      "highlight": "production full-stack",
       "lane": 0,
       "date": "Jan 2025"
     }
   ],
   "stack": [
-    { "name": "Python", "icon": "python" },
-    { "name": "TypeScript", "icon": "typescript" },
-    { "name": "JavaScript", "icon": "javascript" },
-    { "name": "C++", "icon": "cplusplus" },
-    { "name": "Dart", "icon": "dart" },
-    { "name": "React", "icon": "react" },
-    { "name": "Flutter", "icon": "flutter" },
-    { "name": "Node.js", "icon": "nodedotjs" },
-    { "name": "PyTorch", "icon": "pytorch" },
-    { "name": "Flask", "icon": "flask" },
-    { "name": "Vite", "icon": "vite" },
-    { "name": "Qt", "icon": "qt" },
-    { "name": "Docker", "icon": "docker" },
-    { "name": "Cloudflare", "icon": "cloudflare" },
-    { "name": "PostgreSQL", "icon": "postgresql" },
-    { "name": "Git", "icon": "git" }
+    { "name": "Python", "icon": "python", "group": "Languages" },
+    { "name": "TypeScript", "icon": "typescript", "group": "Languages" },
+    { "name": "JavaScript", "icon": "javascript", "group": "Languages" },
+    { "name": "C++", "icon": "cplusplus", "group": "Languages" },
+    { "name": "Dart", "icon": "dart", "group": "Languages" },
+    { "name": "React", "icon": "react", "group": "Frontend & Mobile" },
+    { "name": "Flutter", "icon": "flutter", "group": "Frontend & Mobile" },
+    { "name": "Vite", "icon": "vite", "group": "Frontend & Mobile" },
+    { "name": "Qt", "icon": "qt", "group": "Frontend & Mobile" },
+    { "name": "PyTorch", "icon": "pytorch", "group": "AI/ML & Backend" },
+    { "name": "Node.js", "icon": "nodedotjs", "group": "AI/ML & Backend" },
+    { "name": "Flask", "icon": "flask", "group": "AI/ML & Backend" },
+    { "name": "PostgreSQL", "icon": "postgresql", "group": "AI/ML & Backend" },
+    { "name": "Docker", "icon": "docker", "group": "Infrastructure" },
+    { "name": "Cloudflare", "icon": "cloudflare", "group": "Infrastructure" },
+    { "name": "Git", "icon": "git", "group": "Infrastructure" }
   ],
   "achievements": [
     {
-      "title": "GitHub PRO",
-      "detail": "Verified Pro highlight",
-      "rank": "PRO",
-      "tag": "HIGHLIGHT",
+      "title": "GitHub Pro",
+      "detail": "Verified account highlight",
+      "rank": "Pro",
+      "tag": "Highlight",
       "level": 5,
       "icon": "star"
     },
     {
       "title": "Pull Shark",
       "detail": "Merged pull requests",
-      "rank": "EARNED",
-      "tag": "OFFICIAL",
+      "rank": "Earned",
+      "tag": "Official",
       "level": 4,
       "icon": "pr"
     },
     {
       "title": "YOLO",
-      "detail": "Merged PR w/o review",
-      "rank": "EARNED",
-      "tag": "OFFICIAL",
+      "detail": "Merged PR without review",
+      "rank": "Earned",
+      "tag": "Official",
       "level": 4,
       "icon": "bolt"
     },
     {
       "title": "Quickdraw",
-      "detail": "Closed in under 5m",
-      "rank": "EARNED",
-      "tag": "OFFICIAL",
+      "detail": "Closed issue in under 5m",
+      "rank": "Earned",
+      "tag": "Official",
       "level": 4,
       "icon": "crosshair"
     }
@@ -116,15 +117,15 @@
     {
       "name": "Fluxora",
       "url": "https://github.com/SahilMore06/Fluxora",
-      "badge": "live",
-      "description": "Offline macOS file converter with Finder drag wheel & 266 format pairs.",
+      "badge": "Live",
+      "description": "Offline macOS file converter with Finder drag wheel and 266 format pairs.",
       "language": "Python",
       "tags": ["macOS", "PySide6", "CLI"]
     },
     {
       "name": "AURA-AQI-WEBSITE",
       "url": "https://github.com/SahilMore06/AURA-AQI-WEBSITE",
-      "badge": "live",
+      "badge": "Live",
       "description": "Real-time air quality intelligence platform with ML forecasts for 60 cities.",
       "language": "TypeScript",
       "tags": ["React", "PyTorch", "Flutter"]
@@ -132,15 +133,15 @@
     {
       "name": "Autonomous-Vehicle-Using-RL",
       "url": "https://github.com/SahilMore06/Autonomous-Vehicle-Using-RL",
-      "badge": "sim",
-      "description": "2D autonomous driving simulation using Q-Learning, LiDAR & React telemetry.",
+      "badge": "Simulation",
+      "description": "2D autonomous driving simulation using Q-Learning, LiDAR, and React telemetry.",
       "language": "C++",
       "tags": ["SFML", "RL", "WebSockets"]
     },
     {
       "name": "realtime-weather-app",
       "url": "https://github.com/SahilMore06/realtime-weather-app",
-      "badge": "live",
+      "badge": "Live",
       "description": "Minimal global weather dashboard with saved preferences and unit toggle.",
       "language": "JavaScript",
       "tags": ["React", "Vite", "MUI"]
@@ -174,36 +175,42 @@
   ],
   "themes": {
     "light": {
-      "bg": "#FBF3EC",
-      "bgDeep": "#F4E8E0",
-      "border": "#E5CAC2",
-      "borderTop": "#D6AEA3",
-      "tileBg": "#F5E9E1",
-      "tileBgBottom": "#EFE0D6",
-      "tileBorder": "#E3C7BE",
-      "text": "#190809",
-      "muted": "#7A5D58",
-      "accent": "#E1141A",
-      "accentSoft": "#F6DCD7",
-      "squares": ["#EFE0DA", "#F7C3BC", "#EE8278", "#E1141A", "#9A0B10"],
-      "langShades": ["#8C0A0F", "#D9141A", "#EB4F48", "#F28178", "#F5B0A8", "#DFC0B9", "#CEBDB9"],
-      "portrait": ["#EFE0DA", "#F7D3CC", "#F3AEA5", "#EB7E74", "#E1443E", "#C31217", "#8E0B10", "#4E0609"]
+      "bg": "#FFFFFF",
+      "bgDeep": "#F8FAFC",
+      "surface": "#F1F5F9",
+      "border": "#E2E8F0",
+      "borderTop": "#CBD5E1",
+      "tileBg": "#F8FAFC",
+      "tileBgBottom": "#F1F5F9",
+      "tileBorder": "#E2E8F0",
+      "text": "#0F172A",
+      "textSoft": "#334155",
+      "muted": "#5B6B80",
+      "accent": "#1D4ED8",
+      "accentStrong": "#1E40AF",
+      "accentSoft": "#EFF6FF",
+      "squares": ["#EEF2F6", "#BFDBFE", "#60A5FA", "#2563EB", "#1E3A8A"],
+      "langShades": ["#1D4ED8", "#2563EB", "#3B82F6", "#64748B", "#94A3B8", "#CBD5E1", "#E2E8F0"],
+      "portrait": ["#F8FAFC", "#E2E8F0", "#CBD5E1", "#94A3B8", "#64748B", "#475569", "#334155", "#0F172A"]
     },
     "dark": {
-      "bg": "#110809",
-      "bgDeep": "#0A0405",
-      "border": "#2A1518",
-      "borderTop": "#52272B",
-      "tileBg": "#1A0C0E",
-      "tileBgBottom": "#12080A",
-      "tileBorder": "#2F181C",
-      "text": "#FCF4EE",
-      "muted": "#A38783",
-      "accent": "#E81920",
-      "accentSoft": "#290F12",
-      "squares": ["#210E0E", "#5A0D12", "#9A1218", "#E5161D", "#FF5E62"],
-      "langShades": ["#FF6B70", "#F01D24", "#C41319", "#941117", "#691015", "#491317", "#311215"],
-      "portrait": ["#1A0A0B", "#330B0E", "#570E13", "#821117", "#B21319", "#DC1820", "#F43C42", "#FF6E72"]
+      "bg": "#0F141B",
+      "bgDeep": "#0B0F15",
+      "surface": "#151C26",
+      "border": "#222D3B",
+      "borderTop": "#334358",
+      "tileBg": "#131A24",
+      "tileBgBottom": "#0F151E",
+      "tileBorder": "#1E2836",
+      "text": "#F1F5F9",
+      "textSoft": "#CBD5E1",
+      "muted": "#8B9CB2",
+      "accent": "#60A5FA",
+      "accentStrong": "#3B82F6",
+      "accentSoft": "#132238",
+      "squares": ["#161E29", "#173252", "#1E4D84", "#2F72C4", "#60A5FA"],
+      "langShades": ["#60A5FA", "#3B82F6", "#2563EB", "#64748B", "#475569", "#3B4A5E", "#283548"],
+      "portrait": ["#0B0F15", "#131A24", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1"]
     }
   }
 }

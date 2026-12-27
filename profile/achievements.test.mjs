@@ -35,10 +35,10 @@ describe('buildAchievements', async () => {
     assert.equal(items[2].title, 'Polyglot Dev');
     assert.equal(items[2].rank, 'SSS');
     assert.equal(items[3].title, 'Repo Builder');
-    assert.equal(items[3].detail, '7 repos · 1 star');
+    assert.equal(items[3].detail, '7 repos, 1 star');
     assert.deepEqual(
       items.slice(4).map((b) => b.title),
-      ['GitHub PRO', 'Pull Shark', 'YOLO', 'Quickdraw']
+      ['GitHub Pro', 'Pull Shark', 'YOLO', 'Quickdraw']
     );
   });
 
@@ -85,7 +85,7 @@ describe('renderAchievements', async () => {
       assert.match(svg, /Pull Shark/);
       assert.match(svg, /Quickdraw/);
       assert.match(svg, /prefers-reduced-motion: reduce/);
-      assert.match(svg, /8 UNLOCKED · OFFICIAL \+ LIVE RANKS/);
+      assert.match(svg, /Live ranks and verified GitHub badges/);
     }
   });
 });
