@@ -56,7 +56,7 @@ query($login: String!) {
 /**
  * Compute longest streak and current streak from a chronological list of contribution days.
  */
-function computeStreaks(days) {
+export function computeStreaks(days) {
   let longestLen = 0;
   let longestStart = null;
   let longestEnd = null;
@@ -252,7 +252,13 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isMain =
+  Boolean(process.argv[1]) &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMain) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
