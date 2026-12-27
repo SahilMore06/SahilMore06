@@ -66,6 +66,14 @@ const CUSTOM_LINE_ICONS = {
   globe: `<circle cx="12" cy="12" r="9" fill="none" stroke="CURRENT" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z" fill="none" stroke="CURRENT" stroke-width="1.6"/>`,
   mail: `<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="CURRENT" stroke-width="1.6"/><path d="M4 6.5l8 6 8-6" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
   pulse: `<path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="CURRENT" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>`,
+  commit: `<circle cx="12" cy="12" r="3.4" fill="none" stroke="CURRENT" stroke-width="1.75"/><path d="M3 12h5.6M15.4 12H21" fill="none" stroke="CURRENT" stroke-width="1.75" stroke-linecap="round"/>`,
+  flame: `<path d="M12.2 2.4c1.3 2.8-.6 4.7-2.2 6.5C8.3 10.7 7.2 12.4 7.2 14.5a4.8 4.8 0 0 0 9.6 0c0-2.6-1.4-4.9-3-6.6-.4 1.3-1.2 2.1-2.1 2.4.7-2.2.9-5.1.5-7.9z" fill="none" stroke="CURRENT" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 19.3a2 2 0 0 1-2-2c0-1.1.8-2 2-3.1 1.2 1.1 2 2 2 3.1a2 2 0 0 1-2 2z" fill="none" stroke="CURRENT" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>`,
+  code: `<path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.6 5.5l-3.2 13" fill="none" stroke="CURRENT" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`,
+  repo: `<path d="M12 3.2l7.8 4.4v8.8L12 20.8l-7.8-4.4V7.6L12 3.2zM12 12l7.8-4.4M12 12v8.8M12 12L4.2 7.6" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  star: `<path d="M12 3.2l2.6 5.3 5.9.8-4.3 4.2 1 5.9L12 16.6l-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 3.2z" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  pr: `<circle cx="6.5" cy="6" r="2.2" fill="none" stroke="CURRENT" stroke-width="1.65"/><circle cx="6.5" cy="18" r="2.2" fill="none" stroke="CURRENT" stroke-width="1.65"/><circle cx="17.5" cy="18" r="2.2" fill="none" stroke="CURRENT" stroke-width="1.65"/><path d="M6.5 8.2v7.6M13.5 6h2a2 2 0 0 1 2 2v7.8M15.2 4.3L13.2 6l2 1.7" fill="none" stroke="CURRENT" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>`,
+  bolt: `<path d="M13 2.8L4.8 13.4h6.4L10.2 21.2l9-10.8h-6.4L13 2.8z" fill="none" stroke="CURRENT" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>`,
+  crosshair: `<circle cx="12" cy="12" r="7" fill="none" stroke="CURRENT" stroke-width="1.65"/><circle cx="12" cy="12" r="2.1" fill="none" stroke="CURRENT" stroke-width="1.65"/><path d="M12 2.6v2.8M12 18.6v2.8M2.6 12h2.8M18.6 12h2.8" fill="none" stroke="CURRENT" stroke-width="1.65" stroke-linecap="round"/>`,
 };
 
 const FONT_BUFFERS = {};
@@ -172,6 +180,12 @@ function getBrandHex(slug, mode, theme) {
   const si = ICON_MAP.get(slug);
   if (si) return resolveBrandColor(si.hex, mode, theme);
   return theme.accent;
+}
+
+function renderLineIcon(name, x, y, size, color) {
+  const lineIcon = CUSTOM_LINE_ICONS[name] || CUSTOM_LINE_ICONS.star;
+  const scale = (size / 24).toFixed(4);
+  return `<g transform="translate(${x},${y}) scale(${scale})">${lineIcon.replaceAll('CURRENT', color)}</g>`;
 }
 
 function renderIcon(slug, x, y, size, mode, theme, overrideColor = null) {
@@ -1449,6 +1463,225 @@ async function renderStreak(config, mode, ghData) {
 }
 
 // ============================================================================
+// 6.5. ACHIEVEMENTS & TROPHIES CARD (1280 x 352) — Live Ranks + Official Badges
+// ============================================================================
+export function buildAchievements(config, ghData) {
+  const commits = ghData?.stats?.commits ?? 0;
+  const repos = ghData?.stats?.repos ?? 0;
+  const stars = ghData?.stats?.stars ?? 0;
+  const longestStreak = ghData?.contributions?.streaks?.longest?.length ?? 0;
+  const totalContribs = ghData?.contributions?.total ?? 0;
+  const languages = ghData?.languages ?? [];
+  const topLang = languages[0]?.name || null;
+
+  const commitTier =
+    commits >= 3000
+      ? { title: 'Commit Expert', rank: 'SSS', level: 5 }
+      : commits >= 1500
+        ? { title: 'Super Committer', rank: 'S+', level: 5 }
+        : commits >= 500
+          ? { title: 'Hyper Committer', rank: 'S', level: 4 }
+          : commits >= 100
+            ? { title: 'Active Committer', rank: 'A', level: 3 }
+            : { title: 'Committer', rank: 'B', level: 2 };
+
+  const streakTier =
+    longestStreak >= 100
+      ? { title: 'Streak Master', rank: 'SSS', level: 5 }
+      : longestStreak >= 60
+        ? { title: 'Iron Streak', rank: 'S+', level: 5 }
+        : longestStreak >= 30
+          ? { title: 'Streak Runner', rank: 'S', level: 4 }
+          : longestStreak >= 14
+            ? { title: 'Consistent Dev', rank: 'A', level: 3 }
+            : { title: 'Daily Builder', rank: 'B', level: 2 };
+
+  const polyglotTier =
+    languages.length >= 10
+      ? { title: 'Polyglot Dev', rank: 'SSS', level: 5 }
+      : languages.length >= 6
+        ? { title: 'Polyglot Dev', rank: 'S+', level: 5 }
+        : languages.length >= 4
+          ? { title: 'Multi-Language', rank: 'S', level: 4 }
+          : languages.length >= 2
+            ? { title: 'Full-Stack', rank: 'A', level: 3 }
+            : { title: 'Specialist', rank: 'B', level: 2 };
+
+  const repoTier =
+    repos >= 20
+      ? { title: 'Repo Architect', rank: 'SSS', level: 5 }
+      : repos >= 10
+        ? { title: 'Repo Master', rank: 'S+', level: 5 }
+        : repos >= 6
+          ? { title: 'Repo Builder', rank: 'S', level: 4 }
+          : repos >= 3
+            ? { title: 'Shipper', rank: 'A', level: 3 }
+            : { title: 'Maker', rank: 'B', level: 2 };
+
+  const starLabel = stars === 1 ? '1 star' : `${fmtNum(stars)} stars`;
+  const liveTrophies = [
+    {
+      ...commitTier,
+      detail: `${fmtNum(commits)} commits`,
+      tag: 'LIVE STAT',
+      icon: 'commit',
+    },
+    {
+      ...streakTier,
+      detail: `${longestStreak}d best · ${fmtNum(totalContribs)}/yr`,
+      tag: 'LIVE STAT',
+      icon: 'flame',
+    },
+    {
+      ...polyglotTier,
+      detail: topLang ? `${languages.length} langs · ${topLang}` : `${languages.length} languages`,
+      tag: 'LIVE STAT',
+      icon: 'code',
+    },
+    {
+      ...repoTier,
+      detail: stars > 0 ? `${repos} repos · ${starLabel}` : `${repos} public repos`,
+      tag: 'LIVE STAT',
+      icon: 'repo',
+    },
+  ];
+
+  const officialBadges = (config.achievements || []).slice(0, 4).map((b) => ({
+    title: b.title,
+    detail: b.detail,
+    rank: b.rank || 'EARNED',
+    tag: b.tag || 'OFFICIAL',
+    level: Math.max(1, Math.min(5, Number(b.level || 4))),
+    icon: b.icon || 'star',
+  }));
+
+  return [...liveTrophies, ...officialBadges];
+}
+
+export async function renderAchievements(config, mode, ghData) {
+  if (!FONT_BUFFERS[400]) await loadFontBuffers();
+  const theme = config.themes[mode];
+  const items = buildAchievements(config, ghData);
+  const W = 1280;
+  const cols = 4;
+  const rows = Math.ceil(items.length / cols);
+  const padX = 37;
+  const gapX = 14;
+  const gapY = 14;
+  const tileW = Math.floor((W - padX * 2 - gapX * (cols - 1)) / cols); // 291
+  const tileH = 122;
+  const startY = 68;
+  const H = startY + rows * tileH + (rows - 1) * gapY + 26; // 352
+  const cycle = 11;
+
+  const isSample = Boolean(ghData?.isSample);
+  const rightMeta = isSample
+    ? `${items.length} UNLOCKED · SAMPLE DATA`
+    : `${items.length} UNLOCKED · OFFICIAL + LIVE RANKS`;
+  let regularChars = `achievements gh badge --list ${rightMeta}`;
+  let semiChars = 'achievements';
+
+  const auraDefs = [];
+  const styleParts = [
+    `@keyframes badgePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }`,
+    `@keyframes ledGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }`,
+  ];
+
+  const tilesMarkup = items.map((item, idx) => {
+    const r = Math.floor(idx / cols);
+    const c = idx % cols;
+    const x = padX + c * (tileW + gapX);
+    const y = startY + r * (tileH + gapY);
+
+    regularChars += item.detail + item.tag;
+    semiChars += item.title + item.rank;
+
+    const pillW = Math.max(38, Math.round(item.rank.length * 7.2 + 16));
+    const pillX = x + tileW - 14 - pillW;
+    const pillY = y + 16;
+
+    if (mode === 'dark') {
+      auraDefs.push(
+        `<radialGradient id="achAu${idx}" cx="82%" cy="18%" r="62%"><stop offset="0%" stop-color="${theme.accent}" stop-opacity="0.14"/><stop offset="100%" stop-color="${theme.accent}" stop-opacity="0"/></radialGradient>`
+      );
+    }
+
+    const iconBoxX = x + 14;
+    const iconBoxY = y + 18;
+    const iconSvg = renderLineIcon(item.icon, iconBoxX + 10, iconBoxY + 10, 22, theme.accent);
+
+    const leds = [];
+    for (let i = 0; i < 5; i++) {
+      const lx = x + 14 + i * 12;
+      const ly = y + 95;
+      const lit = i < item.level;
+      const shadeIdx = lit ? Math.min(4, i + 1) : 0;
+      const isPeak = lit && i === item.level - 1;
+      const ledCls = isPeak ? ` class="ld${idx}"` : '';
+      leds.push(
+        `<rect${ledCls} x="${lx}" y="${ly}" width="8" height="8" rx="2" fill="${theme.squares[shadeIdx]}"/>`
+      );
+    }
+
+    const delay = (idx * 0.45).toFixed(2);
+    styleParts.push(
+      `.ld${idx} { animation: ledGlow ${cycle}s ease-in-out ${delay}s infinite; }`
+    );
+
+    return `<g>
+      <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="url(#achTileGrad)" stroke="url(#achTileStroke)" stroke-width="0.95"/>
+      ${mode === 'dark' ? `<rect x="${x + 1}" y="${y + 1}" width="${tileW - 2}" height="${tileH - 2}" rx="9" fill="url(#achAu${idx})"/>` : ''}
+      <rect x="${iconBoxX}" y="${iconBoxY}" width="42" height="42" rx="10" fill="${theme.accentSoft}" stroke="${theme.accent}" stroke-opacity="0.32" stroke-width="0.9"/>
+      ${iconSvg}
+      <text x="${x + 68}" y="${y + 34}" font-size="13" font-weight="600" fill="${theme.text}">${esc(item.title)}</text>
+      <text x="${x + 68}" y="${y + 54}" font-size="11" font-weight="400" fill="${theme.muted}">${esc(item.detail)}</text>
+      <rect x="${pillX}" y="${pillY}" width="${pillW}" height="20" rx="5.5" fill="${theme.accentSoft}" stroke="${theme.accent}" stroke-opacity="0.45" stroke-width="0.85"/>
+      <text x="${pillX + pillW / 2}" y="${pillY + 13.5}" text-anchor="middle" font-size="9.8" font-weight="600" fill="${theme.accent}">${esc(item.rank)}</text>
+      <line x1="${x + 14}" y1="${y + 82}" x2="${x + tileW - 14}" y2="${y + 82}" stroke="${theme.border}" stroke-opacity="0.85" stroke-width="0.85"/>
+      ${leds.join('')}
+      <text x="${x + tileW - 14}" y="${y + 102.5}" text-anchor="end" font-size="9.5" font-weight="400" letter-spacing="0.55" fill="${theme.muted}" fill-opacity="0.82">${esc(item.tag)}</text>
+    </g>`;
+  });
+
+  const defs = `
+    <linearGradient id="achTileGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${theme.tileBg}"/>
+      <stop offset="100%" stop-color="${theme.tileBgBottom}"/>
+    </linearGradient>
+    <linearGradient id="achTileStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${theme.borderTop}" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="${theme.tileBorder}"/>
+      <stop offset="100%" stop-color="${theme.tileBorder}"/>
+    </linearGradient>
+    ${auraDefs.join('\n    ')}`;
+
+  const fontCss = await getEmbeddedFontCss(regularChars, semiChars);
+  const body = `
+  ${cardHeaderMarkup(theme, 'achievements', 'gh badge --list', 36, 38, false, W)}
+  <text x="${W - 36}" y="38" text-anchor="end" font-size="10.5" font-weight="400" letter-spacing="0.6" fill="${theme.muted}" fill-opacity="0.8">${esc(rightMeta)}</text>
+  ${tilesMarkup.join('\n  ')}`;
+
+  return wrapSvg({
+    width: W,
+    height: H,
+    mode,
+    theme,
+    fontCss,
+    styleCss: styleParts.join('\n    '),
+    defs,
+    body,
+    title: 'GitHub Achievements and Ranked Trophies',
+    ambient: true,
+  });
+}
+
+// ============================================================================
 // 7. PROJECTS HEADING (1280 x 60) & FLAGSHIP PROJECT CARDS (630 x 192)
 // ============================================================================
 async function renderProjectsHeader(config, mode) {
@@ -1706,6 +1939,8 @@ ${pictureTag('languages', 'Programming languages as a 10x10 percentage grid', '4
 
 ${pictureTag('streak', 'Yearly contribution calendar and longest streak', '100%')}
 
+${pictureTag('achievements', 'GitHub achievements and ranked developer trophies', '100%')}
+
 ${pictureTag('projects-header', 'Featured projects', '100%')}
 
 <a href="${p[0].url}">${pictureTag('project-1', `${p[0].name}: ${p[0].description}`, '49%')}</a>
@@ -1750,6 +1985,7 @@ async function main() {
     writes.push([`stats-${mode}.svg`, await renderStats(config, mode, ghData)]);
     writes.push([`languages-${mode}.svg`, await renderLanguages(config, mode, ghData)]);
     writes.push([`streak-${mode}.svg`, await renderStreak(config, mode, ghData)]);
+    writes.push([`achievements-${mode}.svg`, await renderAchievements(config, mode, ghData)]);
     writes.push([`projects-header-${mode}.svg`, await renderProjectsHeader(config, mode)]);
 
     for (let i = 0; i < config.projects.length; i++) {
@@ -1777,7 +2013,13 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isMain =
+  Boolean(process.argv[1]) &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMain) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
