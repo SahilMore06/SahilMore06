@@ -109,11 +109,33 @@ describe('Monochrome Orbit + Activity README QA', async () => {
     assert.doesNotMatch(readme, /profile\/cards\/stats-/);
   });
 
-  it('keeps README GitHub-safe with zero scripts, inline styles, emojis, or leaked tokens', () => {
+  it('includes animated Reveal hero GIF with ordered reduced-motion JPEG fallbacks', async () => {
+    const heroPattern =
+      /<a href="https:\/\/sahilxxportfolio\.vercel\.app\/"><picture><source media="\(max-width: 600px\) and \(prefers-reduced-motion: reduce\)" srcset="profile\/orbit\/hero-small\.jpg"><source media="\(prefers-reduced-motion: reduce\)" srcset="profile\/orbit\/hero\.jpg"><img src="profile\/orbit\/hero-reveal\.gif" width="100%" alt="[^"]+"><\/picture><\/a>/;
+    assert.match(readme, heroPattern, 'README hero picture missing Reveal GIF or ordered reduced-motion sources');
+    const gif = await fs.readFile(path.join(ROOT, 'profile/orbit/hero-reveal.gif'));
+    assert.equal(gif.subarray(0, 6).toString('ascii'), 'GIF89a', 'hero-reveal.gif must be GIF89a');
+    assert.equal(gif.readUInt16LE(6), 1080, 'hero-reveal.gif width must be 1080');
+    assert.equal(gif.readUInt16LE(8), 360, 'hero-reveal.gif height must be 360');
+    // Verify multi-frame animated GIF (not rasterized to 1 frame)
+    let gceCount = 0;
+    let pos = 0;
+    while ((pos = gif.indexOf(Buffer.from([0x21, 0xf9, 0x04]), pos)) !== -1) {
+      gceCount++;
+      pos += 8;
+    }
+    assert.ok(gceCount >= 100, `expected animated multi-frame GIF, found ${gceCount} GCE markers`);
+  });
+
+  it('keeps README GitHub-safe with zero scripts, iframes, inline styles, emojis, or leaked tokens', async () => {
     assert.doesNotMatch(readme, /<script\b/i);
+    assert.doesNotMatch(readme, /<iframe\b/i);
     assert.doesNotMatch(readme, /<style\b/i);
     assert.doesNotMatch(readme, /MERGE_EXISTING_CARDS/);
     assert.doesNotMatch(readme, /\p{Extended_Pictographic}/u);
     assert.doesNotMatch(readme, /gh[pousr]_[A-Za-z0-9_]{20,}/);
+    assert.doesNotMatch(readme, /preview\/|interactive\//);
+    await assert.rejects(() => fs.access(path.join(ROOT, 'preview')), 'preview/ must not be copied into repo');
+    await assert.rejects(() => fs.access(path.join(ROOT, 'interactive')), 'interactive/ must not be copied into repo');
   });
 });

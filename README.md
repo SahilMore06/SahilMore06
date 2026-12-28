@@ -1,5 +1,5 @@
 <p align="center">
-<a href="https://sahilxxportfolio.vercel.app/"><picture><source media="(max-width: 600px)" srcset="profile/orbit/hero-small.jpg"><img src="profile/orbit/hero.jpg" width="100%" alt="Sahil More — AI &amp; Systems Engineer. An astronaut with a winding silver river reflected in the visor. Open portfolio."></picture></a>
+<a href="https://sahilxxportfolio.vercel.app/"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="profile/orbit/hero-small.jpg"><source media="(prefers-reduced-motion: reduce)" srcset="profile/orbit/hero.jpg"><img src="profile/orbit/hero-reveal.gif" width="100%" alt="Sahil More — AI &amp; Systems Engineer. Comets pass behind the floating name as a lens reveals a planet in the astronaut’s visor. Open portfolio."></picture></a>
 </p>
 
 <p align="center">
