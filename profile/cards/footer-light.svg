@@ -1,19 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="810" height="44" viewBox="0 0 810 44" role="img" aria-label="Sahil More — AI &amp; Systems Engineer">
   <title>Sahil More — AI &amp; Systems Engineer</title>
   <defs>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#F9F9F9"/>
-      <stop offset="100%" stop-color="#F4F4F4"/>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF1F6" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#E3E7EE" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#D8DEE7" stop-opacity="0.78"/>
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#C6C6C6"/>
-      <stop offset="28%" stop-color="#D5D5D5"/>
-      <stop offset="100%" stop-color="#D5D5D5"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#B0B9C6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#8F99A8" stop-opacity="0.45"/>
     </linearGradient>
-    <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
-      <stop offset="0%" stop-color="#353535" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#353535" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="cardSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glassBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="808.5" height="42.5" rx="11"/>
+    </clipPath>
     
   </defs>
   <style>
@@ -29,9 +38,9 @@
   </style>
   
   
-  <line x1="4" y1="4" x2="806" y2="4" stroke="#D5D5D5" stroke-width="1"/>
-  <text x="4" y="28" font-size="12.5" font-weight="600" fill="#181818">Sahil More</text>
-  <line x1="98" y1="17" x2="98" y2="30" stroke="#C6C6C6" stroke-width="1"/>
-  <text x="110" y="28" font-size="12" font-weight="400" fill="#484848">AI &amp; Systems Engineer</text>
-  <text class="mono" x="806" y="28" text-anchor="end" font-size="11" font-weight="400" fill="#484848">Updated daily via GitHub Actions</text>
+  <line x1="4" y1="4" x2="806" y2="4" stroke="#C5CCD7" stroke-width="1"/>
+  <text x="4" y="28" font-size="12.5" font-weight="600" fill="#14181F">Sahil More</text>
+  <line x1="98" y1="17" x2="98" y2="30" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="110" y="28" font-size="12" font-weight="400" fill="#4F5868">AI &amp; Systems Engineer</text>
+  <text class="mono" x="806" y="28" text-anchor="end" font-size="11" font-weight="400" fill="#4F5868">Updated daily via GitHub Actions</text>
 </svg>

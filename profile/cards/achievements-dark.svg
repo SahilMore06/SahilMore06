@@ -1,19 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="810" height="256" viewBox="0 0 810 256" role="img" aria-label="GitHub Achievements and Credentials">
   <title>GitHub Achievements and Credentials</title>
   <defs>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0D0D0D"/>
-      <stop offset="100%" stop-color="#080808"/>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3A404B" stop-opacity="0.54"/>
+      <stop offset="48%" stop-color="#22262E" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="#171A20" stop-opacity="0.70"/>
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3A3A3A"/>
-      <stop offset="28%" stop-color="#292929"/>
-      <stop offset="100%" stop-color="#292929"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="32%" stop-color="#B8C0CC" stop-opacity="0.16"/>
+      <stop offset="76%" stop-color="#8B94A3" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.22"/>
     </linearGradient>
-    <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
-      <stop offset="0%" stop-color="#D9D9D9" stop-opacity="0.055"/>
-      <stop offset="100%" stop-color="#D9D9D9" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="cardSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glassBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="808.5" height="254.5" rx="11"/>
+    </clipPath>
     
   </defs>
   <style>
@@ -33,78 +43,82 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="808.5" height="254.5" rx="11" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
-  <rect x="1" y="1" width="808" height="254" rx="10.5" fill="url(#topSheen)"/>
+  <rect x="0.75" y="0.75" width="808.5" height="254.5" rx="11" fill="url(#cardBg)"/>
+  <g clip-path="url(#cardClip)" filter="url(#glassBlur)"><ellipse cx="145.8" cy="20.5" rx="210.6" ry="122.9" fill="#FFFFFF" fill-opacity="0.12"/>
+      <ellipse cx="680.4" cy="235.5" rx="194.4" ry="112.6" fill="#C4CDD9" fill-opacity="0.09"/>
+      <ellipse cx="437.4" cy="61.4" rx="226.8" ry="66.6" fill="#9BA4B3" fill-opacity="0.05"/></g>
+  <line x1="16" y1="1.8" x2="794" y2="1.8" stroke="url(#cardSheen)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="808.5" height="254.5" rx="11" fill="none" stroke="url(#cardBorder)" stroke-width="1.1"/>
   
-  <text x="28" y="34" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="#FFFFFF">Achievements</text>
-  <text x="782" y="34" text-anchor="end" font-size="12" font-weight="400" fill="#B8B8B8">Live ranks and GitHub credentials</text>
-  <line x1="28" y1="50" x2="782" y2="50" stroke="#292929" stroke-width="1"/>
-  <line x1="216.5" y1="66" x2="216.5" y2="240" stroke="#292929" stroke-width="1"/>
-  <line x1="405" y1="66" x2="405" y2="240" stroke="#292929" stroke-width="1"/>
-  <line x1="593.5" y1="66" x2="593.5" y2="240" stroke="#292929" stroke-width="1"/>
-  <line x1="28" y1="154" x2="782" y2="154" stroke="#292929" stroke-width="1"/>
+  <text x="28" y="34" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="#F8FAFC">Achievements</text>
+  <text x="782" y="34" text-anchor="end" font-size="12" font-weight="400" fill="#B8C0CC">Live ranks and GitHub credentials</text>
+  <line x1="28" y1="50" x2="782" y2="50" stroke="#3A404D" stroke-width="1"/>
+  <line x1="216.5" y1="66" x2="216.5" y2="240" stroke="#3A404D" stroke-width="1"/>
+  <line x1="405" y1="66" x2="405" y2="240" stroke="#3A404D" stroke-width="1"/>
+  <line x1="593.5" y1="66" x2="593.5" y2="240" stroke="#3A404D" stroke-width="1"/>
+  <line x1="28" y1="154" x2="782" y2="154" stroke="#3A404D" stroke-width="1"/>
   <g>
-      <g transform="translate(28,75) scale(0.6667)"><circle cx="12" cy="12" r="3.2" fill="none" stroke="#D9D9D9" stroke-width="1.7"/><path d="M3 12h5.8M15.2 12H21" fill="none" stroke="#D9D9D9" stroke-width="1.7" stroke-linecap="round"/></g>
-      <text x="49" y="87.5" font-size="12.5" font-weight="600" fill="#FFFFFF">Commit Expert</text>
-      <text x="28" y="111" font-size="11.2" font-weight="400" fill="#B8B8B8">3,452 commits</text>
-      <rect x="28" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="39" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="50" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="61" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect class="leadTick" x="72" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/>
-      <rect x="170.5" y="123" width="32" height="18" rx="4.5" fill="#171717" stroke="#D9D9D9" stroke-opacity="0.32" stroke-width="0.85"/>
-      <text class="mono" x="186.5" y="135.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#D9D9D9">SSS</text>
+      <g transform="translate(28,75) scale(0.6667)"><circle cx="12" cy="12" r="3.2" fill="none" stroke="#DCE2EC" stroke-width="1.7"/><path d="M3 12h5.8M15.2 12H21" fill="none" stroke="#DCE2EC" stroke-width="1.7" stroke-linecap="round"/></g>
+      <text x="49" y="87.5" font-size="12.5" font-weight="600" fill="#F8FAFC">Commit Expert</text>
+      <text x="28" y="111" font-size="11.2" font-weight="400" fill="#B8C0CC">3,451 commits</text>
+      <rect x="28" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="39" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="50" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="61" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect class="leadTick" x="72" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/>
+      <rect x="170.5" y="123" width="32" height="18" rx="4.5" fill="#2D333E" stroke="#DCE2EC" stroke-opacity="0.32" stroke-width="0.85"/>
+      <text class="mono" x="186.5" y="135.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#DCE2EC">SSS</text>
     </g>
   <g>
-      <g transform="translate(230.5,75) scale(0.6667)"><path d="M12.2 2.6c1.2 2.7-.6 4.6-2.1 6.3-1.6 1.7-2.7 3.4-2.7 5.4a4.6 4.6 0 0 0 9.2 0c0-2.5-1.4-4.7-2.9-6.3-.4 1.2-1.1 2-2 2.3.7-2.1.9-4.9.5-7.7z" fill="none" stroke="#D9D9D9" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <text x="251.5" y="87.5" font-size="12.5" font-weight="600" fill="#FFFFFF">Streak Master</text>
-      <text x="230.5" y="111" font-size="11.2" font-weight="400" fill="#B8B8B8">124d peak streak</text>
-      <rect x="230.5" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="241.5" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="252.5" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="263.5" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect class="leadTick" x="274.5" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/>
-      <rect x="359" y="123" width="32" height="18" rx="4.5" fill="#171717" stroke="#D9D9D9" stroke-opacity="0.32" stroke-width="0.85"/>
-      <text class="mono" x="375" y="135.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#D9D9D9">SSS</text>
+      <g transform="translate(230.5,75) scale(0.6667)"><path d="M12.2 2.6c1.2 2.7-.6 4.6-2.1 6.3-1.6 1.7-2.7 3.4-2.7 5.4a4.6 4.6 0 0 0 9.2 0c0-2.5-1.4-4.7-2.9-6.3-.4 1.2-1.1 2-2 2.3.7-2.1.9-4.9.5-7.7z" fill="none" stroke="#DCE2EC" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="251.5" y="87.5" font-size="12.5" font-weight="600" fill="#F8FAFC">Streak Master</text>
+      <text x="230.5" y="111" font-size="11.2" font-weight="400" fill="#B8C0CC">124d peak streak</text>
+      <rect x="230.5" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="241.5" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="252.5" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="263.5" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect class="leadTick" x="274.5" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/>
+      <rect x="359" y="123" width="32" height="18" rx="4.5" fill="#2D333E" stroke="#DCE2EC" stroke-opacity="0.32" stroke-width="0.85"/>
+      <text class="mono" x="375" y="135.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#DCE2EC">SSS</text>
     </g>
   <g>
-      <g transform="translate(419,75) scale(0.6667)"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.6 5.5l-3.2 13" fill="none" stroke="#D9D9D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <text x="440" y="87.5" font-size="12.5" font-weight="600" fill="#FFFFFF">Polyglot Dev</text>
-      <text x="419" y="111" font-size="11.2" font-weight="400" fill="#B8B8B8">17 langs, Python</text>
-      <rect x="419" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="430" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="441" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="452" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect class="leadTick" x="463" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/>
-      <rect x="547.5" y="123" width="32" height="18" rx="4.5" fill="#171717" stroke="#D9D9D9" stroke-opacity="0.32" stroke-width="0.85"/>
-      <text class="mono" x="563.5" y="135.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#D9D9D9">SSS</text>
+      <g transform="translate(419,75) scale(0.6667)"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.6 5.5l-3.2 13" fill="none" stroke="#DCE2EC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="440" y="87.5" font-size="12.5" font-weight="600" fill="#F8FAFC">Polyglot Dev</text>
+      <text x="419" y="111" font-size="11.2" font-weight="400" fill="#B8C0CC">17 langs, Python</text>
+      <rect x="419" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="430" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="441" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="452" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect class="leadTick" x="463" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/>
+      <rect x="547.5" y="123" width="32" height="18" rx="4.5" fill="#2D333E" stroke="#DCE2EC" stroke-opacity="0.32" stroke-width="0.85"/>
+      <text class="mono" x="563.5" y="135.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#DCE2EC">SSS</text>
     </g>
   <g>
-      <g transform="translate(607.5,75) scale(0.6667)"><path d="M12 3.2l7.6 4.3v9L12 20.8l-7.6-4.3v-9L12 3.2zM12 12l7.6-4.5M12 12v8.8M12 12L4.4 7.5" fill="none" stroke="#D9D9D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <text x="628.5" y="87.5" font-size="12.5" font-weight="600" fill="#FFFFFF">Repo Builder</text>
-      <text x="607.5" y="111" font-size="11.2" font-weight="400" fill="#B8B8B8">7 repos, 1 star</text>
-      <rect x="607.5" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="618.5" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="629.5" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect class="leadTick" x="640.5" y="132" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="651.5" y="132" width="8" height="3" rx="1.5" fill="#161616"/>
-      <rect x="752" y="123" width="30" height="18" rx="4.5" fill="#171717" stroke="#D9D9D9" stroke-opacity="0.32" stroke-width="0.85"/>
-      <text class="mono" x="767" y="135.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#D9D9D9">S</text>
+      <g transform="translate(607.5,75) scale(0.6667)"><path d="M12 3.2l7.6 4.3v9L12 20.8l-7.6-4.3v-9L12 3.2zM12 12l7.6-4.5M12 12v8.8M12 12L4.4 7.5" fill="none" stroke="#DCE2EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="628.5" y="87.5" font-size="12.5" font-weight="600" fill="#F8FAFC">Repo Builder</text>
+      <text x="607.5" y="111" font-size="11.2" font-weight="400" fill="#B8C0CC">7 repos, 1 star</text>
+      <rect x="607.5" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="618.5" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="629.5" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect class="leadTick" x="640.5" y="132" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="651.5" y="132" width="8" height="3" rx="1.5" fill="#2A2F39"/>
+      <rect x="752" y="123" width="30" height="18" rx="4.5" fill="#2D333E" stroke="#DCE2EC" stroke-opacity="0.32" stroke-width="0.85"/>
+      <text class="mono" x="767" y="135.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#DCE2EC">S</text>
     </g>
   <g>
-      <g transform="translate(28,171) scale(0.6667)"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.6 5.5l-3.2 13" fill="none" stroke="#D9D9D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <text x="49" y="183.5" font-size="12.5" font-weight="600" fill="#FFFFFF">Dev Program</text>
-      <text x="28" y="207" font-size="11.2" font-weight="400" fill="#B8B8B8">GitHub API highlight</text>
-      <rect x="28" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="39" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="50" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="61" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect class="leadTick" x="72" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/>
-      <rect x="151.5" y="219" width="51" height="18" rx="4.5" fill="#171717" stroke="#D9D9D9" stroke-opacity="0.32" stroke-width="0.85"/>
-      <text class="mono" x="177" y="231.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#D9D9D9">Member</text>
+      <g transform="translate(28,171) scale(0.6667)"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.6 5.5l-3.2 13" fill="none" stroke="#DCE2EC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="49" y="183.5" font-size="12.5" font-weight="600" fill="#F8FAFC">Dev Program</text>
+      <text x="28" y="207" font-size="11.2" font-weight="400" fill="#B8C0CC">GitHub API highlight</text>
+      <rect x="28" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="39" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="50" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="61" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect class="leadTick" x="72" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/>
+      <rect x="151.5" y="219" width="51" height="18" rx="4.5" fill="#2D333E" stroke="#DCE2EC" stroke-opacity="0.32" stroke-width="0.85"/>
+      <text class="mono" x="177" y="231.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#DCE2EC">Member</text>
     </g>
   <g>
-      <g transform="translate(230.5,171) scale(0.6667)"><path d="M12 3.3l2.6 5.2 5.7.8-4.2 4.1 1 5.8L12 16.5l-5.1 2.7 1-5.8-4.2-4.1 5.7-.8L12 3.3z" fill="none" stroke="#D9D9D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <text x="251.5" y="183.5" font-size="12.5" font-weight="600" fill="#FFFFFF">GitHub Pro</text>
-      <text x="230.5" y="207" font-size="11.2" font-weight="400" fill="#B8B8B8">Verified Pro account</text>
-      <rect x="230.5" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="241.5" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="252.5" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="263.5" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect class="leadTick" x="274.5" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/>
-      <rect x="359" y="219" width="32" height="18" rx="4.5" fill="#171717" stroke="#D9D9D9" stroke-opacity="0.32" stroke-width="0.85"/>
-      <text class="mono" x="375" y="231.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#D9D9D9">Pro</text>
+      <g transform="translate(230.5,171) scale(0.6667)"><path d="M12 3.3l2.6 5.2 5.7.8-4.2 4.1 1 5.8L12 16.5l-5.1 2.7 1-5.8-4.2-4.1 5.7-.8L12 3.3z" fill="none" stroke="#DCE2EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="251.5" y="183.5" font-size="12.5" font-weight="600" fill="#F8FAFC">GitHub Pro</text>
+      <text x="230.5" y="207" font-size="11.2" font-weight="400" fill="#B8C0CC">Verified Pro account</text>
+      <rect x="230.5" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="241.5" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="252.5" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="263.5" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect class="leadTick" x="274.5" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/>
+      <rect x="359" y="219" width="32" height="18" rx="4.5" fill="#2D333E" stroke="#DCE2EC" stroke-opacity="0.32" stroke-width="0.85"/>
+      <text class="mono" x="375" y="231.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#DCE2EC">Pro</text>
     </g>
   <g>
-      <g transform="translate(419,171) scale(0.6667)"><circle cx="6.5" cy="6" r="2.1" fill="none" stroke="#D9D9D9" stroke-width="1.65"/><circle cx="6.5" cy="18" r="2.1" fill="none" stroke="#D9D9D9" stroke-width="1.65"/><circle cx="17.5" cy="18" r="2.1" fill="none" stroke="#D9D9D9" stroke-width="1.65"/><path d="M6.5 8.1v7.8M13.6 6h1.9a2 2 0 0 1 2 2v7.9M15.3 4.3L13.3 6l2 1.7" fill="none" stroke="#D9D9D9" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <text x="440" y="183.5" font-size="12.5" font-weight="600" fill="#FFFFFF">Pull Shark</text>
-      <text x="419" y="207" font-size="11.2" font-weight="400" fill="#B8B8B8">Merged pull requests</text>
-      <rect x="419" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="430" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="441" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect class="leadTick" x="452" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="463" y="228" width="8" height="3" rx="1.5" fill="#161616"/>
-      <rect x="528.5" y="219" width="51" height="18" rx="4.5" fill="#171717" stroke="#D9D9D9" stroke-opacity="0.32" stroke-width="0.85"/>
-      <text class="mono" x="554" y="231.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#D9D9D9">Earned</text>
+      <g transform="translate(419,171) scale(0.6667)"><circle cx="6.5" cy="6" r="2.1" fill="none" stroke="#DCE2EC" stroke-width="1.65"/><circle cx="6.5" cy="18" r="2.1" fill="none" stroke="#DCE2EC" stroke-width="1.65"/><circle cx="17.5" cy="18" r="2.1" fill="none" stroke="#DCE2EC" stroke-width="1.65"/><path d="M6.5 8.1v7.8M13.6 6h1.9a2 2 0 0 1 2 2v7.9M15.3 4.3L13.3 6l2 1.7" fill="none" stroke="#DCE2EC" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="440" y="183.5" font-size="12.5" font-weight="600" fill="#F8FAFC">Pull Shark</text>
+      <text x="419" y="207" font-size="11.2" font-weight="400" fill="#B8C0CC">Merged pull requests</text>
+      <rect x="419" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="430" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="441" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect class="leadTick" x="452" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="463" y="228" width="8" height="3" rx="1.5" fill="#2A2F39"/>
+      <rect x="528.5" y="219" width="51" height="18" rx="4.5" fill="#2D333E" stroke="#DCE2EC" stroke-opacity="0.32" stroke-width="0.85"/>
+      <text class="mono" x="554" y="231.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#DCE2EC">Earned</text>
     </g>
   <g>
-      <g transform="translate(607.5,171) scale(0.6667)"><path d="M13 2.8L5 13.3h6.2L10.3 21.2l8.7-10.7h-6.2L13 2.8z" fill="none" stroke="#D9D9D9" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <text x="628.5" y="183.5" font-size="12.5" font-weight="600" fill="#FFFFFF">YOLO &amp; Quickdraw</text>
-      <text x="607.5" y="207" font-size="11.2" font-weight="400" fill="#B8B8B8">Fast unreviewed ships</text>
-      <rect x="607.5" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="618.5" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="629.5" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect class="leadTick" x="640.5" y="228" width="8" height="3" rx="1.5" fill="#D9D9D9"/><rect x="651.5" y="228" width="8" height="3" rx="1.5" fill="#161616"/>
-      <rect x="752" y="219" width="30" height="18" rx="4.5" fill="#171717" stroke="#D9D9D9" stroke-opacity="0.32" stroke-width="0.85"/>
-      <text class="mono" x="767" y="231.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#D9D9D9">2x</text>
+      <g transform="translate(607.5,171) scale(0.6667)"><path d="M13 2.8L5 13.3h6.2L10.3 21.2l8.7-10.7h-6.2L13 2.8z" fill="none" stroke="#DCE2EC" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="628.5" y="183.5" font-size="12.5" font-weight="600" fill="#F8FAFC">YOLO &amp; Quickdraw</text>
+      <text x="607.5" y="207" font-size="11.2" font-weight="400" fill="#B8C0CC">Fast unreviewed ships</text>
+      <rect x="607.5" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="618.5" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="629.5" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect class="leadTick" x="640.5" y="228" width="8" height="3" rx="1.5" fill="#DCE2EC"/><rect x="651.5" y="228" width="8" height="3" rx="1.5" fill="#2A2F39"/>
+      <rect x="752" y="219" width="30" height="18" rx="4.5" fill="#2D333E" stroke="#DCE2EC" stroke-opacity="0.32" stroke-width="0.85"/>
+      <text class="mono" x="767" y="231.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#DCE2EC">2x</text>
     </g>
 </svg>

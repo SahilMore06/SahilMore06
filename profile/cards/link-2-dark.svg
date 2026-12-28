@@ -1,19 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="196" height="66" viewBox="0 0 196 66" role="img" aria-label="Fluxora — fluxora.live">
   <title>Fluxora — fluxora.live</title>
   <defs>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0D0D0D"/>
-      <stop offset="100%" stop-color="#080808"/>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3A404B" stop-opacity="0.54"/>
+      <stop offset="48%" stop-color="#22262E" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="#171A20" stop-opacity="0.70"/>
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3A3A3A"/>
-      <stop offset="28%" stop-color="#292929"/>
-      <stop offset="100%" stop-color="#292929"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="32%" stop-color="#B8C0CC" stop-opacity="0.16"/>
+      <stop offset="76%" stop-color="#8B94A3" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.22"/>
     </linearGradient>
-    <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
-      <stop offset="0%" stop-color="#D9D9D9" stop-opacity="0.055"/>
-      <stop offset="100%" stop-color="#D9D9D9" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="cardSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glassBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="194.5" height="64.5" rx="11"/>
+    </clipPath>
     
   </defs>
   <style>
@@ -26,10 +36,14 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="194.5" height="64.5" rx="11" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="194.5" height="64.5" rx="11" fill="url(#cardBg)"/>
+  <g clip-path="url(#cardClip)" filter="url(#glassBlur)"><ellipse cx="35.3" cy="5.3" rx="51.0" ry="31.7" fill="#FFFFFF" fill-opacity="0.12"/>
+      <ellipse cx="164.6" cy="60.7" rx="47.0" ry="29.0" fill="#C4CDD9" fill-opacity="0.09"/>
+      <ellipse cx="105.8" cy="15.8" rx="54.9" ry="17.2" fill="#9BA4B3" fill-opacity="0.05"/></g>
+  <line x1="16" y1="1.8" x2="180" y2="1.8" stroke="url(#cardSheen)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="194.5" height="64.5" rx="11" fill="none" stroke="url(#cardBorder)" stroke-width="1.1"/>
   
-  
-  <g transform="translate(14,23) scale(0.7500)"><path d="M12 3.4L3.6 8l8.4 4.6L20.4 8 12 3.4zM3.6 12.2l8.4 4.6 8.4-4.6M3.6 16.4L12 21l8.4-4.6" fill="none" stroke="#D9D9D9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="41" y="30" font-size="13" font-weight="600" fill="#FFFFFF">Fluxora</text>
-  <text class="mono" x="41" y="47" font-size="10.2" font-weight="400" fill="#B8B8B8">fluxora.live</text>
+  <g transform="translate(14,23) scale(0.7500)"><path d="M12 3.4L3.6 8l8.4 4.6L20.4 8 12 3.4zM3.6 12.2l8.4 4.6 8.4-4.6M3.6 16.4L12 21l8.4-4.6" fill="none" stroke="#DCE2EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="41" y="30" font-size="13" font-weight="600" fill="#F8FAFC">Fluxora</text>
+  <text class="mono" x="41" y="47" font-size="10.2" font-weight="400" fill="#B8C0CC">fluxora.live</text>
 </svg>

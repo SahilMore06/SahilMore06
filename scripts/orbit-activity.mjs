@@ -72,14 +72,30 @@ const path=(d,c,w=1,attrs='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-
 const pulse=(x,y,c)=>path(`M${x} ${y}h5l3-7 5 14 3-7h5`,c,1.7);
 
 function header(w,h,description,theme) {
+  const light = theme.light;
+  const clipId = 'lgClip';
+  const gBg = light
+    ? `<linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EEF1F6" stop-opacity="0.82"/><stop offset="50%" stop-color="#E3E7EE" stop-opacity="0.72"/><stop offset="100%" stop-color="#D8DEE7" stop-opacity="0.78"/></linearGradient>`
+    : `<linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3A404B" stop-opacity="0.54"/><stop offset="48%" stop-color="#22262E" stop-opacity="0.60"/><stop offset="100%" stop-color="#171A20" stop-opacity="0.70"/></linearGradient>`;
+  const gStroke = light
+    ? `<linearGradient id="lgRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="35%" stop-color="#B0B9C6" stop-opacity="0.55"/><stop offset="100%" stop-color="#8F99A8" stop-opacity="0.45"/></linearGradient>`
+    : `<linearGradient id="lgRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="32%" stop-color="#B8C0CC" stop-opacity="0.16"/><stop offset="76%" stop-color="#8B94A3" stop-opacity="0.11"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.22"/></linearGradient>`;
+  const gSheen = `<linearGradient id="lgSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="22%" stop-color="#FFFFFF" stop-opacity="${light ? '0.85' : '0.26'}"/><stop offset="78%" stop-color="#FFFFFF" stop-opacity="${light ? '0.55' : '0.14'}"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>`;
+  const orbs = light
+    ? `<ellipse cx="${f(w*0.18)}" cy="${f(h*0.08)}" rx="${f(w*0.26)}" ry="${f(h*0.52)}" fill="#FFFFFF" fill-opacity="0.72"/><ellipse cx="${f(w*0.84)}" cy="${f(h*0.92)}" rx="${f(w*0.24)}" ry="${f(h*0.46)}" fill="#B7C0CE" fill-opacity="0.24"/>`
+    : `<ellipse cx="${f(w*0.18)}" cy="${f(h*0.08)}" rx="${f(w*0.26)}" ry="${f(h*0.52)}" fill="#FFFFFF" fill-opacity="0.12"/><ellipse cx="${f(w*0.84)}" cy="${f(h*0.92)}" rx="${f(w*0.24)}" ry="${f(h*0.46)}" fill="#C4CDD9" fill-opacity="0.09"/><ellipse cx="${f(w*0.54)}" cy="${f(h*0.22)}" rx="${f(w*0.28)}" ry="${f(h*0.26)}" fill="#9BA4B3" fill-opacity="0.05"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Arial,Helvetica,sans-serif" role="img" aria-labelledby="title">
 <title id="title">${description}</title>
+<defs>${gBg}${gStroke}${gSheen}<filter id="lgBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter><clipPath id="${clipId}"><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="11"/></clipPath></defs>
 <style>@media(prefers-reduced-motion:reduce){.comet{display:none}}</style>
-${box(1,1,w-2,h-2,theme.bg,11,'stroke="'+theme.border+'"')}`;
+<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="11" fill="url(#lgBg)"/>
+<g clip-path="url(#${clipId})" filter="url(#lgBlur)">${orbs}</g>
+<line x1="16" y1="2" x2="${w-16}" y2="2" stroke="url(#lgSheen)" stroke-width="1"/>
+<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="11" fill="none" stroke="url(#lgRim)" stroke-width="1.1"/>`;
 }
 function colors(light) {
-  return light?{bg:'#fafafa',ink:'#171717',sub:'#555555',border:'#cccccc',grid:['#e8e8e8','#bebebe','#929292','#555555','#171717']}:
-  {bg:'#0d0d0d',ink:'#f5f5f5',sub:'#b9b9b9',border:'#333333',grid:['#232323','#494949','#838383','#bbbbbb','#f3f3f3']};
+  return light?{light:true,bg:'#E6EAF0',ink:'#15181E',sub:'#4E5766',border:'rgba(140,150,166,0.38)',grid:['rgba(148,158,174,0.22)','rgba(116,126,142,0.42)','rgba(84,94,110,0.62)','rgba(50,58,70,0.82)','#15181E']}:
+  {light:false,bg:'#1D2128',ink:'#F6F8FA',sub:'#C0C7D2',border:'rgba(255,255,255,0.14)',grid:['rgba(255,255,255,0.08)','rgba(255,255,255,0.22)','rgba(255,255,255,0.44)','rgba(255,255,255,0.70)','#F5F7FA']};
 }
 
 export function waiting(light=false){

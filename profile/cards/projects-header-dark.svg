@@ -1,19 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="810" height="38" viewBox="0 0 810 38" role="img" aria-label="Selected Work">
   <title>Selected Work</title>
   <defs>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0D0D0D"/>
-      <stop offset="100%" stop-color="#080808"/>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3A404B" stop-opacity="0.54"/>
+      <stop offset="48%" stop-color="#22262E" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="#171A20" stop-opacity="0.70"/>
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3A3A3A"/>
-      <stop offset="28%" stop-color="#292929"/>
-      <stop offset="100%" stop-color="#292929"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="32%" stop-color="#B8C0CC" stop-opacity="0.16"/>
+      <stop offset="76%" stop-color="#8B94A3" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.22"/>
     </linearGradient>
-    <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
-      <stop offset="0%" stop-color="#D9D9D9" stop-opacity="0.055"/>
-      <stop offset="100%" stop-color="#D9D9D9" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="cardSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glassBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="808.5" height="36.5" rx="11"/>
+    </clipPath>
     
   </defs>
   <style>
@@ -28,7 +38,7 @@
   </style>
   
   
-  <text x="4" y="22" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="#FFFFFF">Selected Work</text>
-  <text x="806" y="22" text-anchor="end" font-size="12" font-weight="400" fill="#B8B8B8">4 featured repositories</text>
-  <line x1="4" y1="34" x2="806" y2="34" stroke="#292929" stroke-width="1"/>
+  <text x="4" y="22" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="#F8FAFC">Selected Work</text>
+  <text x="806" y="22" text-anchor="end" font-size="12" font-weight="400" fill="#B8C0CC">4 featured repositories</text>
+  <line x1="4" y1="34" x2="806" y2="34" stroke="#3A404D" stroke-width="1"/>
 </svg>

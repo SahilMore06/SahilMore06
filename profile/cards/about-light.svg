@@ -1,19 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="810" height="204" viewBox="0 0 810 204" role="img" aria-label="Engineering Focus — Sahil More">
   <title>Engineering Focus — Sahil More</title>
   <defs>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#F9F9F9"/>
-      <stop offset="100%" stop-color="#F4F4F4"/>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF1F6" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#E3E7EE" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#D8DEE7" stop-opacity="0.78"/>
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#C6C6C6"/>
-      <stop offset="28%" stop-color="#D5D5D5"/>
-      <stop offset="100%" stop-color="#D5D5D5"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#B0B9C6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#8F99A8" stop-opacity="0.45"/>
     </linearGradient>
-    <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
-      <stop offset="0%" stop-color="#353535" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#353535" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="cardSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glassBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="808.5" height="202.5" rx="11"/>
+    </clipPath>
     
   </defs>
   <style>
@@ -27,31 +36,34 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="808.5" height="202.5" rx="11" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="808.5" height="202.5" rx="11" fill="url(#cardBg)"/>
+  <g clip-path="url(#cardClip)" filter="url(#glassBlur)"><ellipse cx="145.8" cy="16.3" rx="210.6" ry="97.9" fill="#FFFFFF" fill-opacity="0.72"/>
+      <ellipse cx="680.4" cy="187.7" rx="194.4" ry="89.8" fill="#B7C0CE" fill-opacity="0.24"/></g>
+  <line x1="16" y1="1.8" x2="794" y2="1.8" stroke="url(#cardSheen)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="808.5" height="202.5" rx="11" fill="none" stroke="url(#cardBorder)" stroke-width="1.1"/>
   
+  <text x="28" y="34" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="#14181F">Engineering Focus</text>
+  <text x="782" y="34" text-anchor="end" font-size="12" font-weight="400" fill="#4F5868">Core domains</text>
+  <line x1="28" y1="50" x2="782" y2="50" stroke="#C5CCD7" stroke-width="1"/>
   
-  <text x="28" y="34" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="#181818">Engineering Focus</text>
-  <text x="782" y="34" text-anchor="end" font-size="12" font-weight="400" fill="#484848">Core domains</text>
-  <line x1="28" y1="50" x2="782" y2="50" stroke="#D5D5D5" stroke-width="1"/>
-  
-    <g transform="translate(28,72) scale(0.7083)"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.6 5.5l-3.2 13" fill="none" stroke="#353535" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <text x="52" y="85" font-size="14" font-weight="600" fill="#181818">AI &amp; Machine Learning</text>
-    <text x="28" y="112" font-size="12.5" font-weight="400" fill="#484848">Ensemble forecasting models,</text>
-    <text x="28" y="131" font-size="12.5" font-weight="400" fill="#484848">Q-Learning agents, and real-time</text>
-    <text x="28" y="150" font-size="12.5" font-weight="400" fill="#484848">inference pipelines.</text>
-    <text class="mono" x="28" y="178" font-size="11" font-weight="400" fill="#353535">PyTorch / RL / AURA</text>
-  <line x1="279.33333333333337" y1="68" x2="279.33333333333337" y2="182" stroke="#D5D5D5" stroke-width="1"/>
-    <g transform="translate(297.33333333333337,72) scale(0.7083)"><path d="M12 3.4L3.6 8l8.4 4.6L20.4 8 12 3.4zM3.6 12.2l8.4 4.6 8.4-4.6M3.6 16.4L12 21l8.4-4.6" fill="none" stroke="#353535" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <text x="321.33333333333337" y="85" font-size="14" font-weight="600" fill="#181818">Native macOS &amp; Systems</text>
-    <text x="297.33333333333337" y="112" font-size="12.5" font-weight="400" fill="#484848">Offline-first desktop utilities,</text>
-    <text x="297.33333333333337" y="131" font-size="12.5" font-weight="400" fill="#484848">batch media engines, and native Qt</text>
-    <text x="297.33333333333337" y="150" font-size="12.5" font-weight="400" fill="#484848">interaction tools.</text>
-    <text class="mono" x="297.33333333333337" y="178" font-size="11" font-weight="400" fill="#353535">Python / PySide6 / Fluxora</text>
-  <line x1="530.6666666666667" y1="68" x2="530.6666666666667" y2="182" stroke="#D5D5D5" stroke-width="1"/>
-    <g transform="translate(548.6666666666667,72) scale(0.7083)"><circle cx="12" cy="12" r="8.8" fill="none" stroke="#353535" stroke-width="1.6"/><path d="M3.4 12h17.2M12 3.2c2.4 2.4 3.7 5.5 3.7 8.8s-1.3 6.4-3.7 8.8c-2.4-2.4-3.7-5.5-3.7-8.8S9.6 5.6 12 3.2z" fill="none" stroke="#353535" stroke-width="1.6"/></g>
-    <text x="572.6666666666667" y="85" font-size="14" font-weight="600" fill="#181818">Full-Stack &amp; Edge</text>
-    <text x="548.6666666666667" y="112" font-size="12.5" font-weight="400" fill="#484848">Type-safe React and Flutter</text>
-    <text x="548.6666666666667" y="131" font-size="12.5" font-weight="400" fill="#484848">clients backed by Node.js,</text>
-    <text x="548.6666666666667" y="150" font-size="12.5" font-weight="400" fill="#484848">PostgreSQL, and Cloudflare.</text>
-    <text class="mono" x="548.6666666666667" y="178" font-size="11" font-weight="400" fill="#353535">TypeScript / React / Edge</text>
+    <g transform="translate(28,72) scale(0.7083)"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.6 5.5l-3.2 13" fill="none" stroke="#343C4A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="52" y="85" font-size="14" font-weight="600" fill="#14181F">AI &amp; Machine Learning</text>
+    <text x="28" y="112" font-size="12.5" font-weight="400" fill="#4F5868">Ensemble forecasting models,</text>
+    <text x="28" y="131" font-size="12.5" font-weight="400" fill="#4F5868">Q-Learning agents, and real-time</text>
+    <text x="28" y="150" font-size="12.5" font-weight="400" fill="#4F5868">inference pipelines.</text>
+    <text class="mono" x="28" y="178" font-size="11" font-weight="400" fill="#343C4A">PyTorch / RL / AURA</text>
+  <line x1="279.33333333333337" y1="68" x2="279.33333333333337" y2="182" stroke="#C5CCD7" stroke-width="1"/>
+    <g transform="translate(297.33333333333337,72) scale(0.7083)"><path d="M12 3.4L3.6 8l8.4 4.6L20.4 8 12 3.4zM3.6 12.2l8.4 4.6 8.4-4.6M3.6 16.4L12 21l8.4-4.6" fill="none" stroke="#343C4A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="321.33333333333337" y="85" font-size="14" font-weight="600" fill="#14181F">Native macOS &amp; Systems</text>
+    <text x="297.33333333333337" y="112" font-size="12.5" font-weight="400" fill="#4F5868">Offline-first desktop utilities,</text>
+    <text x="297.33333333333337" y="131" font-size="12.5" font-weight="400" fill="#4F5868">batch media engines, and native Qt</text>
+    <text x="297.33333333333337" y="150" font-size="12.5" font-weight="400" fill="#4F5868">interaction tools.</text>
+    <text class="mono" x="297.33333333333337" y="178" font-size="11" font-weight="400" fill="#343C4A">Python / PySide6 / Fluxora</text>
+  <line x1="530.6666666666667" y1="68" x2="530.6666666666667" y2="182" stroke="#C5CCD7" stroke-width="1"/>
+    <g transform="translate(548.6666666666667,72) scale(0.7083)"><circle cx="12" cy="12" r="8.8" fill="none" stroke="#343C4A" stroke-width="1.6"/><path d="M3.4 12h17.2M12 3.2c2.4 2.4 3.7 5.5 3.7 8.8s-1.3 6.4-3.7 8.8c-2.4-2.4-3.7-5.5-3.7-8.8S9.6 5.6 12 3.2z" fill="none" stroke="#343C4A" stroke-width="1.6"/></g>
+    <text x="572.6666666666667" y="85" font-size="14" font-weight="600" fill="#14181F">Full-Stack &amp; Edge</text>
+    <text x="548.6666666666667" y="112" font-size="12.5" font-weight="400" fill="#4F5868">Type-safe React and Flutter</text>
+    <text x="548.6666666666667" y="131" font-size="12.5" font-weight="400" fill="#4F5868">clients backed by Node.js,</text>
+    <text x="548.6666666666667" y="150" font-size="12.5" font-weight="400" fill="#4F5868">PostgreSQL, and Cloudflare.</text>
+    <text class="mono" x="548.6666666666667" y="178" font-size="11" font-weight="400" fill="#343C4A">TypeScript / React / Edge</text>
 </svg>
