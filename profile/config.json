@@ -6,6 +6,7 @@
   "summary": "Building Fluxora and AURA from India — applied machine learning, native macOS software, and web systems.",
   "status": "Building Fluxora & AURA",
   "location": "India",
+  "website": "https://sahilxxportfolio.vercel.app/",
   "avatar": {
     "path": "profile/avatar.jpg",
     "crop": {
@@ -149,16 +150,16 @@
   ],
   "links": [
     {
-      "label": "GitHub",
-      "handle": "@SahilMore06",
-      "url": "https://github.com/SahilMore06",
-      "icon": "github"
+      "label": "Portfolio",
+      "handle": "sahilxxportfolio.vercel.app",
+      "url": "https://sahilxxportfolio.vercel.app/",
+      "icon": "globe"
     },
     {
       "label": "Fluxora",
       "handle": "fluxora.live",
       "url": "https://fluxora.live",
-      "icon": "globe"
+      "icon": "layers"
     },
     {
       "label": "AURA",

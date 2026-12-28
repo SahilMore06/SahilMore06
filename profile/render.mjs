@@ -22,6 +22,7 @@ for (const val of Object.values(simpleIcons)) {
 
 const CUSTOM_LINE_ICONS = {
   globe: `<circle cx="12" cy="12" r="8.8" fill="none" stroke="CURRENT" stroke-width="1.55"/><path d="M3.4 12h17.2M12 3.2c2.4 2.4 3.7 5.5 3.7 8.8s-1.3 6.4-3.7 8.8c-2.4-2.4-3.7-5.5-3.7-8.8S9.6 5.6 12 3.2z" fill="none" stroke="CURRENT" stroke-width="1.55"/>`,
+  layers: `<path d="M12 3.4L3.6 8l8.4 4.6L20.4 8 12 3.4zM3.6 12.2l8.4 4.6 8.4-4.6M3.6 16.4L12 21l8.4-4.6" fill="none" stroke="CURRENT" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>`,
   mail: `<rect x="3" y="5.2" width="18" height="13.6" rx="2" fill="none" stroke="CURRENT" stroke-width="1.55"/><path d="M4.2 6.8l7.8 5.7 7.8-5.7" fill="none" stroke="CURRENT" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>`,
   pulse: `<path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="CURRENT" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>`,
   commit: `<circle cx="12" cy="12" r="3.2" fill="none" stroke="CURRENT" stroke-width="1.65"/><path d="M3 12h5.8M15.2 12H21" fill="none" stroke="CURRENT" stroke-width="1.65" stroke-linecap="round"/>`,
@@ -326,13 +327,15 @@ async function renderHeader(config, mode, ghData) {
   const longestStreak = `${ghData?.contributions?.streaks?.longest?.length ?? 0} days`;
   const langCount = String((ghData?.languages || []).length);
   const location = config.location || 'India';
-  const handleUrl = `github.com/${config.username}`;
+  const websiteHost = config.website
+    ? config.website.replace(/^https?:\/\//, '').replace(/\/$/, '')
+    : `github.com/${config.username}`;
 
   const kpis = [
     { value: totalContribs, label: 'Contributions (12m)', mono: true },
     { value: longestStreak, label: 'Longest streak', mono: true },
     { value: langCount, label: 'Languages used', mono: true },
-    { value: location, label: handleUrl, mono: false, subMono: true },
+    { value: location, label: websiteHost, mono: false, subMono: true },
   ];
 
   const colW = (W - padX * 2) / kpis.length;
@@ -358,7 +361,7 @@ async function renderHeader(config, mode, ghData) {
     sans500: role,
     sans600: location,
     sans700: fullName + initials,
-    mono400: handleUrl,
+    mono400: websiteHost,
     mono600: totalContribs + longestStreak + langCount,
   });
 
@@ -1130,10 +1133,14 @@ function pictureTag(name, alt, width) {
 function buildReadme(config) {
   const p = config.projects;
   const l = config.links;
+  const headerCard = pictureTag('header', `${config.fullName} — ${config.role}`, '100%');
+  const linkedHeader = config.website
+    ? `<a href="${esc(config.website)}">${headerCard}</a>`
+    : headerCard;
 
   return `<div align="center">
 
-${pictureTag('header', `${config.fullName} — ${config.role}`, '100%')}
+${linkedHeader}
 
 ${pictureTag('about', `Background — ${config.fullName}`, '100%')}
 
