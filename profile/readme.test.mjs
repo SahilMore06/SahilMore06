@@ -89,11 +89,15 @@ describe('Monochrome Orbit + Activity README QA', async () => {
     );
     assert.match(
       readme,
-      /<summary>Technical stack, languages &amp; achievements<\/summary>/
+      /<summary>Technical stack &amp; languages<\/summary>/
     );
     assert.match(readme, /profile\/cards\/stack-dark\.svg/);
     assert.match(readme, /profile\/cards\/languages-dark\.svg/);
     assert.match(readme, /profile\/cards\/achievements-dark\.svg/);
+    assert.ok(
+      readme.indexOf('profile/cards/achievements-dark.svg') < readme.indexOf('<details>'),
+      'Achievements card should be visible above the collapsed details section'
+    );
     // Ensure duplicate activity/streak visuals are removed from README
     assert.doesNotMatch(readme, /profile\/cards\/streak-/);
     assert.doesNotMatch(readme, /profile\/cards\/stats-/);

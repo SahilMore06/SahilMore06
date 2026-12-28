@@ -1233,8 +1233,12 @@ export function buildReadme(config) {
 <a href="https://github.com/${esc(username)}?tab=overview"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 650px) and (prefers-color-scheme: light)" srcset="profile/orbit/activity-light-small-still.svg"><source media="(prefers-reduced-motion: reduce) and (max-width: 650px)" srcset="profile/orbit/activity-dark-small-still.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="profile/orbit/activity-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="profile/orbit/activity-dark-still.svg"><source media="(max-width: 650px) and (prefers-color-scheme: light)" srcset="profile/orbit/activity-light-small.svg"><source media="(max-width: 650px)" srcset="profile/orbit/activity-dark-small.svg"><source media="(prefers-color-scheme: light)" srcset="profile/orbit/activity-light.svg"><img src="profile/orbit/activity-dark.svg" width="100%" alt="Sahil More’s GitHub contributions over 365 complete days, including active days, longest streak and busiest day. Open GitHub activity."></picture></a>
 </p>
 
+<p align="center">
+${pictureTag('achievements', 'GitHub achievements and verified credentials', '100%')}
+</p>
+
 <details>
-<summary>Technical stack, languages &amp; achievements</summary>
+<summary>Technical stack &amp; languages</summary>
 
 <p align="center">
 ${pictureTag('stack', `${config.fullName}'s technical stack`, '100%')}
@@ -1242,10 +1246,6 @@ ${pictureTag('stack', `${config.fullName}'s technical stack`, '100%')}
 
 <p align="center">
 ${pictureTag('languages', 'Programming languages by repository volume', '100%')}
-</p>
-
-<p align="center">
-${pictureTag('achievements', 'GitHub achievements and verified credentials', '100%')}
 </p>
 
 [Browse repositories](https://github.com/${esc(username)}?tab=repositories)

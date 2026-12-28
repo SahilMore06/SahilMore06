@@ -24,8 +24,12 @@
 <a href="https://github.com/SahilMore06?tab=overview"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 650px) and (prefers-color-scheme: light)" srcset="profile/orbit/activity-light-small-still.svg"><source media="(prefers-reduced-motion: reduce) and (max-width: 650px)" srcset="profile/orbit/activity-dark-small-still.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="profile/orbit/activity-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="profile/orbit/activity-dark-still.svg"><source media="(max-width: 650px) and (prefers-color-scheme: light)" srcset="profile/orbit/activity-light-small.svg"><source media="(max-width: 650px)" srcset="profile/orbit/activity-dark-small.svg"><source media="(prefers-color-scheme: light)" srcset="profile/orbit/activity-light.svg"><img src="profile/orbit/activity-dark.svg" width="100%" alt="Sahil More’s GitHub contributions over 365 complete days, including active days, longest streak and busiest day. Open GitHub activity."></picture></a>
 </p>
 
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/achievements-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/achievements-light.svg"><img src="profile/cards/achievements-dark.svg" width="100%" alt="GitHub achievements and verified credentials"></picture>
+</p>
+
 <details>
-<summary>Technical stack, languages &amp; achievements</summary>
+<summary>Technical stack &amp; languages</summary>
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img src="profile/cards/stack-dark.svg" width="100%" alt="Sahil More&apos;s technical stack"></picture>
@@ -33,10 +37,6 @@
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-dark.svg" width="100%" alt="Programming languages by repository volume"></picture>
-</p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/achievements-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/achievements-light.svg"><img src="profile/cards/achievements-dark.svg" width="100%" alt="GitHub achievements and verified credentials"></picture>
 </p>
 
 [Browse repositories](https://github.com/SahilMore06?tab=repositories)
