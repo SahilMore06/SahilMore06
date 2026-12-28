@@ -47,7 +47,7 @@
 
   <line x1="44" y1="178" x2="1236" y2="178" stroke="#E2E8F0" stroke-width="1"/>
   
-      <text class="mono" x="44" y="218" font-size="21" font-weight="600" letter-spacing="-0.02em" fill="#0F172A">3,446</text>
+      <text class="mono" x="44" y="218" font-size="21" font-weight="600" letter-spacing="-0.02em" fill="#0F172A">3,463</text>
       <text x="44" y="240" font-size="12" font-weight="400" fill="#5B6B80">Contributions (12m)</text>
   <line x1="324" y1="194" x2="324" y2="244" stroke="#E2E8F0" stroke-width="1"/>
       <text class="mono" x="342" y="218" font-size="21" font-weight="600" letter-spacing="-0.02em" fill="#0F172A">124 days</text>
