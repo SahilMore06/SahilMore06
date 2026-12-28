@@ -2,8 +2,8 @@
   "username": "SahilMore06",
   "displayName": "SAHIL MORE",
   "fullName": "Sahil More",
-  "role": "Full-Stack, AI/ML & macOS Systems Engineer",
-  "summary": "Building Fluxora and AURA from India — applied machine learning, native macOS software, and web systems.",
+  "role": "AI & Systems Engineer",
+  "summary": "Applied ML platforms, native macOS software, and edge web systems.",
   "status": "Building Fluxora & AURA",
   "location": "India",
   "website": "https://sahilxxportfolio.vercel.app/",
@@ -24,42 +24,24 @@
       "ry": 0.49
     }
   },
-  "about": [
+  "focus": [
     {
-      "message": "Shipping realtime-weather-app with React 19, Vite, and OpenWeatherMap",
-      "highlight": "realtime-weather-app",
-      "lane": 0,
-      "date": "Dec 2026"
+      "title": "AI & Machine Learning",
+      "description": "Ensemble forecasting models, Q-Learning agents, and real-time inference pipelines.",
+      "stack": "PyTorch / RL / AURA",
+      "icon": "code"
     },
     {
-      "message": "Built AURA, real-time air quality intelligence and ML forecasts for 60 cities",
-      "highlight": "AURA",
-      "lane": 0,
-      "date": "Nov 2026"
+      "title": "Native macOS & Systems",
+      "description": "Offline-first desktop utilities, batch media engines, and native Qt interaction tools.",
+      "stack": "Python / PySide6 / Fluxora",
+      "icon": "layers"
     },
     {
-      "message": "Shipped Fluxora, offline macOS file converter with Finder radial drag wheel",
-      "highlight": "Fluxora",
-      "lane": 1,
-      "date": "Nov 2026"
-    },
-    {
-      "message": "Researching PyTorch ensemble architectures and Cloudflare Workers at the edge",
-      "highlight": "PyTorch",
-      "lane": 1,
-      "date": "Oct 2026"
-    },
-    {
-      "message": "Trained a Q-Learning autonomous vehicle agent in C++ and SFML",
-      "highlight": "Q-Learning",
-      "lane": 0,
-      "date": "Oct 2026"
-    },
-    {
-      "message": "Started building production full-stack, desktop, and ML software from India",
-      "highlight": "production full-stack",
-      "lane": 0,
-      "date": "Jan 2025"
+      "title": "Full-Stack & Edge",
+      "description": "Type-safe React and Flutter clients backed by Node.js, PostgreSQL, and Cloudflare.",
+      "stack": "TypeScript / React / Edge",
+      "icon": "globe"
     }
   ],
   "stack": [
@@ -82,8 +64,16 @@
   ],
   "achievements": [
     {
+      "title": "Dev Program",
+      "detail": "GitHub API highlight",
+      "rank": "Member",
+      "tag": "Highlight",
+      "level": 5,
+      "icon": "code"
+    },
+    {
       "title": "GitHub Pro",
-      "detail": "Verified account highlight",
+      "detail": "Verified Pro account",
       "rank": "Pro",
       "tag": "Highlight",
       "level": 5,
@@ -98,20 +88,12 @@
       "icon": "pr"
     },
     {
-      "title": "YOLO",
-      "detail": "Merged PR without review",
-      "rank": "Earned",
+      "title": "YOLO & Quickdraw",
+      "detail": "Fast unreviewed ships",
+      "rank": "2x",
       "tag": "Official",
       "level": 4,
       "icon": "bolt"
-    },
-    {
-      "title": "Quickdraw",
-      "detail": "Closed issue in under 5m",
-      "rank": "Earned",
-      "tag": "Official",
-      "level": 4,
-      "icon": "crosshair"
     }
   ],
   "projects": [
@@ -124,26 +106,26 @@
       "tags": ["macOS", "PySide6", "CLI"]
     },
     {
-      "name": "AURA-AQI-WEBSITE",
+      "name": "AURA",
       "url": "https://github.com/SahilMore06/AURA-AQI-WEBSITE",
       "badge": "Live",
-      "description": "Real-time air quality intelligence platform with ML forecasts for 60 cities.",
+      "description": "Air quality intelligence platform with real-time ML forecasts across 60 cities.",
       "language": "TypeScript",
       "tags": ["React", "PyTorch", "Flutter"]
     },
     {
-      "name": "Autonomous-Vehicle-Using-RL",
+      "name": "Autonomous Vehicle RL",
       "url": "https://github.com/SahilMore06/Autonomous-Vehicle-Using-RL",
       "badge": "Simulation",
-      "description": "2D autonomous driving simulation using Q-Learning, LiDAR, and React telemetry.",
+      "description": "2D autonomous driving engine with Q-Learning, LiDAR sensors, and live telemetry.",
       "language": "C++",
       "tags": ["SFML", "RL", "WebSockets"]
     },
     {
-      "name": "realtime-weather-app",
+      "name": "Realtime Weather",
       "url": "https://github.com/SahilMore06/realtime-weather-app",
       "badge": "Live",
-      "description": "Minimal global weather dashboard with saved preferences and unit toggle.",
+      "description": "Global weather telemetry dashboard with saved locations and instant unit toggles.",
       "language": "JavaScript",
       "tags": ["React", "Vite", "MUI"]
     }
@@ -184,34 +166,34 @@
       "tileBg": "#F8FAFC",
       "tileBgBottom": "#F1F5F9",
       "tileBorder": "#E2E8F0",
-      "text": "#0F172A",
+      "text": "#090D16",
       "textSoft": "#334155",
-      "muted": "#5B6B80",
-      "accent": "#1D4ED8",
-      "accentStrong": "#1E40AF",
-      "accentSoft": "#EFF6FF",
-      "squares": ["#EEF2F6", "#BFDBFE", "#60A5FA", "#2563EB", "#1E3A8A"],
-      "langShades": ["#1D4ED8", "#2563EB", "#3B82F6", "#64748B", "#94A3B8", "#CBD5E1", "#E2E8F0"],
-      "portrait": ["#F8FAFC", "#E2E8F0", "#CBD5E1", "#94A3B8", "#64748B", "#475569", "#334155", "#0F172A"]
+      "muted": "#5A6A7E",
+      "accent": "#0284C7",
+      "accentStrong": "#0369A1",
+      "accentSoft": "#F0F9FF",
+      "squares": ["#EEF2F6", "#BAE6FD", "#38BDF8", "#0284C7", "#075985"],
+      "langShades": ["#0284C7", "#0EA5E9", "#38BDF8", "#64748B", "#94A3B8", "#CBD5E1", "#E2E8F0"],
+      "portrait": ["#F8FAFC", "#E2E8F0", "#CBD5E1", "#94A3B8", "#64748B", "#475569", "#334155", "#090D16"]
     },
     "dark": {
-      "bg": "#0F141B",
-      "bgDeep": "#0B0F15",
-      "surface": "#151C26",
-      "border": "#222D3B",
-      "borderTop": "#334358",
-      "tileBg": "#131A24",
-      "tileBgBottom": "#0F151E",
-      "tileBorder": "#1E2836",
-      "text": "#F1F5F9",
+      "bg": "#11151C",
+      "bgDeep": "#0B0E14",
+      "surface": "#161C26",
+      "border": "#212936",
+      "borderTop": "#394558",
+      "tileBg": "#141A24",
+      "tileBgBottom": "#0F141C",
+      "tileBorder": "#202836",
+      "text": "#F8FAFC",
       "textSoft": "#CBD5E1",
-      "muted": "#8B9CB2",
-      "accent": "#60A5FA",
-      "accentStrong": "#3B82F6",
-      "accentSoft": "#132238",
-      "squares": ["#161E29", "#173252", "#1E4D84", "#2F72C4", "#60A5FA"],
-      "langShades": ["#60A5FA", "#3B82F6", "#2563EB", "#64748B", "#475569", "#3B4A5E", "#283548"],
-      "portrait": ["#0B0F15", "#131A24", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1"]
+      "muted": "#8B97A8",
+      "accent": "#38BDF8",
+      "accentStrong": "#0EA5E9",
+      "accentSoft": "#0E2233",
+      "squares": ["#161C26", "#12344D", "#0E5A8A", "#0EA5E9", "#7DD3FC"],
+      "langShades": ["#38BDF8", "#0EA5E9", "#0284C7", "#64748B", "#475569", "#3B4758", "#273140"],
+      "portrait": ["#0B0E14", "#141A24", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1"]
     }
   }
 }

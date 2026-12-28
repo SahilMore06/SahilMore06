@@ -1,15 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="630" height="176" viewBox="0 0 630 176" role="img" aria-label="Fluxora — Offline macOS file converter with Finder drag wheel and 266 format pairs.">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="164" viewBox="0 0 432 164" role="img" aria-label="Fluxora — Offline macOS file converter with Finder drag wheel and 266 format pairs.">
   <title>Fluxora — Offline macOS file converter with Finder drag wheel and 266 format pairs.</title>
   <defs>
     <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0F141B"/>
-      <stop offset="100%" stop-color="#0B0F15"/>
+      <stop offset="0%" stop-color="#11151C"/>
+      <stop offset="100%" stop-color="#0B0E14"/>
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#334358"/>
-      <stop offset="30%" stop-color="#222D3B"/>
-      <stop offset="100%" stop-color="#222D3B"/>
+      <stop offset="0%" stop-color="#394558"/>
+      <stop offset="28%" stop-color="#212936"/>
+      <stop offset="100%" stop-color="#212936"/>
     </linearGradient>
+    <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
     
   </defs>
   <style>
@@ -24,15 +28,16 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="628.5" height="174.5" rx="12" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="430.5" height="162.5" rx="12" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
   
-  <text x="32" y="41" font-size="16.5" font-weight="600" letter-spacing="-0.015em" fill="#F1F5F9">Fluxora</text>
-  <rect x="550" y="25" width="48" height="22" rx="6" fill="#132238" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="0.9"/>
-       <text x="574" y="40" text-anchor="middle" font-size="11" font-weight="500" fill="#60A5FA">Live</text>
-  <text x="32" y="74" font-size="13.5" font-weight="400" fill="#8B9CB2">Offline macOS file converter with Finder drag wheel</text>
-  <text x="32" y="95" font-size="13.5" font-weight="400" fill="#8B9CB2">and 266 format pairs.</text>
-  <line x1="32" y1="126" x2="598" y2="126" stroke="#222D3B" stroke-width="1"/>
-  <circle cx="36" cy="150" r="3.5" fill="#60A5FA"/>
-  <text x="48" y="154" font-size="12.5" font-weight="500" fill="#F1F5F9">Python</text>
-  <text class="mono" x="598" y="154" text-anchor="end" font-size="11.5" font-weight="400" fill="#8B9CB2">macOS, PySide6, CLI</text>
+  
+  <text x="24" y="35" font-size="16" font-weight="600" letter-spacing="-0.015em" fill="#F8FAFC">Fluxora</text>
+  <rect x="363" y="20" width="45" height="21" rx="5.5" fill="#0E2233" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9"/>
+       <text x="385.5" y="34" text-anchor="middle" font-size="10.5" font-weight="500" fill="#38BDF8">Live</text>
+  <text x="24" y="66" font-size="12.5" font-weight="400" fill="#8B97A8">Offline macOS file converter with Finder drag</text>
+  <text x="24" y="86" font-size="12.5" font-weight="400" fill="#8B97A8">wheel and 266 format pairs.</text>
+  <line x1="24" y1="116" x2="408" y2="116" stroke="#212936" stroke-width="1"/>
+  <circle cx="28" cy="139" r="3.5" fill="#38BDF8"/>
+  <text x="39" y="143" font-size="12" font-weight="500" fill="#F8FAFC">Python</text>
+  <text class="mono" x="408" y="143" text-anchor="end" font-size="11" font-weight="400" fill="#8B97A8">macOS, PySide6, CLI</text>
 </svg>

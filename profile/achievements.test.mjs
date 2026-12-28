@@ -38,7 +38,7 @@ describe('buildAchievements', async () => {
     assert.equal(items[3].detail, '7 repos, 1 star');
     assert.deepEqual(
       items.slice(4).map((b) => b.title),
-      ['GitHub Pro', 'Pull Shark', 'YOLO', 'Quickdraw']
+      ['Dev Program', 'GitHub Pro', 'Pull Shark', 'YOLO & Quickdraw']
     );
   });
 
@@ -85,7 +85,7 @@ describe('renderAchievements', async () => {
       assert.match(svg, /Pull Shark/);
       assert.match(svg, /Quickdraw/);
       assert.match(svg, /prefers-reduced-motion: reduce/);
-      assert.match(svg, /Live ranks and verified GitHub badges/);
+      assert.match(svg, /Live ranks and GitHub credentials/);
     }
   });
 });

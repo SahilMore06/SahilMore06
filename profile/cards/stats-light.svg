@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="630" height="320" viewBox="0 0 630 320" role="img" aria-label="GitHub Activity">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="292" viewBox="0 0 432 292" role="img" aria-label="GitHub Activity">
   <title>GitHub Activity</title>
   <defs>
     <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
@@ -7,13 +7,17 @@
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#CBD5E1"/>
-      <stop offset="30%" stop-color="#E2E8F0"/>
+      <stop offset="28%" stop-color="#E2E8F0"/>
       <stop offset="100%" stop-color="#E2E8F0"/>
     </linearGradient>
+    <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
     
   </defs>
   <style>
-    @font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}
+    @font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}
 @font-face{font-family:'Inter';font-style:normal;font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAYoABAAAAAAC6AAAAXMAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbgwYcgRIGYD9TVEFUWgBkEQgKh0iGFgsiAAE2AiQDQAQgBYRiByAMBxuyCVFUcm4g+5lg0+lbYDAG9SQ0xYWgNeIhzpYaRTgW/hpP8fDfful9s/ODYHNWhVjIyKhEAUDLssJWE9j4GFMhWXjgge/5+3Zm3n3bX60NozCKopXzcoq4//lO+zvJpIq3ThcFHKwRqZrAJ5kU1NfKDHcfzP4HcIf9x73KGZsCuF7GBk0AY+EN+BflZdvLnDS6txWsV6Jiz8emcJf1wqWCLYGCWBfxHJHOyoj/TxXQBpCYFNKMRNDiSgJdWLFOAMl7DXYTsI7smBFY55W4BVhQUP5PiJeLzzC7BSJ0pA2LAIZsH7pGyw1N7I9d9xve0mzAxDYAdFtVroTyVrg9/XuWD51ooDxPcQoseiCXb0L5CRgH2DCoX6f4U8v9LIGn045OkiToitlMIh+jXCsmVDWzqwrNdZhSolidIbMyiHABhpMNCEg7dAUtlX7fw5dOsx1ib3l5YN3jEmGlPC3RbNSczR0QQ9eV8h/k0JLXsPckqRcpIv+VJEBCNZef4Qltld679o7/Tq4BkoAAAEvL6/lwU11D483/c0DThzRNvIS8SXKhjkKkSdCHCOMIVzZHI1IKHh7pcAQBneCVJmQREBxFCJCYYzEAAoIQ80kCICBFGRqQMCiKfhzqDXRhIELdYqtU06vVUOS0K1WJ8c91N12x2zbTJgtAQRhcGUkX1kOCaLThLdpEhCNGt+d9nrw9JIgONLUtsisZRRmrRNJiUAqF3ERtoDT63hKRPa8F9XKECQ2DH72FdLz9MXnI6/UKKad9Pl/IoMcD7V4vecjvR5ZTEDq0v/4ARSidhOySaKh5sEEtOwRCshnyCYXtlnkDSs4janugA8s24fqV+gME232untu/QOiBheRgalAT0BC5l2l/VdZ9kCI862mS8yEjZBCShO1LYMNqUIiM3HQBtZGq9HqFIdkFYjW1XipOusccTxDrOY+nc1cdSA5olHNIx9Qnod3TFE9PfmyPix+33JXEmApIruNn598szbu9KTfBwSAGhNj8TD/kjYc9L7p0TPj1j6dFBefvNHlW7u82nGOYmDE8pWSpLX5Z/dUG45eHDxq/utbYYt8vlu2yPJpxyc/c2B0xdwZmgeQi687pyP57GDg3AP5QdduitfIS5qn/ZBeaRS5ZLW9dUt35oqsRLl+sQ172PvaKnSr2Xp2ufLdTIRE5pZydZjNnT60MLBF7vh/vJBw93ol+P7ZHuSOnRSboYG7+Kf9w6opT61k58roKTFWvZe+jF8hzN8TcSVu9tXw6mXxBV6tiZx4MqlAVpP6ietr0dHswmsUtZc85GJr68Kg0JG3XkR3TEER1HK1UXe19gO6w4W2a5UY2x7FpjKT6nRAalj1xYQwesFBVxBN1gqHAz7IsjrHk++MNj9VhrEQVtI5yHn9+XE7hLnlBX8GqqWpyhjHLG2NdxrIW+Vrf0KUOnY9+FyfBWqcWYyUKOgg/j7ofFVBgz1zEy8iw45k+Q5/DBWbNPzwJv5wj2cJbSGXY7PhpMAJhUCA0WL8jgPsg3jVEQyC7zeS/KlLTOd8aMQjA1wd948xFt/23/Tev73D7GDUGAn+LTP+9GtU/qUcB3K6rWoSsIrnMVv/RVr+bjf8MxiErKYpTHh60W1/+LN89bSifo78uJYO4sZhQAI8g0EUmwAeJANbS+Xa/cFUOBjxWbgwyRDLYElGQfF2FcLAbsguTsTjY4oQgMHlBIYZiKBVlPpQJsoFFQDFMZjGEwBIrs0oWq+EqmehVy1PIBrfRZXN8KcXis9QI8wljpmkJa9nkaohh9LR0cKtZ4DB2WbbAaDmZVLITCfd10LOyiFUoW65cedi09HBZiolnoRLVclVtHMpH7F5gPxLbFnzr8bGXtV16s7ARs34pK5sG9q0WYuVP3ysWS5ATYZuWS5vY2YEBprrl8sWccDrWYyjESh2AcLYUlcshArtcx6lKturLwZyWZOYI0/qBG2mIINj/c64ZvdH/PcsjAA==) format('woff2');}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAQ4AA8AAAAAB+QAAAPfAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGx4cKAZgP1NUQVQ2AEwRCAqFRIRXCxgAATYCJAMYBCAFhBwHIAwHG1sGUVQwhsm+OLDBNXohZqVrTKbrZEgxilEMR9mhZk+iNx/f18vg+Rr7/bn7fBcRT6aJIXlTSyahPElYohSy23S3xNDk/2ZDdtlE4hHcPTh5g+V/5w5uKZ4nb+9vE8sD6a7zLuECyQOfyFTq1v9l/o0jYf6vyRcLTMB9kAGOZjzqoB3fOzpaVDy/N4IObKAoKpCdjQc4g9x9MC5qGDsgArQ4rbLOCqkWFLIC/gNAgJahX3YD3eqnNx0F5QDEaS0tlgt5UD0QAGrnywU65QAFF1lSLK05AOCAJKT6599jqAeXzCSyxssNqFXdgyR5hHBSIEwWSJP99gXTWQD+tohkVSAUCyVBzAAp0gLCqidBmFylAHqkSCXJKCzSDhQJBwXf8v+nJ6dOVokJAU4XCMAAiADwA/cgGwAAKwAQy6gEhTAEsyT5Rfi5YuPYe1iNGFuDGEyuwaT54kZ853rmFD3njZm9usL7NTSUgd5+fS3Ge2ZmL6QxWEuzX5Y/DeEghlz6i5/0GS8lglFhcb6bAosxhh8fYM/Lptkb8V3rmUu8vxnSQMefDplobr5+PCee6L1L0vEyFHrkIOtrk5dB+8od4H1QYqk/8rh4WTkVaTSP/jQ6S4lRH7hddnv1jENTV6W2B4A6+fp9zbh6GLcDTfxAzAAu2QPhBVwvBm9jsjkzJeJdO0kQ6OH7MUQ7I4O9iiccRxP9x1KGDm5v860P3b/RBU9LuIgMgj2IAbMb+Ceats4budz/9Ej6ABgVRaiUsAjbFXt1qnnuYxWHxukYougJCA+PT4FCZJGHxBPRaKKZpFwL7MuPfIXTT5/F/sNgRBBAEo1UttAm6gohVSf6RhJI5LyR3uOsEFLWw7czLTNg2IP/lV26AlMVx/K7BEY6Ead1IzgcF4L6lsjgGwTdCSzzdC/yFyen/lEvV0AJhslCcZhKCYmxzp1jX6diZGIdB9s6FPgtPjwAQIDarZNNxffuQOpvp8XyAXg4n99GR96ffv+i6FYtVYSd0kP1ZWS0rIH9sBpkMfVS/EdmOnR0PGQsXGTbgABjjtMKe5/9LBTQ3HJIcwE73hMgsl0ASoB5YFEmWGxtBjYx5EK7TN0+An4iKCiQod87iGJQJybCJUokzSUM4mHgAwkIShPzSWNLcoFEpcjERMWM0fCJgLDFhHnp+SSlQOqnndDGoaGg1PqjEGOjjAmpOwvICHNJ9rJ2CuI7Ezli4qZK7kaxJiPSwTppC5Avh/EmKSXFwHw8fSexZKQFxSQh4+CYMmtyXAoZAkIA1ChDSLdxnhOuhJihWsQZ4ENymNL9DxpAuG/EwoXcAQAA) format('woff2');}
     svg { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
@@ -23,40 +27,41 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="628.5" height="318.5" rx="12" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="430.5" height="290.5" rx="12" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
   
-  <text x="34" y="40" font-size="17" font-weight="600" letter-spacing="-0.015em" fill="#0F172A">GitHub Activity</text>
-  <text x="596" y="40" text-anchor="end" font-size="12.5" font-weight="400" fill="#5B6B80">Past 12 months</text>
-  <line x1="34" y1="60" x2="596" y2="60" stroke="#E2E8F0" stroke-width="1"/>
-  <line x1="315" y1="76" x2="315" y2="298" stroke="#E2E8F0" stroke-width="1"/>
   
-    <text x="34" y="92" font-size="12" font-weight="400" fill="#5B6B80">Commits</text>
-    <text class="mono" x="34" y="122" font-size="23" font-weight="600" letter-spacing="-0.02em" fill="#0F172A">3,448</text>
-    <rect x="34" y="134" width="259" height="3" rx="1.5" fill="#EEF2F6"/>
-    <rect x="34" y="134" width="255" height="3" rx="1.5" fill="#1D4ED8"/>
+  <text x="24" y="34" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="#090D16">GitHub Activity</text>
+  <text x="408" y="34" text-anchor="end" font-size="12" font-weight="400" fill="#5A6A7E">Past 12 months</text>
+  <line x1="24" y1="50" x2="408" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="216" y1="64" x2="216" y2="274" stroke="#E2E8F0" stroke-width="1"/>
   
-    <text x="337" y="92" font-size="12" font-weight="400" fill="#5B6B80">Yearly contributions</text>
-    <text class="mono" x="337" y="122" font-size="23" font-weight="600" letter-spacing="-0.02em" fill="#0F172A">3,463</text>
-    <rect x="337" y="134" width="259" height="3" rx="1.5" fill="#EEF2F6"/>
-    <rect x="337" y="134" width="256" height="3" rx="1.5" fill="#1D4ED8"/>
-  <line x1="34" y1="150" x2="293" y2="150" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="34" y="170" font-size="12" font-weight="400" fill="#5B6B80">Active days</text>
-    <text class="mono" x="34" y="200" font-size="23" font-weight="600" letter-spacing="-0.02em" fill="#0F172A">219</text>
-    <rect x="34" y="212" width="259" height="3" rx="1.5" fill="#EEF2F6"/>
-    <rect x="34" y="212" width="155" height="3" rx="1.5" fill="#1D4ED8"/>
-  <line x1="337" y1="150" x2="596" y2="150" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="337" y="170" font-size="12" font-weight="400" fill="#5B6B80">Public repositories</text>
-    <text class="mono" x="337" y="200" font-size="23" font-weight="600" letter-spacing="-0.02em" fill="#0F172A">7</text>
-    <rect x="337" y="212" width="259" height="3" rx="1.5" fill="#EEF2F6"/>
-    <rect x="337" y="212" width="91" height="3" rx="1.5" fill="#1D4ED8"/>
-  <line x1="34" y1="228" x2="293" y2="228" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="34" y="248" font-size="12" font-weight="400" fill="#5B6B80">Pull requests</text>
-    <text class="mono" x="34" y="278" font-size="23" font-weight="600" letter-spacing="-0.02em" fill="#0F172A">6</text>
-    <rect x="34" y="290" width="259" height="3" rx="1.5" fill="#EEF2F6"/>
-    <rect x="34" y="290" width="78" height="3" rx="1.5" fill="#1D4ED8"/>
-  <line x1="337" y1="228" x2="596" y2="228" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="337" y="248" font-size="12" font-weight="400" fill="#5B6B80">Stars earned</text>
-    <text class="mono" x="337" y="278" font-size="23" font-weight="600" letter-spacing="-0.02em" fill="#0F172A">1</text>
-    <rect x="337" y="290" width="259" height="3" rx="1.5" fill="#EEF2F6"/>
-    <rect x="337" y="290" width="16" height="3" rx="1.5" fill="#1D4ED8"/>
+    <text x="24" y="80" font-size="11.5" font-weight="400" fill="#5A6A7E">Commits</text>
+    <text class="mono" x="24" y="108" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#090D16">3,448</text>
+    <rect x="24" y="119" width="176" height="3" rx="1.5" fill="#EEF2F6"/>
+    <rect x="24" y="119" width="173" height="3" rx="1.5" fill="#0284C7"/>
+  
+    <text x="232" y="80" font-size="11.5" font-weight="400" fill="#5A6A7E">Contributions</text>
+    <text class="mono" x="232" y="108" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#090D16">3,463</text>
+    <rect x="232" y="119" width="176" height="3" rx="1.5" fill="#EEF2F6"/>
+    <rect x="232" y="119" width="174" height="3" rx="1.5" fill="#0284C7"/>
+  <line x1="24" y1="133" x2="200" y2="133" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="24" y="152" font-size="11.5" font-weight="400" fill="#5A6A7E">Active days</text>
+    <text class="mono" x="24" y="180" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#090D16">219</text>
+    <rect x="24" y="191" width="176" height="3" rx="1.5" fill="#EEF2F6"/>
+    <rect x="24" y="191" width="106" height="3" rx="1.5" fill="#0284C7"/>
+  <line x1="232" y1="133" x2="408" y2="133" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="232" y="152" font-size="11.5" font-weight="400" fill="#5A6A7E">Repositories</text>
+    <text class="mono" x="232" y="180" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#090D16">7</text>
+    <rect x="232" y="191" width="176" height="3" rx="1.5" fill="#EEF2F6"/>
+    <rect x="232" y="191" width="62" height="3" rx="1.5" fill="#0284C7"/>
+  <line x1="24" y1="205" x2="200" y2="205" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="24" y="224" font-size="11.5" font-weight="400" fill="#5A6A7E">Pull requests</text>
+    <text class="mono" x="24" y="252" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#090D16">6</text>
+    <rect x="24" y="263" width="176" height="3" rx="1.5" fill="#EEF2F6"/>
+    <rect x="24" y="263" width="53" height="3" rx="1.5" fill="#0284C7"/>
+  <line x1="232" y1="205" x2="408" y2="205" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="232" y="224" font-size="11.5" font-weight="400" fill="#5A6A7E">Stars earned</text>
+    <text class="mono" x="232" y="252" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#090D16">1</text>
+    <rect x="232" y="263" width="176" height="3" rx="1.5" fill="#EEF2F6"/>
+    <rect x="232" y="263" width="14" height="3" rx="1.5" fill="#0284C7"/>
 </svg>

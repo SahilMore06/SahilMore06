@@ -13,6 +13,11 @@ const README_PATH = path.join(ROOT, 'README.md');
 const INTER_FONT_DIR = path.join(ROOT, 'node_modules', '@fontsource', 'inter', 'files');
 const MONO_FONT_DIR = path.join(ROOT, 'node_modules', '@fontsource', 'jetbrains-mono', 'files');
 
+// Native GitHub README canvas geometry (1:1 crisp rendering at ~880px container)
+const FULL_W = 880;
+const HALF_W = 432;
+const QUARTER_W = 208;
+
 const ICON_MAP = new Map();
 for (const val of Object.values(simpleIcons)) {
   if (val && typeof val === 'object' && val.slug) {
@@ -21,18 +26,18 @@ for (const val of Object.values(simpleIcons)) {
 }
 
 const CUSTOM_LINE_ICONS = {
-  globe: `<circle cx="12" cy="12" r="8.8" fill="none" stroke="CURRENT" stroke-width="1.55"/><path d="M3.4 12h17.2M12 3.2c2.4 2.4 3.7 5.5 3.7 8.8s-1.3 6.4-3.7 8.8c-2.4-2.4-3.7-5.5-3.7-8.8S9.6 5.6 12 3.2z" fill="none" stroke="CURRENT" stroke-width="1.55"/>`,
-  layers: `<path d="M12 3.4L3.6 8l8.4 4.6L20.4 8 12 3.4zM3.6 12.2l8.4 4.6 8.4-4.6M3.6 16.4L12 21l8.4-4.6" fill="none" stroke="CURRENT" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>`,
-  mail: `<rect x="3" y="5.2" width="18" height="13.6" rx="2" fill="none" stroke="CURRENT" stroke-width="1.55"/><path d="M4.2 6.8l7.8 5.7 7.8-5.7" fill="none" stroke="CURRENT" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>`,
-  pulse: `<path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="CURRENT" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>`,
-  commit: `<circle cx="12" cy="12" r="3.2" fill="none" stroke="CURRENT" stroke-width="1.65"/><path d="M3 12h5.8M15.2 12H21" fill="none" stroke="CURRENT" stroke-width="1.65" stroke-linecap="round"/>`,
-  flame: `<path d="M12.2 2.6c1.2 2.7-.6 4.6-2.1 6.3-1.6 1.7-2.7 3.4-2.7 5.4a4.6 4.6 0 0 0 9.2 0c0-2.5-1.4-4.7-2.9-6.3-.4 1.2-1.1 2-2 2.3.7-2.1.9-4.9.5-7.7z" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-  code: `<path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.6 5.5l-3.2 13" fill="none" stroke="CURRENT" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>`,
-  repo: `<path d="M12 3.2l7.6 4.3v9L12 20.8l-7.6-4.3v-9L12 3.2zM12 12l7.6-4.5M12 12v8.8M12 12L4.4 7.5" fill="none" stroke="CURRENT" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>`,
-  star: `<path d="M12 3.3l2.6 5.2 5.7.8-4.2 4.1 1 5.8L12 16.5l-5.1 2.7 1-5.8-4.2-4.1 5.7-.8L12 3.3z" fill="none" stroke="CURRENT" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>`,
-  pr: `<circle cx="6.5" cy="6" r="2.1" fill="none" stroke="CURRENT" stroke-width="1.6"/><circle cx="6.5" cy="18" r="2.1" fill="none" stroke="CURRENT" stroke-width="1.6"/><circle cx="17.5" cy="18" r="2.1" fill="none" stroke="CURRENT" stroke-width="1.6"/><path d="M6.5 8.1v7.8M13.6 6h1.9a2 2 0 0 1 2 2v7.9M15.3 4.3L13.3 6l2 1.7" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-  bolt: `<path d="M13 2.8L5 13.3h6.2L10.3 21.2l8.7-10.7h-6.2L13 2.8z" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-  crosshair: `<circle cx="12" cy="12" r="6.8" fill="none" stroke="CURRENT" stroke-width="1.55"/><circle cx="12" cy="12" r="2" fill="none" stroke="CURRENT" stroke-width="1.55"/><path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7" fill="none" stroke="CURRENT" stroke-width="1.55" stroke-linecap="round"/>`,
+  globe: `<circle cx="12" cy="12" r="8.8" fill="none" stroke="CURRENT" stroke-width="1.6"/><path d="M3.4 12h17.2M12 3.2c2.4 2.4 3.7 5.5 3.7 8.8s-1.3 6.4-3.7 8.8c-2.4-2.4-3.7-5.5-3.7-8.8S9.6 5.6 12 3.2z" fill="none" stroke="CURRENT" stroke-width="1.6"/>`,
+  layers: `<path d="M12 3.4L3.6 8l8.4 4.6L20.4 8 12 3.4zM3.6 12.2l8.4 4.6 8.4-4.6M3.6 16.4L12 21l8.4-4.6" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  mail: `<rect x="3" y="5.2" width="18" height="13.6" rx="2" fill="none" stroke="CURRENT" stroke-width="1.6"/><path d="M4.2 6.8l7.8 5.7 7.8-5.7" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  pulse: `<path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="CURRENT" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`,
+  commit: `<circle cx="12" cy="12" r="3.2" fill="none" stroke="CURRENT" stroke-width="1.7"/><path d="M3 12h5.8M15.2 12H21" fill="none" stroke="CURRENT" stroke-width="1.7" stroke-linecap="round"/>`,
+  flame: `<path d="M12.2 2.6c1.2 2.7-.6 4.6-2.1 6.3-1.6 1.7-2.7 3.4-2.7 5.4a4.6 4.6 0 0 0 9.2 0c0-2.5-1.4-4.7-2.9-6.3-.4 1.2-1.1 2-2 2.3.7-2.1.9-4.9.5-7.7z" fill="none" stroke="CURRENT" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>`,
+  code: `<path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.6 5.5l-3.2 13" fill="none" stroke="CURRENT" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`,
+  repo: `<path d="M12 3.2l7.6 4.3v9L12 20.8l-7.6-4.3v-9L12 3.2zM12 12l7.6-4.5M12 12v8.8M12 12L4.4 7.5" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  star: `<path d="M12 3.3l2.6 5.2 5.7.8-4.2 4.1 1 5.8L12 16.5l-5.1 2.7 1-5.8-4.2-4.1 5.7-.8L12 3.3z" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  pr: `<circle cx="6.5" cy="6" r="2.1" fill="none" stroke="CURRENT" stroke-width="1.65"/><circle cx="6.5" cy="18" r="2.1" fill="none" stroke="CURRENT" stroke-width="1.65"/><circle cx="17.5" cy="18" r="2.1" fill="none" stroke="CURRENT" stroke-width="1.65"/><path d="M6.5 8.1v7.8M13.6 6h1.9a2 2 0 0 1 2 2v7.9M15.3 4.3L13.3 6l2 1.7" fill="none" stroke="CURRENT" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>`,
+  bolt: `<path d="M13 2.8L5 13.3h6.2L10.3 21.2l8.7-10.7h-6.2L13 2.8z" fill="none" stroke="CURRENT" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>`,
+  crosshair: `<circle cx="12" cy="12" r="6.8" fill="none" stroke="CURRENT" stroke-width="1.6"/><circle cx="12" cy="12" r="2" fill="none" stroke="CURRENT" stroke-width="1.6"/><path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round"/>`,
 };
 
 const FONT_BUFFERS = { inter: {}, mono: {} };
@@ -180,16 +185,6 @@ function wrapText(text, maxChars) {
   return lines;
 }
 
-function renderHighlightedLine(line, highlight, theme) {
-  if (!highlight) return esc(line);
-  const idx = line.indexOf(highlight);
-  if (idx === -1) return esc(line);
-  const before = line.slice(0, idx);
-  const match = line.slice(idx, idx + highlight.length);
-  const after = line.slice(idx + highlight.length);
-  return `${esc(before)}<tspan font-weight="600" fill="${theme.text}">${esc(match)}</tspan>${esc(after)}`;
-}
-
 function buildSampleData(username) {
   const rand = seededRand(42);
   const weeks = [];
@@ -255,24 +250,42 @@ function buildSampleData(username) {
   };
 }
 
-function sectionHeader(theme, title, rightLabel, width, padX = 44, y = 42, showRule = true) {
+function sectionHeader(theme, title, rightLabel, width, padX = 28, y = 34, showRule = true) {
   const parts = [
-    `<text x="${padX}" y="${y}" font-size="17" font-weight="600" letter-spacing="-0.015em" fill="${theme.text}">${esc(title)}</text>`,
+    `<text x="${padX}" y="${y}" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="${theme.text}">${esc(title)}</text>`,
   ];
   if (rightLabel) {
     parts.push(
-      `<text x="${width - padX}" y="${y}" text-anchor="end" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(rightLabel)}</text>`
+      `<text x="${width - padX}" y="${y}" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(rightLabel)}</text>`
     );
   }
   if (showRule) {
     parts.push(
-      `<line x1="${padX}" y1="${y + 20}" x2="${width - padX}" y2="${y + 20}" stroke="${theme.border}" stroke-width="1"/>`
+      `<line x1="${padX}" y1="${y + 16}" x2="${width - padX}" y2="${y + 16}" stroke="${theme.border}" stroke-width="1"/>`
     );
   }
   return parts.join('\n  ');
 }
 
-function wrapSvg({ width, height, mode, theme, fontCss, styleCss = '', defs = '', body, title }) {
+function wrapSvg({
+  width,
+  height,
+  mode,
+  theme,
+  fontCss,
+  styleCss = '',
+  defs = '',
+  body,
+  title,
+  framed = true,
+  ambient = false,
+}) {
+  const sheenOpacity = mode === 'dark' ? '0.07' : '0.035';
+  const frameMarkup = framed
+    ? `<rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="12" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+  ${ambient ? `<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="11.5" fill="url(#topSheen)"/>` : ''}`
+    : '';
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">
   <title>${esc(title)}</title>
   <defs>
@@ -282,9 +295,13 @@ function wrapSvg({ width, height, mode, theme, fontCss, styleCss = '', defs = ''
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="${theme.borderTop}"/>
-      <stop offset="30%" stop-color="${theme.border}"/>
+      <stop offset="28%" stop-color="${theme.border}"/>
       <stop offset="100%" stop-color="${theme.border}"/>
     </linearGradient>
+    <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
+      <stop offset="0%" stop-color="${theme.accent}" stop-opacity="${sheenOpacity}"/>
+      <stop offset="100%" stop-color="${theme.accent}" stop-opacity="0"/>
+    </radialGradient>
     ${defs}
   </defs>
   <style>
@@ -296,71 +313,104 @@ function wrapSvg({ width, height, mode, theme, fontCss, styleCss = '', defs = ''
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="12" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+  ${frameMarkup}
   ${body}
 </svg>
 `;
 }
 
 // ============================================================================
-// 1. HERO MASTHEAD (1280 x 268) — Minimal Executive Engineering Header
+// 1. HERO MASTHEAD (880 x 244) — Commanding 1:1 Executive Masthead + Live 12M Bars
 // ============================================================================
+function buildMonthlyTotals(weeks) {
+  const monthMap = new Map();
+  for (const w of weeks || []) {
+    for (const d of w) {
+      if (!d?.date) continue;
+      const key = d.date.slice(0, 7);
+      monthMap.set(key, (monthMap.get(key) || 0) + (d.count || 0));
+    }
+  }
+  const entries = [...monthMap.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(-12);
+  while (entries.length < 12) entries.unshift(['', 0]);
+  return entries.map(([ym, total]) => ({ ym, total }));
+}
+
 async function renderHeader(config, mode, ghData) {
   const theme = config.themes[mode];
-  const W = 1280;
-  const H = 268;
-  const padX = 44;
+  const W = FULL_W;
+  const H = 244;
+  const padX = 32;
 
   const fullName = config.fullName || 'Sahil More';
-  const role = config.role || 'Full-Stack, AI/ML & macOS Systems Engineer';
-  const summary =
-    config.summary ||
-    `Building software from ${config.location || 'India'} — focused on applied machine learning, native desktop software, and scalable web systems.`;
-  const initials = fullName
-    .split(/\s+/)
-    .map((w) => w[0] || '')
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
+  const role = config.role || 'AI & Systems Engineer';
+  const summary = config.summary || 'Applied ML platforms, native macOS software, and edge web systems.';
 
   const totalContribs = fmtNum(ghData?.contributions?.total ?? 0);
-  const longestStreak = `${ghData?.contributions?.streaks?.longest?.length ?? 0} days`;
+  const longestStreak = `${ghData?.contributions?.streaks?.longest?.length ?? 0}d`;
   const langCount = String((ghData?.languages || []).length);
   const location = config.location || 'India';
   const websiteHost = config.website
     ? config.website.replace(/^https?:\/\//, '').replace(/\/$/, '')
     : `github.com/${config.username}`;
 
+  // Real 12-month contribution velocity bars on right
+  const monthly = buildMonthlyTotals(ghData?.contributions?.weeks);
+  const maxMonth = Math.max(1, ...monthly.map((m) => m.total));
+  const chartX = 636;
+  const chartW = W - padX - chartX; // 212
+  const chartTop = 44;
+  const chartH = 74;
+  const barGap = 5;
+  const barW = Number(((chartW - barGap * 11) / 12).toFixed(1));
+
+  const chartBars = monthly.map((m, i) => {
+    const x = chartX + i * (barW + barGap);
+    const logRatio = m.total <= 0 ? 0.08 : Math.max(0.14, Math.log1p(m.total) / Math.log1p(maxMonth));
+    const bh = Math.round(chartH * logRatio);
+    const y = chartTop + (chartH - bh);
+    const isPeak = m.total === maxMonth && m.total > 0;
+    const fill = isPeak
+      ? theme.accent
+      : logRatio > 0.72
+        ? theme.squares[3]
+        : logRatio > 0.42
+          ? theme.squares[2]
+          : theme.squares[1];
+    return `<rect x="${x.toFixed(1)}" y="${y}" width="${barW}" height="${bh}" rx="2.5" fill="${fill}"/>`;
+  });
+  const chartLabel = '12-month output';
+
   const kpis = [
-    { value: totalContribs, label: 'Contributions (12m)', mono: true },
+    { value: totalContribs, label: 'Yearly contributions', mono: true },
     { value: longestStreak, label: 'Longest streak', mono: true },
-    { value: langCount, label: 'Languages used', mono: true },
+    { value: langCount, label: 'Languages', mono: true },
     { value: location, label: websiteHost, mono: false, subMono: true },
   ];
 
-  const colW = (W - padX * 2) / kpis.length;
+  const colWidths = [196, 178, 148, W - padX * 2 - 196 - 178 - 148];
+  let curX = padX;
   const kpiMarkup = kpis
     .map((k, idx) => {
-      const cx = padX + idx * colW;
+      const cx = curX;
+      curX += colWidths[idx];
       const divider =
         idx > 0
-          ? `<line x1="${cx - 18}" y1="194" x2="${cx - 18}" y2="244" stroke="${theme.border}" stroke-width="1"/>`
+          ? `<line x1="${cx - 18}" y1="176" x2="${cx - 18}" y2="222" stroke="${theme.border}" stroke-width="1"/>`
           : '';
       const valCls = k.mono ? ' class="mono"' : '';
       const subCls = k.subMono ? ' class="mono"' : '';
       return `${divider}
-      <text${valCls} x="${cx}" y="218" font-size="21" font-weight="600" letter-spacing="-0.02em" fill="${theme.text}">${esc(k.value)}</text>
-      <text${subCls} x="${cx}" y="240" font-size="12" font-weight="400" fill="${theme.muted}">${esc(k.label)}</text>`;
+      <text${valCls} x="${cx}" y="198" font-size="20" font-weight="600" letter-spacing="-0.02em" fill="${theme.text}">${esc(k.value)}</text>
+      <text${subCls} x="${cx}" y="218" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(k.label)}</text>`;
     })
     .join('\n  ');
 
-  const summaryLines = wrapText(summary, 114).slice(0, 2);
-
   const fontCss = await getEmbeddedFontCss({
-    sans400: summaryLines.join('') + kpis.map((k) => k.label).join(''),
+    sans400: summary + chartLabel + kpis.map((k) => k.label).join(''),
     sans500: role,
     sans600: location,
-    sans700: fullName + initials,
+    sans700: fullName,
     mono400: websiteHost,
     mono600: totalContribs + longestStreak + langCount,
   });
@@ -368,27 +418,23 @@ async function renderHeader(config, mode, ghData) {
   const styleCss = `
     @keyframes ruleBreath {
       0%, 100% { opacity: 0.92; }
-      50% { opacity: 0.48; }
+      50% { opacity: 0.45; }
     }
     .accentRule { animation: ruleBreath 9s ease-in-out infinite; }
   `;
 
-  const monoBoxX = W - padX - 76;
-  const monoBoxY = 44;
-
   const body = `
-  <line class="accentRule" x1="${padX}" y1="1.25" x2="${padX + 160}" y2="1.25" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round"/>
+  <line class="accentRule" x1="${padX}" y1="1.25" x2="${padX + 128}" y2="1.25" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round"/>
 
-  <text x="${padX}" y="78" font-size="38" font-weight="700" letter-spacing="-0.03em" fill="${theme.text}">${esc(fullName)}</text>
-  <text x="${padX}" y="110" font-size="16.5" font-weight="500" letter-spacing="-0.01em" fill="${theme.accent}">${esc(role)}</text>
-  <text x="${padX}" y="140" font-size="13.5" font-weight="400" fill="${theme.muted}">${esc(summaryLines[0] || '')}</text>
-  ${summaryLines[1] ? `<text x="${padX}" y="160" font-size="13.5" font-weight="400" fill="${theme.muted}">${esc(summaryLines[1])}</text>` : ''}
+  <text x="${padX}" y="68" font-size="38" font-weight="700" letter-spacing="-0.035em" fill="${theme.text}">${esc(fullName)}</text>
+  <text x="${padX}" y="98" font-size="17" font-weight="500" letter-spacing="-0.015em" fill="${theme.accent}">${esc(role)}</text>
+  <text x="${padX}" y="128" font-size="13.5" font-weight="400" fill="${theme.textSoft || theme.muted}">${esc(summary)}</text>
 
-  <rect x="${monoBoxX}" y="${monoBoxY}" width="76" height="76" rx="12" fill="${theme.surface || theme.tileBg}" stroke="${theme.borderTop}" stroke-width="1"/>
-  <path d="M${monoBoxX + 12} ${monoBoxY}h-4a8 8 0 0 0-8 8v4" fill="none" stroke="${theme.accent}" stroke-width="1.6" stroke-linecap="round"/>
-  <text x="${monoBoxX + 38}" y="${monoBoxY + 47}" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="-0.03em" fill="${theme.text}">${esc(initials)}</text>
+  ${chartBars.join('\n  ')}
+  <line x1="${chartX}" y1="${chartTop + chartH + 4}" x2="${W - padX}" y2="${chartTop + chartH + 4}" stroke="${theme.border}" stroke-width="1"/>
+  <text x="${W - padX}" y="${chartTop + chartH + 19}" text-anchor="end" font-size="10.5" font-weight="400" fill="${theme.muted}">${esc(chartLabel)}</text>
 
-  <line x1="${padX}" y1="178" x2="${W - padX}" y2="178" stroke="${theme.border}" stroke-width="1"/>
+  <line x1="${padX}" y1="160" x2="${W - padX}" y2="160" stroke="${theme.border}" stroke-width="1"/>
   ${kpiMarkup}`;
 
   return wrapSvg({
@@ -400,56 +446,51 @@ async function renderHeader(config, mode, ghData) {
     styleCss,
     body,
     title: `${fullName} — ${role}`,
+    ambient: true,
   });
 }
 
 // ============================================================================
-// 2. BACKGROUND & MILESTONES (1280 x 304) — Clean Two-Column Executive Ledger
+// 2. ENGINEERING FOCUS (880 x 204) — 3 Crisp Technical Domains
 // ============================================================================
 async function renderAbout(config, mode) {
   const theme = config.themes[mode];
-  const W = 1280;
-  const padX = 44;
-  const items = (config.about || []).slice(0, 6);
-  const perCol = Math.ceil(items.length / 2);
-  const rowH = 74;
-  const startY = 86;
-  const H = startY + perCol * rowH + 14;
+  const W = FULL_W;
+  const H = 204;
+  const padX = 28;
+  const pillars = (config.focus || []).slice(0, 3);
+  const cols = Math.max(1, pillars.length);
+  const colW = (W - padX * 2) / cols;
 
-  const midX = W / 2;
-  const colW = midX - padX - 28;
-
-  let sans400 = 'Recent engineering milestones';
-  let sans600 = 'Background';
+  let sans400 = 'Core domains';
+  let sans600 = 'Engineering Focus';
   let mono400 = '';
 
-  const rowsMarkup = items.map((item, idx) => {
-    const col = idx < perCol ? 0 : 1;
-    const row = col === 0 ? idx : idx - perCol;
-    const x = col === 0 ? padX : midX + 28;
-    const y = startY + row * rowH;
-
-    const lines = wrapText(item.message, 62).slice(0, 2);
+  const colsMarkup = pillars.map((p, idx) => {
+    const x = padX + idx * colW + (idx === 0 ? 0 : 18);
+    const lines = wrapText(p.description, 34).slice(0, 3);
     sans400 += lines.join('');
-    if (item.highlight) sans600 += item.highlight;
-    mono400 += item.date || '';
+    sans600 += p.title;
+    mono400 += p.stack || '';
 
     const divider =
-      row > 0
-        ? `<line x1="${x}" y1="${y - 12}" x2="${x + colW}" y2="${y - 12}" stroke="${theme.border}" stroke-width="1"/>`
+      idx > 0
+        ? `<line x1="${padX + idx * colW}" y1="68" x2="${padX + idx * colW}" y2="${H - 22}" stroke="${theme.border}" stroke-width="1"/>`
         : '';
 
     return `${divider}
-    <text class="mono" x="${x}" y="${y + 8}" font-size="11" font-weight="400" fill="${theme.accent}">${esc(item.date)}</text>
-    <text x="${x}" y="${y + 30}" font-size="13.5" font-weight="400" fill="${theme.textSoft || theme.muted}">${renderHighlightedLine(lines[0] || '', item.highlight, theme)}</text>
-    ${lines[1] ? `<text x="${x}" y="${y + 50}" font-size="13.5" font-weight="400" fill="${theme.textSoft || theme.muted}">${renderHighlightedLine(lines[1], item.highlight, theme)}</text>` : ''}`;
+    ${renderLineIcon(p.icon, x, 72, 17, theme.accent)}
+    <text x="${x + 24}" y="85" font-size="14" font-weight="600" fill="${theme.text}">${esc(p.title)}</text>
+    <text x="${x}" y="112" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(lines[0] || '')}</text>
+    ${lines[1] ? `<text x="${x}" y="131" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(lines[1])}</text>` : ''}
+    ${lines[2] ? `<text x="${x}" y="150" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(lines[2])}</text>` : ''}
+    <text class="mono" x="${x}" y="178" font-size="11" font-weight="400" fill="${theme.accent}">${esc(p.stack || '')}</text>`;
   });
 
   const fontCss = await getEmbeddedFontCss({ sans400, sans600, mono400 });
   const body = `
-  ${sectionHeader(theme, 'Background', 'Recent engineering milestones', W, padX, 42)}
-  <line x1="${midX}" y1="${startY - 4}" x2="${midX}" y2="${H - 24}" stroke="${theme.border}" stroke-width="1"/>
-  ${rowsMarkup.join('\n  ')}`;
+  ${sectionHeader(theme, 'Engineering Focus', 'Core domains', W, padX, 34)}
+  ${colsMarkup.join('\n  ')}`;
 
   return wrapSvg({
     width: W,
@@ -458,17 +499,17 @@ async function renderAbout(config, mode) {
     theme,
     fontCss,
     body,
-    title: `Background — ${config.fullName}`,
+    title: `Engineering Focus — ${config.fullName}`,
   });
 }
 
 // ============================================================================
-// 3. TECHNICAL STACK (1280 x 264) — Structured 4-Column Capability Matrix
+// 3. TECHNICAL STACK (880 x 232) — Crisp Native 4-Column Capability Matrix
 // ============================================================================
 async function renderStack(config, mode) {
   const theme = config.themes[mode];
-  const W = 1280;
-  const padX = 44;
+  const W = FULL_W;
+  const padX = 28;
   const stack = config.stack || [];
 
   const groupOrder = ['Languages', 'Frontend & Mobile', 'AI/ML & Backend', 'Infrastructure'];
@@ -479,26 +520,24 @@ async function renderStack(config, mode) {
   }
 
   const maxRows = Math.max(1, ...[...grouped.values()].map((arr) => arr.length));
-  const rowPitch = 30;
-  const startY = 122;
-  const H = startY + maxRows * rowPitch + 16;
+  const rowPitch = 27;
+  const startY = 104;
+  const H = startY + maxRows * rowPitch + 10;
 
-  const cols = groupOrder.length;
-  const colW = (W - padX * 2) / cols;
-
-  const rightLabel = `${stack.length} core technologies`;
+  const colW = (W - padX * 2) / groupOrder.length;
+  const rightLabel = `${stack.length} technologies`;
   let sans400 = rightLabel;
   let sans500 = '';
   let sans600 = 'Technical Stack';
 
   const colsMarkup = groupOrder.map((groupName, colIdx) => {
     const items = grouped.get(groupName) || [];
-    const x = padX + colIdx * colW;
+    const x = padX + colIdx * colW + (colIdx === 0 ? 0 : 16);
     sans600 += groupName;
 
     const divider =
       colIdx > 0
-        ? `<line x1="${x - 20}" y1="84" x2="${x - 20}" y2="${H - 22}" stroke="${theme.border}" stroke-width="1"/>`
+        ? `<line x1="${padX + colIdx * colW}" y1="68" x2="${padX + colIdx * colW}" y2="${H - 20}" stroke="${theme.border}" stroke-width="1"/>`
         : '';
 
     const itemMarkup = items
@@ -507,18 +546,18 @@ async function renderStack(config, mode) {
         sans500 += item.name;
         const iconSvg = renderIcon(item.icon, x, y - 12, 15, mode, theme);
         return `${iconSvg}
-        <text x="${x + 25}" y="${y}" font-size="13.5" font-weight="500" fill="${theme.text}">${esc(item.name)}</text>`;
+        <text x="${x + 24}" y="${y}" font-size="13" font-weight="500" fill="${theme.text}">${esc(item.name)}</text>`;
       })
       .join('\n      ');
 
     return `${divider}
-    <text x="${x}" y="94" font-size="12" font-weight="600" fill="${theme.muted}">${esc(groupName)}</text>
+    <text x="${x}" y="80" font-size="11.5" font-weight="600" fill="${theme.muted}">${esc(groupName)}</text>
     ${itemMarkup}`;
   });
 
   const fontCss = await getEmbeddedFontCss({ sans400, sans500, sans600 });
   const body = `
-  ${sectionHeader(theme, 'Technical Stack', rightLabel, W, padX, 42)}
+  ${sectionHeader(theme, 'Technical Stack', rightLabel, W, padX, 34)}
   ${colsMarkup.join('\n  ')}`;
 
   return wrapSvg({
@@ -533,13 +572,13 @@ async function renderStack(config, mode) {
 }
 
 // ============================================================================
-// 4. GITHUB ACTIVITY (630 x 320) — Clean Two-Column Metric Ledger
+// 4. GITHUB ACTIVITY (432 x 292) — Crisp 1:1 Two-Column Telemetry Ledger
 // ============================================================================
 async function renderStats(config, mode, ghData) {
   const theme = config.themes[mode];
-  const W = 630;
-  const H = 320;
-  const padX = 34;
+  const W = HALF_W;
+  const H = 292;
+  const padX = 24;
 
   const activeDays = (ghData.contributions?.weeks || [])
     .flat()
@@ -547,9 +586,9 @@ async function renderStats(config, mode, ghData) {
 
   const metrics = [
     { label: 'Commits', value: ghData.stats?.commits ?? 0, cap: 3500 },
-    { label: 'Yearly contributions', value: ghData.contributions?.total ?? 0, cap: 3500 },
+    { label: 'Contributions', value: ghData.contributions?.total ?? 0, cap: 3500 },
     { label: 'Active days', value: activeDays, cap: 365 },
-    { label: 'Public repositories', value: ghData.stats?.repos ?? 0, cap: 20 },
+    { label: 'Repositories', value: ghData.stats?.repos ?? 0, cap: 20 },
     { label: 'Pull requests', value: ghData.stats?.pullRequests ?? 0, cap: 20 },
     { label: 'Stars earned', value: ghData.stats?.stars ?? 0, cap: 20 },
   ];
@@ -560,38 +599,38 @@ async function renderStats(config, mode, ghData) {
   let mono600 = '';
 
   const midX = W / 2;
-  const cellW = midX - padX - 22;
-  const rowH = 78;
-  const startY = 82;
+  const cellW = midX - padX - 16;
+  const rowH = 72;
+  const startY = 70;
 
   const cells = metrics.map((m, idx) => {
     const col = idx % 2;
     const row = Math.floor(idx / 2);
-    const x = col === 0 ? padX : midX + 22;
+    const x = col === 0 ? padX : midX + 16;
     const y = startY + row * rowH;
     const valStr = fmtNum(m.value);
     sans400 += m.label;
     mono600 += valStr;
 
-    const ratio = m.value <= 0 ? 0 : Math.max(0.06, Math.min(1, m.value / m.cap));
+    const ratio = m.value <= 0 ? 0 : Math.max(0.08, Math.min(1, m.value / m.cap));
     const fillW = Math.round(cellW * ratio);
 
     const hRule =
       row > 0
-        ? `<line x1="${x}" y1="${y - 10}" x2="${x + cellW}" y2="${y - 10}" stroke="${theme.border}" stroke-width="1"/>`
+        ? `<line x1="${x}" y1="${y - 9}" x2="${x + cellW}" y2="${y - 9}" stroke="${theme.border}" stroke-width="1"/>`
         : '';
 
     return `${hRule}
-    <text x="${x}" y="${y + 10}" font-size="12" font-weight="400" fill="${theme.muted}">${esc(m.label)}</text>
-    <text class="mono" x="${x}" y="${y + 40}" font-size="23" font-weight="600" letter-spacing="-0.02em" fill="${theme.text}">${esc(valStr)}</text>
-    <rect x="${x}" y="${y + 52}" width="${cellW}" height="3" rx="1.5" fill="${theme.squares[0]}"/>
-    ${fillW > 0 ? `<rect x="${x}" y="${y + 52}" width="${fillW}" height="3" rx="1.5" fill="${theme.accent}"/>` : ''}`;
+    <text x="${x}" y="${y + 10}" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(m.label)}</text>
+    <text class="mono" x="${x}" y="${y + 38}" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="${theme.text}">${esc(valStr)}</text>
+    <rect x="${x}" y="${y + 49}" width="${cellW}" height="3" rx="1.5" fill="${theme.squares[0]}"/>
+    ${fillW > 0 ? `<rect x="${x}" y="${y + 49}" width="${fillW}" height="3" rx="1.5" fill="${theme.accent}"/>` : ''}`;
   });
 
   const fontCss = await getEmbeddedFontCss({ sans400, sans600, mono600 });
   const body = `
-  ${sectionHeader(theme, 'GitHub Activity', rightLabel, W, padX, 40)}
-  <line x1="${midX}" y1="76" x2="${midX}" y2="${H - 22}" stroke="${theme.border}" stroke-width="1"/>
+  ${sectionHeader(theme, 'GitHub Activity', rightLabel, W, padX, 34)}
+  <line x1="${midX}" y1="64" x2="${midX}" y2="${H - 18}" stroke="${theme.border}" stroke-width="1"/>
   ${cells.join('\n  ')}`;
 
   return wrapSvg({
@@ -606,13 +645,13 @@ async function renderStats(config, mode, ghData) {
 }
 
 // ============================================================================
-// 5. LANGUAGES (630 x 320) — Proportional Bar + Ranked Table
+// 5. LANGUAGES (432 x 292) — Crisp 1:1 Proportional Bar + Ranked Breakdown
 // ============================================================================
 async function renderLanguages(config, mode, ghData) {
   const theme = config.themes[mode];
-  const W = 630;
-  const H = 320;
-  const padX = 34;
+  const W = HALF_W;
+  const H = 292;
+  const padX = 24;
 
   const rawLangs = (ghData.languages || []).slice(0, 6);
   const shownPct = rawLangs.reduce((s, l) => s + Number(l.percent || 0), 0);
@@ -625,9 +664,9 @@ async function renderLanguages(config, mode, ghData) {
   }
 
   const barX = padX;
-  const barY = 82;
+  const barY = 70;
   const barW = W - padX * 2;
-  const barH = 10;
+  const barH = 9;
 
   let curX = barX;
   const totalPct = Math.max(1, langs.reduce((s, l) => s + Number(l.percent || 0), 0));
@@ -639,17 +678,17 @@ async function renderLanguages(config, mode, ghData) {
     return `<rect x="${x.toFixed(1)}" y="${barY}" width="${Math.max(0, segW - 1.5).toFixed(1)}" height="${barH}" fill="${fill}"/>`;
   });
 
-  const rightLabel = `${(ghData.languages || []).length} languages`;
+  const rightLabel = `${(ghData.languages || []).length} total`;
   let sans400 = rightLabel;
   let sans500 = '';
   const sans600 = 'Languages';
   let mono400 = '';
 
   const maxPct = Math.max(1, ...langs.map((l) => Number(l.percent || 0)));
-  const rowStartY = 128;
-  const rowPitch = 30;
-  const trackX = 228;
-  const trackW = 296;
+  const rowStartY = 114;
+  const rowPitch = 28;
+  const trackX = 152;
+  const trackW = 192;
 
   const rowsMarkup = langs.map((l, idx) => {
     const y = rowStartY + idx * rowPitch;
@@ -660,16 +699,16 @@ async function renderLanguages(config, mode, ghData) {
     mono400 += pctStr;
 
     return `<rect x="${padX}" y="${y - 9}" width="8" height="8" rx="2" fill="${color}"/>
-    <text x="${padX + 18}" y="${y}" font-size="13" font-weight="500" fill="${theme.text}">${esc(l.name)}</text>
+    <text x="${padX + 16}" y="${y}" font-size="12.5" font-weight="500" fill="${theme.text}">${esc(l.name)}</text>
     <rect x="${trackX}" y="${y - 6}" width="${trackW}" height="4" rx="2" fill="${theme.squares[0]}"/>
     <rect x="${trackX}" y="${y - 6}" width="${fillW}" height="4" rx="2" fill="${color}"/>
     <text class="mono" x="${W - padX}" y="${y}" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(pctStr)}</text>`;
   });
 
-  const defs = `<clipPath id="langBarClip"><rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="5"/></clipPath>`;
+  const defs = `<clipPath id="langBarClip"><rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4.5"/></clipPath>`;
   const fontCss = await getEmbeddedFontCss({ sans400, sans500, sans600, mono400 });
   const body = `
-  ${sectionHeader(theme, 'Languages', rightLabel, W, padX, 40)}
+  ${sectionHeader(theme, 'Languages', rightLabel, W, padX, 34)}
   <g clip-path="url(#langBarClip)">
     <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="${theme.squares[0]}"/>
     ${barSegments.join('\n    ')}
@@ -689,13 +728,13 @@ async function renderLanguages(config, mode, ghData) {
 }
 
 // ============================================================================
-// 6. CONTRIBUTION HISTORY (1280 x 264) — Refined 52-Week Heatmap
+// 6. CONTRIBUTION HISTORY (880 x 236) — Crisp Edge-to-Edge 52-Week Heatmap
 // ============================================================================
 async function renderStreak(config, mode, ghData) {
   const theme = config.themes[mode];
-  const W = 1280;
-  const H = 312;
-  const padX = 44;
+  const W = FULL_W;
+  const H = 236;
+  const padX = 28;
 
   const weeks = (ghData.contributions?.weeks || []).slice(-53);
   const total = ghData.contributions?.total ?? 0;
@@ -715,13 +754,13 @@ async function renderStreak(config, mode, ghData) {
     return 4;
   };
 
-  const innerW = W - padX * 2; // 1192
-  const gap = 4.5;
+  const innerW = W - padX * 2; // 824
+  const gap = 3.2;
   const cell = Number(((innerW - gap * Math.max(0, weeks.length - 1)) / Math.max(1, weeks.length)).toFixed(2));
   const pitch = cell + gap;
   const gridW = weeks.length * pitch - gap;
   const gridX = Number(((W - gridW) / 2).toFixed(1));
-  const gridY = 102;
+  const gridY = 82;
 
   const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const monthLabels = [];
@@ -738,11 +777,11 @@ async function renderStreak(config, mode, ghData) {
         ? Number(weeks[wIdx + 1][0].date.slice(5, 7)) - 1
         : m;
       const skipPartialLead = wIdx === 0 && nextMonth !== m;
-      if (!skipPartialLead && m !== lastMonth && x - lastLabelX >= 42 && wIdx < weeks.length - 1) {
+      if (!skipPartialLead && m !== lastMonth && x - lastLabelX >= 36 && wIdx < weeks.length - 1) {
         lastMonth = m;
         lastLabelX = x;
         monthLabels.push(
-          `<text x="${x.toFixed(1)}" y="${gridY - 11}" font-size="11" font-weight="400" fill="${theme.muted}">${monthNames[m]}</text>`
+          `<text x="${x.toFixed(1)}" y="${gridY - 9}" font-size="10.5" font-weight="400" fill="${theme.muted}">${monthNames[m]}</text>`
         );
       }
     }
@@ -750,24 +789,24 @@ async function renderStreak(config, mode, ghData) {
       const y = gridY + day.weekday * pitch;
       const lvl = levelFor(day.count);
       cells.push(
-        `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="3" fill="${theme.squares[lvl]}"/>`
+        `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="2.2" fill="${theme.squares[lvl]}"/>`
       );
     }
   });
 
-  const rightPart1 = `${fmtNum(total)} contributions`;
-  const rightPart2 = `Longest streak ${longest.length}d`;
-  const rightPart3 = `Current ${current.length}d`;
+  const rightPart1 = `${fmtNum(total)} total`;
+  const rightPart2 = `${longest.length}d peak`;
+  const rightPart3 = `${current.length}d current`;
   const rangeText =
     longest.start && longest.end
       ? `Peak streak: ${fmtDateCompact(longest.start)} – ${fmtDateShort(longest.end)}`
       : 'Yearly contribution activity';
 
-  const footerY = 288;
-  const legendX = W - padX - 144;
+  const footerY = 216;
+  const legendX = W - padX - 134;
   const legendSwatches = theme.squares
     .map(
-      (c, i) => `<rect x="${legendX + 34 + i * 15}" y="${footerY - 10}" width="11" height="11" rx="2.4" fill="${c}"/>`
+      (c, i) => `<rect x="${legendX + 32 + i * 14}" y="${footerY - 9}" width="10" height="10" rx="2" fill="${c}"/>`
     )
     .join('');
 
@@ -777,14 +816,14 @@ async function renderStreak(config, mode, ghData) {
   });
 
   const body = `
-  ${sectionHeader(theme, 'Contribution History', '', W, padX, 42)}
-  <text x="${W - padX}" y="42" text-anchor="end" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(rightPart1)}<tspan dx="10" fill="${theme.borderTop}">|</tspan><tspan dx="10">${esc(rightPart2)}</tspan><tspan dx="10" fill="${theme.borderTop}">|</tspan><tspan dx="10">${esc(rightPart3)}</tspan></text>
+  ${sectionHeader(theme, 'Contribution History', '', W, padX, 34)}
+  <text x="${W - padX}" y="34" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(rightPart1)}<tspan dx="9" fill="${theme.borderTop}">|</tspan><tspan dx="9">${esc(rightPart2)}</tspan><tspan dx="9" fill="${theme.borderTop}">|</tspan><tspan dx="9">${esc(rightPart3)}</tspan></text>
   ${monthLabels.join('\n  ')}
   ${cells.join('\n  ')}
-  <text x="${padX}" y="${footerY}" font-size="12" font-weight="400" fill="${theme.muted}">${esc(rangeText)}</text>
-  <text x="${legendX}" y="${footerY}" font-size="11" font-weight="400" fill="${theme.muted}">Less</text>
+  <text x="${padX}" y="${footerY}" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(rangeText)}</text>
+  <text x="${legendX}" y="${footerY}" font-size="10.5" font-weight="400" fill="${theme.muted}">Less</text>
   ${legendSwatches}
-  <text x="${legendX + 114}" y="${footerY}" font-size="11" font-weight="400" fill="${theme.muted}">More</text>`;
+  <text x="${legendX + 106}" y="${footerY}" font-size="10.5" font-weight="400" fill="${theme.muted}">More</text>`;
 
   return wrapSvg({
     width: W,
@@ -798,14 +837,13 @@ async function renderStreak(config, mode, ghData) {
 }
 
 // ============================================================================
-// 7. ACHIEVEMENTS & RECOGNITION (1280 x 276) — Flat Hairline Grid (No Box Clutter)
+// 7. ACHIEVEMENTS & CREDENTIALS (880 x 252) — Flat Hairline 4x2 Grid
 // ============================================================================
 export function buildAchievements(config, ghData) {
   const commits = ghData?.stats?.commits ?? 0;
   const repos = ghData?.stats?.repos ?? 0;
   const stars = ghData?.stats?.stars ?? 0;
   const longestStreak = ghData?.contributions?.streaks?.longest?.length ?? 0;
-  const totalContribs = ghData?.contributions?.total ?? 0;
   const languages = ghData?.languages ?? [];
   const topLang = languages[0]?.name || null;
 
@@ -863,13 +901,13 @@ export function buildAchievements(config, ghData) {
     },
     {
       ...streakTier,
-      detail: `${longestStreak}d peak, ${fmtNum(totalContribs)}/yr`,
+      detail: `${longestStreak}d peak streak`,
       tag: 'Live rank',
       icon: 'flame',
     },
     {
       ...polyglotTier,
-      detail: topLang ? `${languages.length} languages, ${topLang}` : `${languages.length} languages`,
+      detail: topLang ? `${languages.length} langs, ${topLang}` : `${languages.length} languages`,
       tag: 'Live rank',
       icon: 'code',
     },
@@ -896,19 +934,19 @@ export function buildAchievements(config, ghData) {
 export async function renderAchievements(config, mode, ghData) {
   const theme = config.themes[mode];
   const items = buildAchievements(config, ghData);
-  const W = 1280;
-  const padX = 44;
+  const W = FULL_W;
+  const padX = 28;
   const cols = 4;
   const rows = Math.ceil(items.length / cols);
-  const innerW = W - padX * 2;
-  const colW = innerW / cols; // 298
-  const rowH = 98;
-  const startY = 76;
-  const H = startY + rows * rowH + 14; // 286
+  const innerW = W - padX * 2; // 824
+  const colW = innerW / cols; // 206
+  const rowH = 92;
+  const startY = 62;
+  const H = startY + rows * rowH + 10; // 256
 
   const rightLabel = ghData?.isSample
     ? 'Sample data preview'
-    : 'Live ranks and verified GitHub badges';
+    : 'Live ranks and GitHub credentials';
   let sans400 = rightLabel;
   let sans600 = 'Achievements';
   let mono600 = '';
@@ -917,7 +955,7 @@ export async function renderAchievements(config, mode, ghData) {
   for (let c = 1; c < cols; c++) {
     const lx = padX + c * colW;
     gridLines.push(
-      `<line x1="${lx}" y1="${startY + 4}" x2="${lx}" y2="${H - 20}" stroke="${theme.border}" stroke-width="1"/>`
+      `<line x1="${lx}" y1="${startY + 4}" x2="${lx}" y2="${H - 16}" stroke="${theme.border}" stroke-width="1"/>`
     );
   }
   for (let r = 1; r < rows; r++) {
@@ -930,44 +968,43 @@ export async function renderAchievements(config, mode, ghData) {
   const cellsMarkup = items.map((item, idx) => {
     const r = Math.floor(idx / cols);
     const c = idx % cols;
-    const x = padX + c * colW + (c === 0 ? 0 : 20);
-    const cellRight = padX + (c + 1) * colW - (c === cols - 1 ? 0 : 20);
-    const y = startY + r * rowH + (r === 0 ? 14 : 18);
+    const x = padX + c * colW + (c === 0 ? 0 : 14);
+    const cellRight = padX + (c + 1) * colW - (c === cols - 1 ? 0 : 14);
+    const y = startY + r * rowH + (r === 0 ? 12 : 16);
 
     sans400 += item.detail + item.tag;
     sans600 += item.title;
     mono600 += item.rank;
 
-    const pillW = Math.max(36, Math.round(item.rank.length * 7 + 16));
+    const pillW = Math.max(30, Math.round(item.rank.length * 6.5 + 12));
     const pillX = cellRight - pillW;
     const pillY = y;
 
-    const iconSvg = renderLineIcon(item.icon, x, y + 1, 18, theme.accent);
+    const iconSvg = renderLineIcon(item.icon, x, y + 1, 16, theme.accent);
 
     const bars = [];
     for (let i = 0; i < 5; i++) {
-      const bx = x + i * 15;
-      const by = y + 60;
+      const bx = x + i * 12;
+      const by = y + 58;
       const lit = i < item.level;
       bars.push(
-        `<rect x="${bx}" y="${by}" width="11" height="3.5" rx="1.75" fill="${lit ? theme.accent : theme.squares[0]}"/>`
+        `<rect x="${bx}" y="${by}" width="9" height="3" rx="1.5" fill="${lit ? theme.accent : theme.squares[0]}"/>`
       );
     }
 
     return `<g>
       ${iconSvg}
-      <text x="${x + 26}" y="${y + 14.5}" font-size="14" font-weight="600" fill="${theme.text}">${esc(item.title)}</text>
-      <rect x="${pillX}" y="${pillY}" width="${pillW}" height="20" rx="5" fill="${theme.accentSoft}" stroke="${theme.accent}" stroke-opacity="0.32" stroke-width="0.85"/>
-      <text class="mono" x="${pillX + pillW / 2}" y="${pillY + 13.5}" text-anchor="middle" font-size="10" font-weight="600" fill="${theme.accent}">${esc(item.rank)}</text>
-      <text x="${x}" y="${y + 39}" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(item.detail)}</text>
+      <text x="${x + 22}" y="${y + 13.5}" font-size="13" font-weight="600" fill="${theme.text}">${esc(item.title)}</text>
+      <text x="${x}" y="${y + 37}" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(item.detail)}</text>
       ${bars.join('')}
-      <text x="${cellRight}" y="${y + 63}" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">${esc(item.tag)}</text>
+      <rect x="${pillX}" y="${y + 49}" width="${pillW}" height="18" rx="4.5" fill="${theme.accentSoft}" stroke="${theme.accent}" stroke-opacity="0.32" stroke-width="0.85"/>
+      <text class="mono" x="${pillX + pillW / 2}" y="${y + 61.5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${theme.accent}">${esc(item.rank)}</text>
     </g>`;
   });
 
   const fontCss = await getEmbeddedFontCss({ sans400, sans600, mono600 });
   const body = `
-  ${sectionHeader(theme, 'Achievements', rightLabel, W, padX, 42)}
+  ${sectionHeader(theme, 'Achievements', rightLabel, W, padX, 34)}
   ${gridLines.join('\n  ')}
   ${cellsMarkup.join('\n  ')}`;
 
@@ -978,25 +1015,28 @@ export async function renderAchievements(config, mode, ghData) {
     theme,
     fontCss,
     body,
-    title: 'GitHub Achievements and Ranked Trophies',
+    title: 'GitHub Achievements and Credentials',
   });
 }
 
 // ============================================================================
-// 8. SELECTED WORK HEADER (1280 x 54) & PROJECT CARDS (630 x 176)
+// 8. SELECTED PROJECTS — Clean Borderless Section Divider + 432x164 Cards
 // ============================================================================
 async function renderProjectsHeader(config, mode) {
   const theme = config.themes[mode];
-  const W = 1280;
-  const H = 56;
-  const padX = 44;
+  const W = FULL_W;
+  const H = 38;
+  const padX = 4;
   const rightLabel = `${config.projects.length} featured repositories`;
 
   const fontCss = await getEmbeddedFontCss({
     sans400: rightLabel,
     sans600: 'Selected Work',
   });
-  const body = sectionHeader(theme, 'Selected Work', rightLabel, W, padX, 34, false);
+  const body = `
+  <text x="${padX}" y="22" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="${theme.text}">Selected Work</text>
+  <text x="${W - padX}" y="22" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(rightLabel)}</text>
+  <line x1="${padX}" y1="34" x2="${W - padX}" y2="34" stroke="${theme.border}" stroke-width="1"/>`;
 
   return wrapSvg({
     width: W,
@@ -1006,28 +1046,29 @@ async function renderProjectsHeader(config, mode) {
     fontCss,
     body,
     title: 'Selected Work',
+    framed: false,
   });
 }
 
 async function renderProjectCard(config, mode, project) {
   const theme = config.themes[mode];
-  const W = 630;
-  const H = 176;
-  const padX = 32;
+  const W = HALF_W;
+  const H = 164;
+  const padX = 24;
 
   const badge = project.badge || 'Repo';
   const isLive = badge.toLowerCase() === 'live';
-  const descLines = wrapText(project.description, 52).slice(0, 2);
+  const descLines = wrapText(project.description, 48).slice(0, 2);
   const tagsLine = (project.tags || []).join(', ');
 
-  const pillW = Math.max(46, Math.round(badge.length * 7.5 + 18));
+  const pillW = Math.max(44, Math.round(badge.length * 7.2 + 16));
   const pillX = W - padX - pillW;
 
   const pillMarkup = isLive
-    ? `<rect x="${pillX}" y="25" width="${pillW}" height="22" rx="6" fill="${theme.accentSoft}" stroke="${theme.accent}" stroke-opacity="0.35" stroke-width="0.9"/>
-       <text x="${pillX + pillW / 2}" y="40" text-anchor="middle" font-size="11" font-weight="500" fill="${theme.accent}">${esc(badge)}</text>`
-    : `<rect x="${pillX}" y="25" width="${pillW}" height="22" rx="6" fill="${theme.surface || theme.tileBg}" stroke="${theme.border}" stroke-width="0.9"/>
-       <text x="${pillX + pillW / 2}" y="40" text-anchor="middle" font-size="11" font-weight="500" fill="${theme.muted}">${esc(badge)}</text>`;
+    ? `<rect x="${pillX}" y="20" width="${pillW}" height="21" rx="5.5" fill="${theme.accentSoft}" stroke="${theme.accent}" stroke-opacity="0.35" stroke-width="0.9"/>
+       <text x="${pillX + pillW / 2}" y="34" text-anchor="middle" font-size="10.5" font-weight="500" fill="${theme.accent}">${esc(badge)}</text>`
+    : `<rect x="${pillX}" y="20" width="${pillW}" height="21" rx="5.5" fill="${theme.surface || theme.tileBg}" stroke="${theme.border}" stroke-width="0.9"/>
+       <text x="${pillX + pillW / 2}" y="34" text-anchor="middle" font-size="10.5" font-weight="500" fill="${theme.muted}">${esc(badge)}</text>`;
 
   const fontCss = await getEmbeddedFontCss({
     sans400: descLines.join(''),
@@ -1037,14 +1078,14 @@ async function renderProjectCard(config, mode, project) {
   });
 
   const body = `
-  <text x="${padX}" y="41" font-size="16.5" font-weight="600" letter-spacing="-0.015em" fill="${theme.text}">${esc(project.name)}</text>
+  <text x="${padX}" y="35" font-size="16" font-weight="600" letter-spacing="-0.015em" fill="${theme.text}">${esc(project.name)}</text>
   ${pillMarkup}
-  <text x="${padX}" y="74" font-size="13.5" font-weight="400" fill="${theme.muted}">${esc(descLines[0] || '')}</text>
-  ${descLines[1] ? `<text x="${padX}" y="95" font-size="13.5" font-weight="400" fill="${theme.muted}">${esc(descLines[1])}</text>` : ''}
-  <line x1="${padX}" y1="126" x2="${W - padX}" y2="126" stroke="${theme.border}" stroke-width="1"/>
-  <circle cx="${padX + 4}" cy="150" r="3.5" fill="${theme.accent}"/>
-  <text x="${padX + 16}" y="154" font-size="12.5" font-weight="500" fill="${theme.text}">${esc(project.language)}</text>
-  <text class="mono" x="${W - padX}" y="154" text-anchor="end" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(tagsLine)}</text>`;
+  <text x="${padX}" y="66" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(descLines[0] || '')}</text>
+  ${descLines[1] ? `<text x="${padX}" y="86" font-size="12.5" font-weight="400" fill="${theme.muted}">${esc(descLines[1])}</text>` : ''}
+  <line x1="${padX}" y1="116" x2="${W - padX}" y2="116" stroke="${theme.border}" stroke-width="1"/>
+  <circle cx="${padX + 4}" cy="139" r="3.5" fill="${theme.accent}"/>
+  <text x="${padX + 15}" y="143" font-size="12" font-weight="500" fill="${theme.text}">${esc(project.language)}</text>
+  <text class="mono" x="${W - padX}" y="143" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">${esc(tagsLine)}</text>`;
 
   return wrapSvg({
     width: W,
@@ -1058,12 +1099,12 @@ async function renderProjectCard(config, mode, project) {
 }
 
 // ============================================================================
-// 9. CONTACT LINKS (305 x 74) — Quiet Minimal Contact Strip
+// 9. CONTACT LINKS (208 x 66) — Crisp Native-Scale Contact Strip
 // ============================================================================
 async function renderLinkCard(config, mode, link) {
   const theme = config.themes[mode];
-  const W = 305;
-  const H = 74;
+  const W = QUARTER_W;
+  const H = 66;
 
   const fontCss = await getEmbeddedFontCss({
     sans600: link.label,
@@ -1071,10 +1112,11 @@ async function renderLinkCard(config, mode, link) {
   });
 
   const iconColor = link.icon === 'github' ? theme.text : theme.accent;
+  const handleFont = link.handle.length > 22 ? '9' : '10.2';
   const body = `
-  ${renderIcon(link.icon, 24, 26, 20, mode, theme, iconColor)}
-  <text x="58" y="34" font-size="14" font-weight="600" fill="${theme.text}">${esc(link.label)}</text>
-  <text class="mono" x="58" y="53" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(link.handle)}</text>`;
+  ${renderIcon(link.icon, 14, 23, 18, mode, theme, iconColor)}
+  <text x="41" y="30" font-size="13" font-weight="600" fill="${theme.text}">${esc(link.label)}</text>
+  <text class="mono" x="41" y="47" font-size="${handleFont}" font-weight="400" fill="${theme.muted}">${esc(link.handle)}</text>`;
 
   return wrapSvg({
     width: W,
@@ -1088,17 +1130,17 @@ async function renderLinkCard(config, mode, link) {
 }
 
 // ============================================================================
-// 10. FOOTER BAR (1280 x 62) — Formal Engineering Sign-off
+// 10. FOOTER BAR (880 x 44) — Minimal Borderless Executive Sign-Off
 // ============================================================================
 async function renderFooter(config, mode) {
   const theme = config.themes[mode];
-  const W = 1280;
-  const H = 62;
-  const padX = 44;
+  const W = FULL_W;
+  const H = 44;
+  const padX = 4;
 
   const leftName = config.fullName || 'Sahil More';
-  const leftRole = config.role || 'Full-Stack, AI/ML & macOS Systems Engineer';
-  const rightMeta = 'Updated automatically via GitHub Actions';
+  const leftRole = config.role || 'AI & Systems Engineer';
+  const rightMeta = 'Updated daily via GitHub Actions';
 
   const fontCss = await getEmbeddedFontCss({
     sans400: leftRole,
@@ -1106,11 +1148,13 @@ async function renderFooter(config, mode) {
     mono400: rightMeta,
   });
 
+  const sepX = padX + leftName.length * 8 + 14;
   const body = `
-  <text x="${padX}" y="36" font-size="13.5" font-weight="600" fill="${theme.text}">${esc(leftName)}</text>
-  <line x1="${padX + leftName.length * 8.2 + 16}" y1="24" x2="${padX + leftName.length * 8.2 + 16}" y2="39" stroke="${theme.borderTop}" stroke-width="1"/>
-  <text x="${padX + leftName.length * 8.2 + 30}" y="36" font-size="13" font-weight="400" fill="${theme.muted}">${esc(leftRole)}</text>
-  <text class="mono" x="${W - padX}" y="36" text-anchor="end" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(rightMeta)}</text>`;
+  <line x1="${padX}" y1="4" x2="${W - padX}" y2="4" stroke="${theme.border}" stroke-width="1"/>
+  <text x="${padX}" y="28" font-size="12.5" font-weight="600" fill="${theme.text}">${esc(leftName)}</text>
+  <line x1="${sepX}" y1="17" x2="${sepX}" y2="30" stroke="${theme.borderTop}" stroke-width="1"/>
+  <text x="${sepX + 12}" y="28" font-size="12" font-weight="400" fill="${theme.muted}">${esc(leftRole)}</text>
+  <text class="mono" x="${W - padX}" y="28" text-anchor="end" font-size="11" font-weight="400" fill="${theme.muted}">${esc(rightMeta)}</text>`;
 
   return wrapSvg({
     width: W,
@@ -1120,6 +1164,7 @@ async function renderFooter(config, mode) {
     fontCss,
     body,
     title: `${leftName} — ${leftRole}`,
+    framed: false,
   });
 }
 
@@ -1142,7 +1187,7 @@ function buildReadme(config) {
 
 ${linkedHeader}
 
-${pictureTag('about', `Background — ${config.fullName}`, '100%')}
+${pictureTag('about', `Engineering focus — ${config.fullName}`, '100%')}
 
 ${pictureTag('stack', `${config.fullName}'s technical stack`, '100%')}
 
@@ -1151,7 +1196,7 @@ ${pictureTag('languages', 'Programming languages by repository volume', '49%')}
 
 ${pictureTag('streak', 'Yearly contribution history and longest streak', '100%')}
 
-${pictureTag('achievements', 'GitHub achievements and ranked developer trophies', '100%')}
+${pictureTag('achievements', 'GitHub achievements and verified credentials', '100%')}
 
 ${pictureTag('projects-header', 'Selected work', '100%')}
 
@@ -1161,10 +1206,10 @@ ${pictureTag('projects-header', 'Selected work', '100%')}
 <a href="${p[2].url}">${pictureTag('project-3', `${p[2].name}: ${p[2].description}`, '49%')}</a>
 <a href="${p[3].url}">${pictureTag('project-4', `${p[3].name}: ${p[3].description}`, '49%')}</a>
 
-<a href="${l[0].url}">${pictureTag('link-1', `${l[0].label} (${l[0].handle})`, '23%')}</a>
-<a href="${l[1].url}">${pictureTag('link-2', `${l[1].label} (${l[1].handle})`, '23%')}</a>
-<a href="${l[2].url}">${pictureTag('link-3', `${l[2].label} (${l[2].handle})`, '23%')}</a>
-<a href="${l[3].url}">${pictureTag('link-4', `${l[3].label} (${l[3].handle})`, '23%')}</a>
+<a href="${l[0].url}">${pictureTag('link-1', `${l[0].label} (${l[0].handle})`, '24%')}</a>
+<a href="${l[1].url}">${pictureTag('link-2', `${l[1].label} (${l[1].handle})`, '24%')}</a>
+<a href="${l[2].url}">${pictureTag('link-3', `${l[2].label} (${l[2].handle})`, '24%')}</a>
+<a href="${l[3].url}">${pictureTag('link-4', `${l[3].label} (${l[3].handle})`, '24%')}</a>
 
 ${pictureTag('footer', `${config.fullName} — ${config.role}`, '100%')}
 
@@ -1220,7 +1265,7 @@ async function main() {
 
   await fs.writeFile(README_PATH, buildReadme(config), 'utf8');
   console.log(
-    `Rendered ${writes.length} executive SVG cards (${ghData.isSample ? 'sample data' : 'live GitHub data'}) and updated README.md.`
+    `Rendered ${writes.length} native-880 executive SVG cards (${ghData.isSample ? 'sample data' : 'live GitHub data'}) and updated README.md.`
   );
 }
 

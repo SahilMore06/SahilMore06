@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="305" height="74" viewBox="0 0 305 74" role="img" aria-label="Portfolio — sahilxxportfolio.vercel.app">
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="66" viewBox="0 0 208 66" role="img" aria-label="Portfolio — sahilxxportfolio.vercel.app">
   <title>Portfolio — sahilxxportfolio.vercel.app</title>
   <defs>
     <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
@@ -7,9 +7,13 @@
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#CBD5E1"/>
-      <stop offset="30%" stop-color="#E2E8F0"/>
+      <stop offset="28%" stop-color="#E2E8F0"/>
       <stop offset="100%" stop-color="#E2E8F0"/>
     </linearGradient>
+    <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
     
   </defs>
   <style>
@@ -22,9 +26,10 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="303.5" height="72.5" rx="12" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="206.5" height="64.5" rx="12" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
   
-  <g transform="translate(24,26) scale(0.8333)"><circle cx="12" cy="12" r="8.8" fill="none" stroke="#1D4ED8" stroke-width="1.55"/><path d="M3.4 12h17.2M12 3.2c2.4 2.4 3.7 5.5 3.7 8.8s-1.3 6.4-3.7 8.8c-2.4-2.4-3.7-5.5-3.7-8.8S9.6 5.6 12 3.2z" fill="none" stroke="#1D4ED8" stroke-width="1.55"/></g>
-  <text x="58" y="34" font-size="14" font-weight="600" fill="#0F172A">Portfolio</text>
-  <text class="mono" x="58" y="53" font-size="11.5" font-weight="400" fill="#5B6B80">sahilxxportfolio.vercel.app</text>
+  
+  <g transform="translate(14,23) scale(0.7500)"><circle cx="12" cy="12" r="8.8" fill="none" stroke="#0284C7" stroke-width="1.6"/><path d="M3.4 12h17.2M12 3.2c2.4 2.4 3.7 5.5 3.7 8.8s-1.3 6.4-3.7 8.8c-2.4-2.4-3.7-5.5-3.7-8.8S9.6 5.6 12 3.2z" fill="none" stroke="#0284C7" stroke-width="1.6"/></g>
+  <text x="41" y="30" font-size="13" font-weight="600" fill="#090D16">Portfolio</text>
+  <text class="mono" x="41" y="47" font-size="9" font-weight="400" fill="#5A6A7E">sahilxxportfolio.vercel.app</text>
 </svg>
