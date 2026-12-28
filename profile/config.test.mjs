@@ -15,6 +15,7 @@ describe('profile/config.json', async () => {
     assert.ok(config.username && typeof config.username === 'string');
     assert.ok(config.displayName && typeof config.displayName === 'string');
     assert.ok(config.fullName && typeof config.fullName === 'string');
+    assert.match(config.website || '', /^https:\/\//);
     assert.ok(config.avatar?.path);
     await assert.doesNotReject(() => fs.access(path.join(ROOT, config.avatar.path)));
   });
