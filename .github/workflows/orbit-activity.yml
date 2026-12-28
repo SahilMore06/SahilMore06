@@ -1,0 +1,46 @@
+name: Refresh Orbit contributions
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 1 * * *'
+  push:
+    paths:
+      - '.github/workflows/orbit-activity.yml'
+      - 'scripts/orbit-activity.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: orbit-profile-activity
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'SahilMore06/SahilMore06' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Verify the renderer
+        run: node --test scripts/orbit-activity.test.mjs
+      - name: Render GitHub activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/orbit-activity.mjs
+      - name: Save only changed contribution SVGs
+        shell: bash
+        run: |
+          git add -- profile/orbit/activity-{dark,light}{,-small}{,-still}.svg
+          if git diff --cached --quiet; then
+            echo "Cards are up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh contribution calendar"
+          git push
