@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="164" viewBox="0 0 432 164" role="img" aria-label="Autonomous Vehicle RL — 2D autonomous driving engine with Q-Learning, LiDAR sensors, and live telemetry.">
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="164" viewBox="0 0 402 164" role="img" aria-label="Autonomous Vehicle RL — 2D autonomous driving engine with Q-Learning, LiDAR sensors, and live telemetry.">
   <title>Autonomous Vehicle RL — 2D autonomous driving engine with Q-Learning, LiDAR sensors, and live telemetry.</title>
   <defs>
     <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F8FAFC"/>
+      <stop offset="0%" stop-color="#F9F9F9"/>
+      <stop offset="100%" stop-color="#F4F4F4"/>
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#CBD5E1"/>
-      <stop offset="28%" stop-color="#E2E8F0"/>
-      <stop offset="100%" stop-color="#E2E8F0"/>
+      <stop offset="0%" stop-color="#C6C6C6"/>
+      <stop offset="28%" stop-color="#D5D5D5"/>
+      <stop offset="100%" stop-color="#D5D5D5"/>
     </linearGradient>
     <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
-      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.035"/>
-      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#353535" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#353535" stop-opacity="0"/>
     </radialGradient>
     
   </defs>
@@ -28,16 +28,16 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="430.5" height="162.5" rx="12" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="400.5" height="162.5" rx="11" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
   
   
-  <text x="24" y="35" font-size="16" font-weight="600" letter-spacing="-0.015em" fill="#090D16">Autonomous Vehicle RL</text>
-  <rect x="320" y="20" width="88" height="21" rx="5.5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.9"/>
-       <text x="364" y="34" text-anchor="middle" font-size="10.5" font-weight="500" fill="#5A6A7E">Simulation</text>
-  <text x="24" y="66" font-size="12.5" font-weight="400" fill="#5A6A7E">2D autonomous driving engine with Q-Learning,</text>
-  <text x="24" y="86" font-size="12.5" font-weight="400" fill="#5A6A7E">LiDAR sensors, and live telemetry.</text>
-  <line x1="24" y1="116" x2="408" y2="116" stroke="#E2E8F0" stroke-width="1"/>
-  <circle cx="28" cy="139" r="3.5" fill="#0284C7"/>
-  <text x="39" y="143" font-size="12" font-weight="500" fill="#090D16">C++</text>
-  <text class="mono" x="408" y="143" text-anchor="end" font-size="11" font-weight="400" fill="#5A6A7E">SFML, RL, WebSockets</text>
+  <text x="24" y="35" font-size="16" font-weight="600" letter-spacing="-0.015em" fill="#181818">Autonomous Vehicle RL</text>
+  <rect x="290" y="20" width="88" height="21" rx="5.5" fill="#EFEFEF" stroke="#D5D5D5" stroke-width="0.9"/>
+       <text x="334" y="34" text-anchor="middle" font-size="10.5" font-weight="500" fill="#484848">Simulation</text>
+  <text x="24" y="66" font-size="12.5" font-weight="400" fill="#484848">2D autonomous driving engine with Q-Learning,</text>
+  <text x="24" y="86" font-size="12.5" font-weight="400" fill="#484848">LiDAR sensors, and live telemetry.</text>
+  <line x1="24" y1="116" x2="378" y2="116" stroke="#D5D5D5" stroke-width="1"/>
+  <circle cx="28" cy="139" r="3.5" fill="#353535"/>
+  <text x="39" y="143" font-size="12" font-weight="500" fill="#181818">C++</text>
+  <text class="mono" x="378" y="143" text-anchor="end" font-size="11" font-weight="400" fill="#484848">SFML, RL, WebSockets</text>
 </svg>

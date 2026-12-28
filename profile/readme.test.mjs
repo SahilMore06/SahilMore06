@@ -1,0 +1,109 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const README_PATH = path.join(ROOT, 'README.md');
+
+describe('Monochrome Orbit + Activity README QA', async () => {
+  const readme = await fs.readFile(README_PATH, 'utf8');
+
+  it('resolves every relative image src and srcset path on disk', async () => {
+    const paths = new Set();
+    for (const match of readme.matchAll(/(?:src|srcset)="([^"]+)"/g)) {
+      const target = match[1];
+      if (!target.startsWith('http')) paths.add(target);
+    }
+
+    assert.ok(paths.size >= 34, `expected at least 34 referenced assets, found ${paths.size}`);
+    for (const rel of paths) {
+      await assert.doesNotReject(
+        () => fs.access(path.join(ROOT, rel)),
+        `missing asset referenced in README.md: ${rel}`
+      );
+    }
+  });
+
+  it('validates every SVG in profile/orbit and profile/cards with zero sample data', async () => {
+    for (const dir of ['profile/orbit', 'profile/cards']) {
+      const fullDir = path.join(ROOT, dir);
+      const files = (await fs.readdir(fullDir)).filter((f) => f.endsWith('.svg'));
+      assert.ok(files.length > 0, `no SVG files found in ${dir}`);
+      for (const file of files) {
+        const content = await fs.readFile(path.join(fullDir, file), 'utf8');
+        assert.match(
+          content,
+          /^<svg\b[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/,
+          `${dir}/${file} missing root svg`
+        );
+        assert.match(content, /viewBox="[^"]+"/, `${dir}/${file} missing viewBox`);
+        assert.match(content, /<\/svg>\s*$/, `${dir}/${file} missing closing </svg>`);
+        assert.doesNotMatch(content, /SAMPLE DATA/i, `${dir}/${file} contains sample data`);
+      }
+    }
+  });
+
+  it('includes all eight activity picture variants and rotating LiDAR with reduced-motion fallbacks', async () => {
+    const activityFiles = [
+      'activity-dark.svg',
+      'activity-light.svg',
+      'activity-dark-small.svg',
+      'activity-light-small.svg',
+      'activity-dark-still.svg',
+      'activity-light-still.svg',
+      'activity-dark-small-still.svg',
+      'activity-light-small-still.svg',
+    ];
+    for (const f of activityFiles) {
+      assert.ok(readme.includes(`profile/orbit/${f}`), `README missing ${f}`);
+      const svg = await fs.readFile(path.join(ROOT, 'profile/orbit', f), 'utf8');
+      assert.equal(svg.includes('<animate'), !f.includes('still'), `motion flag mismatch on ${f}`);
+      assert.match(svg, /prefers-reduced-motion:reduce/, `${f} missing reduced-motion style`);
+    }
+
+    const lidarAnimated = await fs.readFile(path.join(ROOT, 'profile/orbit/project-3-dark.svg'), 'utf8');
+    const lidarStill = await fs.readFile(path.join(ROOT, 'profile/orbit/project-3-dark-still.svg'), 'utf8');
+    assert.match(lidarAnimated, /<animateTransform[^>]*type="rotate"/);
+    assert.doesNotMatch(lidarStill, /<animateTransform/);
+    assert.ok(readme.includes('profile/orbit/project-3-dark-still.svg'));
+    assert.ok(readme.includes('profile/orbit/project-3-light-still.svg'));
+  });
+
+  it('preserves exact hero, links, intro, projects, contribution link, and non-duplicate details', () => {
+    assert.match(readme, /href="https:\/\/sahilxxportfolio\.vercel\.app\/"/);
+    assert.match(readme, /href="https:\/\/fluxora\.live"/);
+    assert.match(readme, /href="https:\/\/aura-aqi-website\.vercel\.app"/);
+    assert.match(readme, /href="mailto:sahiljayendramore126@gmail\.com"/);
+    assert.match(readme, /href="https:\/\/github\.com\/SahilMore06\/Fluxora"/);
+    assert.match(readme, /href="https:\/\/github\.com\/SahilMore06\/AURA-AQI-WEBSITE"/);
+    assert.match(readme, /href="https:\/\/github\.com\/SahilMore06\/Autonomous-Vehicle-Using-RL"/);
+    assert.match(readme, /href="https:\/\/github\.com\/SahilMore06\/realtime-weather-app"/);
+    assert.match(readme, /href="https:\/\/github\.com\/SahilMore06\?tab=overview"/);
+    assert.match(readme, /\[Browse repositories\]\(https:\/\/github\.com\/SahilMore06\?tab=repositories\)/);
+    assert.match(
+      readme,
+      /I build offline tools for macOS, forecast air quality and train virtual cars to drive\./
+    );
+    assert.match(
+      readme,
+      /<summary>Technical stack, languages &amp; achievements<\/summary>/
+    );
+    assert.match(readme, /profile\/cards\/stack-dark\.svg/);
+    assert.match(readme, /profile\/cards\/languages-dark\.svg/);
+    assert.match(readme, /profile\/cards\/achievements-dark\.svg/);
+    // Ensure duplicate activity/streak visuals are removed from README
+    assert.doesNotMatch(readme, /profile\/cards\/streak-/);
+    assert.doesNotMatch(readme, /profile\/cards\/stats-/);
+  });
+
+  it('keeps README GitHub-safe with zero scripts, inline styles, emojis, or leaked tokens', () => {
+    assert.doesNotMatch(readme, /<script\b/i);
+    assert.doesNotMatch(readme, /<style\b/i);
+    assert.doesNotMatch(readme, /MERGE_EXISTING_CARDS/);
+    assert.doesNotMatch(readme, /\p{Extended_Pictographic}/u);
+    assert.doesNotMatch(readme, /gh[pousr]_[A-Za-z0-9_]{20,}/);
+  });
+});

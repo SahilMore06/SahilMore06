@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="208" height="66" viewBox="0 0 208 66" role="img" aria-label="AURA — aura-aqi.vercel.app">
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="66" viewBox="0 0 196 66" role="img" aria-label="AURA — aura-aqi.vercel.app">
   <title>AURA — aura-aqi.vercel.app</title>
   <defs>
     <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F8FAFC"/>
+      <stop offset="0%" stop-color="#F9F9F9"/>
+      <stop offset="100%" stop-color="#F4F4F4"/>
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#CBD5E1"/>
-      <stop offset="28%" stop-color="#E2E8F0"/>
-      <stop offset="100%" stop-color="#E2E8F0"/>
+      <stop offset="0%" stop-color="#C6C6C6"/>
+      <stop offset="28%" stop-color="#D5D5D5"/>
+      <stop offset="100%" stop-color="#D5D5D5"/>
     </linearGradient>
     <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
-      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.035"/>
-      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#353535" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#353535" stop-opacity="0"/>
     </radialGradient>
     
   </defs>
@@ -26,10 +26,10 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="206.5" height="64.5" rx="12" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="194.5" height="64.5" rx="11" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
   
   
-  <g transform="translate(14,23) scale(0.7500)"><path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="#0284C7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="41" y="30" font-size="13" font-weight="600" fill="#090D16">AURA</text>
-  <text class="mono" x="41" y="47" font-size="10.2" font-weight="400" fill="#5A6A7E">aura-aqi.vercel.app</text>
+  <g transform="translate(14,23) scale(0.7500)"><path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="#353535" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="41" y="30" font-size="13" font-weight="600" fill="#181818">AURA</text>
+  <text class="mono" x="41" y="47" font-size="10.2" font-weight="400" fill="#484848">aura-aqi.vercel.app</text>
 </svg>

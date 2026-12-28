@@ -13,10 +13,10 @@ const README_PATH = path.join(ROOT, 'README.md');
 const INTER_FONT_DIR = path.join(ROOT, 'node_modules', '@fontsource', 'inter', 'files');
 const MONO_FONT_DIR = path.join(ROOT, 'node_modules', '@fontsource', 'jetbrains-mono', 'files');
 
-// Native GitHub README canvas geometry (1:1 crisp rendering at ~880px container)
-const FULL_W = 880;
-const HALF_W = 432;
-const QUARTER_W = 208;
+// Native Monochrome Orbit geometry aligned to 810px full / 402px half cards
+const FULL_W = 810;
+const HALF_W = 402;
+const QUARTER_W = 196;
 
 const ICON_MAP = new Map();
 for (const val of Object.values(simpleIcons)) {
@@ -280,10 +280,10 @@ function wrapSvg({
   framed = true,
   ambient = false,
 }) {
-  const sheenOpacity = mode === 'dark' ? '0.07' : '0.035';
+  const sheenOpacity = mode === 'dark' ? '0.055' : '0.03';
   const frameMarkup = framed
-    ? `<rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="12" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
-  ${ambient ? `<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="11.5" fill="url(#topSheen)"/>` : ''}`
+    ? `<rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="11" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+  ${ambient ? `<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="10.5" fill="url(#topSheen)"/>` : ''}`
     : '';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">
@@ -357,8 +357,8 @@ async function renderHeader(config, mode, ghData) {
   // Real 12-month contribution velocity bars on right
   const monthly = buildMonthlyTotals(ghData?.contributions?.weeks);
   const maxMonth = Math.max(1, ...monthly.map((m) => m.total));
-  const chartX = 636;
-  const chartW = W - padX - chartX; // 212
+  const chartX = 574;
+  const chartW = W - padX - chartX; // 204
   const chartTop = 44;
   const chartH = 74;
   const barGap = 5;
@@ -388,7 +388,7 @@ async function renderHeader(config, mode, ghData) {
     { value: location, label: websiteHost, mono: false, subMono: true },
   ];
 
-  const colWidths = [196, 178, 148, W - padX * 2 - 196 - 178 - 148];
+  const colWidths = [178, 162, 134, W - padX * 2 - 178 - 162 - 134];
   let curX = padX;
   const kpiMarkup = kpis
     .map((k, idx) => {
@@ -544,7 +544,7 @@ async function renderStack(config, mode) {
       .map((item, rIdx) => {
         const y = startY + rIdx * rowPitch;
         sans500 += item.name;
-        const iconSvg = renderIcon(item.icon, x, y - 12, 15, mode, theme);
+        const iconSvg = renderIcon(item.icon, x, y - 12, 15, mode, theme, theme.textSoft || theme.accent);
         return `${iconSvg}
         <text x="${x + 24}" y="${y}" font-size="13" font-weight="500" fill="${theme.text}">${esc(item.name)}</text>`;
       })
@@ -645,13 +645,13 @@ async function renderStats(config, mode, ghData) {
 }
 
 // ============================================================================
-// 5. LANGUAGES (432 x 292) — Crisp 1:1 Proportional Bar + Ranked Breakdown
+// 5. LANGUAGES (810 x 210) — Full-Width Proportional Bar + 2-Column Breakdown
 // ============================================================================
 async function renderLanguages(config, mode, ghData) {
   const theme = config.themes[mode];
-  const W = HALF_W;
-  const H = 292;
-  const padX = 24;
+  const W = FULL_W;
+  const H = 210;
+  const padX = 28;
 
   const rawLangs = (ghData.languages || []).slice(0, 6);
   const shownPct = rawLangs.reduce((s, l) => s + Number(l.percent || 0), 0);
@@ -664,7 +664,7 @@ async function renderLanguages(config, mode, ghData) {
   }
 
   const barX = padX;
-  const barY = 70;
+  const barY = 66;
   const barW = W - padX * 2;
   const barH = 9;
 
@@ -685,24 +685,30 @@ async function renderLanguages(config, mode, ghData) {
   let mono400 = '';
 
   const maxPct = Math.max(1, ...langs.map((l) => Number(l.percent || 0)));
-  const rowStartY = 114;
-  const rowPitch = 28;
-  const trackX = 152;
-  const trackW = 192;
+  const perCol = Math.ceil(langs.length / 2);
+  const midX = W / 2;
+  const rowStartY = 112;
+  const rowPitch = 30;
 
   const rowsMarkup = langs.map((l, idx) => {
-    const y = rowStartY + idx * rowPitch;
+    const col = idx < perCol ? 0 : 1;
+    const row = col === 0 ? idx : idx - perCol;
+    const x = col === 0 ? padX : midX + 20;
+    const rightX = col === 0 ? midX - 20 : W - padX;
+    const y = rowStartY + row * rowPitch;
     const pctStr = `${Number(l.percent || 0).toFixed(1)}%`;
     const color = theme.langShades[Math.min(idx, theme.langShades.length - 1)];
+    const trackX = x + 114;
+    const trackW = rightX - trackX - 54;
     const fillW = Math.max(4, Math.round((l.percent / maxPct) * trackW));
     sans500 += l.name;
     mono400 += pctStr;
 
-    return `<rect x="${padX}" y="${y - 9}" width="8" height="8" rx="2" fill="${color}"/>
-    <text x="${padX + 16}" y="${y}" font-size="12.5" font-weight="500" fill="${theme.text}">${esc(l.name)}</text>
+    return `<rect x="${x}" y="${y - 9}" width="8" height="8" rx="2" fill="${color}"/>
+    <text x="${x + 16}" y="${y}" font-size="12.5" font-weight="500" fill="${theme.text}">${esc(l.name)}</text>
     <rect x="${trackX}" y="${y - 6}" width="${trackW}" height="4" rx="2" fill="${theme.squares[0]}"/>
     <rect x="${trackX}" y="${y - 6}" width="${fillW}" height="4" rx="2" fill="${color}"/>
-    <text class="mono" x="${W - padX}" y="${y}" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(pctStr)}</text>`;
+    <text class="mono" x="${rightX}" y="${y}" text-anchor="end" font-size="12" font-weight="400" fill="${theme.muted}">${esc(pctStr)}</text>`;
   });
 
   const defs = `<clipPath id="langBarClip"><rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4.5"/></clipPath>`;
@@ -713,6 +719,7 @@ async function renderLanguages(config, mode, ghData) {
     <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" fill="${theme.squares[0]}"/>
     ${barSegments.join('\n    ')}
   </g>
+  <line x1="${midX}" y1="96" x2="${midX}" y2="${H - 22}" stroke="${theme.border}" stroke-width="1"/>
   ${rowsMarkup.join('\n  ')}`;
 
   return wrapSvg({
@@ -724,6 +731,7 @@ async function renderLanguages(config, mode, ghData) {
     defs,
     body,
     title: 'Programming Languages',
+    ambient: true,
   });
 }
 
@@ -733,7 +741,7 @@ async function renderLanguages(config, mode, ghData) {
 async function renderStreak(config, mode, ghData) {
   const theme = config.themes[mode];
   const W = FULL_W;
-  const H = 236;
+  const H = 224;
   const padX = 28;
 
   const weeks = (ghData.contributions?.weeks || []).slice(-53);
@@ -754,8 +762,8 @@ async function renderStreak(config, mode, ghData) {
     return 4;
   };
 
-  const innerW = W - padX * 2; // 824
-  const gap = 3.2;
+  const innerW = W - padX * 2; // 754
+  const gap = 3;
   const cell = Number(((innerW - gap * Math.max(0, weeks.length - 1)) / Math.max(1, weeks.length)).toFixed(2));
   const pitch = cell + gap;
   const gridW = weeks.length * pitch - gap;
@@ -802,7 +810,7 @@ async function renderStreak(config, mode, ghData) {
       ? `Peak streak: ${fmtDateCompact(longest.start)} – ${fmtDateShort(longest.end)}`
       : 'Yearly contribution activity';
 
-  const footerY = 216;
+  const footerY = 206;
   const legendX = W - padX - 134;
   const legendSwatches = theme.squares
     .map(
@@ -814,6 +822,14 @@ async function renderStreak(config, mode, ghData) {
     sans400: `${rightPart1} ${rightPart2} ${rightPart3} | ${rangeText} ${monthNames.join('')} Less More`,
     sans600: 'Contribution History',
   });
+
+  const styleCss = `
+    @keyframes orbitPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .peakCell { animation: orbitPulse 7s ease-in-out infinite; }
+  `;
 
   const body = `
   ${sectionHeader(theme, 'Contribution History', '', W, padX, 34)}
@@ -831,8 +847,10 @@ async function renderStreak(config, mode, ghData) {
     mode,
     theme,
     fontCss,
+    styleCss,
     body,
     title: 'Contribution History',
+    ambient: true,
   });
 }
 
@@ -984,18 +1002,19 @@ export async function renderAchievements(config, mode, ghData) {
 
     const bars = [];
     for (let i = 0; i < 5; i++) {
-      const bx = x + i * 12;
+      const bx = x + i * 11;
       const by = y + 58;
       const lit = i < item.level;
+      const isLead = lit && i === item.level - 1;
       bars.push(
-        `<rect x="${bx}" y="${by}" width="9" height="3" rx="1.5" fill="${lit ? theme.accent : theme.squares[0]}"/>`
+        `<rect${isLead ? ' class="leadTick"' : ''} x="${bx}" y="${by}" width="8" height="3" rx="1.5" fill="${lit ? theme.accent : theme.squares[0]}"/>`
       );
     }
 
     return `<g>
       ${iconSvg}
-      <text x="${x + 22}" y="${y + 13.5}" font-size="13" font-weight="600" fill="${theme.text}">${esc(item.title)}</text>
-      <text x="${x}" y="${y + 37}" font-size="11.5" font-weight="400" fill="${theme.muted}">${esc(item.detail)}</text>
+      <text x="${x + 21}" y="${y + 13.5}" font-size="12.5" font-weight="600" fill="${theme.text}">${esc(item.title)}</text>
+      <text x="${x}" y="${y + 37}" font-size="11.2" font-weight="400" fill="${theme.muted}">${esc(item.detail)}</text>
       ${bars.join('')}
       <rect x="${pillX}" y="${y + 49}" width="${pillW}" height="18" rx="4.5" fill="${theme.accentSoft}" stroke="${theme.accent}" stroke-opacity="0.32" stroke-width="0.85"/>
       <text class="mono" x="${pillX + pillW / 2}" y="${y + 61.5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${theme.accent}">${esc(item.rank)}</text>
@@ -1003,6 +1022,13 @@ export async function renderAchievements(config, mode, ghData) {
   });
 
   const fontCss = await getEmbeddedFontCss({ sans400, sans600, mono600 });
+  const styleCss = `
+    @keyframes tickBreath {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .leadTick { animation: tickBreath 6.5s ease-in-out infinite; }
+  `;
   const body = `
   ${sectionHeader(theme, 'Achievements', rightLabel, W, padX, 34)}
   ${gridLines.join('\n  ')}
@@ -1014,8 +1040,10 @@ export async function renderAchievements(config, mode, ghData) {
     mode,
     theme,
     fontCss,
+    styleCss,
     body,
     title: 'GitHub Achievements and Credentials',
+    ambient: true,
   });
 }
 
@@ -1169,51 +1197,60 @@ async function renderFooter(config, mode) {
 }
 
 // ============================================================================
-// README.md GENERATOR
+// README.md GENERATOR — MONOCHROME ORBIT
 // ============================================================================
-function pictureTag(name, alt, width) {
-  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg"><img alt="${esc(alt)}" src="profile/cards/${name}-dark.svg" width="${width}"></picture>`;
+function pictureTag(name, alt, width, dir = 'profile/cards') {
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="${dir}/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${dir}/${name}-light.svg"><img src="${dir}/${name}-dark.svg" width="${width}" alt="${esc(alt)}"></picture>`;
 }
 
-function buildReadme(config) {
-  const p = config.projects;
-  const l = config.links;
-  const headerCard = pictureTag('header', `${config.fullName} — ${config.role}`, '100%');
-  const linkedHeader = config.website
-    ? `<a href="${esc(config.website)}">${headerCard}</a>`
-    : headerCard;
+export function buildReadme(config) {
+  const portfolioUrl = config.website || 'https://sahilxxportfolio.vercel.app/';
+  const username = config.username || 'SahilMore06';
 
-  return `<div align="center">
+  return `<p align="center">
+<a href="${esc(portfolioUrl)}"><picture><source media="(max-width: 600px)" srcset="profile/orbit/hero-small.jpg"><img src="profile/orbit/hero.jpg" width="100%" alt="Sahil More — AI &amp; Systems Engineer. An astronaut with a winding silver river reflected in the visor. Open portfolio."></picture></a>
+</p>
 
-${linkedHeader}
+<p align="center">
+<a href="https://sahilxxportfolio.vercel.app/">${pictureTag('link-1', 'Portfolio', '149', 'profile/orbit')}</a>
+<a href="https://fluxora.live">${pictureTag('link-2', 'Visit Fluxora', '135', 'profile/orbit')}</a>
+<a href="https://aura-aqi-website.vercel.app">${pictureTag('link-3', 'Open AURA', '116', 'profile/orbit')}</a>
+<a href="mailto:sahiljayendramore126@gmail.com">${pictureTag('link-4', 'Email Sahil More', '112', 'profile/orbit')}</a>
+</p>
 
-${pictureTag('about', `Engineering focus — ${config.fullName}`, '100%')}
+<p align="center">I build offline tools for macOS, forecast air quality and train virtual cars to drive.</p>
 
+### Selected work
+
+<p align="center">
+<a href="https://github.com/SahilMore06/Fluxora">${pictureTag('project-1', 'Fluxora — Offline macOS file conversion with 266 format pairs and a Finder drag wheel.', '402', 'profile/orbit')}</a>
+<a href="https://github.com/SahilMore06/AURA-AQI-WEBSITE">${pictureTag('project-2', 'AURA — Real-time air quality forecasts for 60 cities using machine learning.', '402', 'profile/orbit')}</a><br>
+<a href="https://github.com/SahilMore06/Autonomous-Vehicle-Using-RL"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="profile/orbit/project-3-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="profile/orbit/project-3-dark-still.svg"><source media="(prefers-color-scheme: dark)" srcset="profile/orbit/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/orbit/project-3-light.svg"><img src="profile/orbit/project-3-dark.svg" width="402" alt="Autonomous Vehicle RL — A 2D driving simulation with Q-learning, LiDAR and live telemetry."></picture></a>
+<a href="https://github.com/SahilMore06/realtime-weather-app">${pictureTag('project-4', 'Realtime Weather — A global weather dashboard with saved locations and instant unit switching.', '402', 'profile/orbit')}</a>
+</p>
+
+<p align="center">
+<a href="https://github.com/${esc(username)}?tab=overview"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 650px) and (prefers-color-scheme: light)" srcset="profile/orbit/activity-light-small-still.svg"><source media="(prefers-reduced-motion: reduce) and (max-width: 650px)" srcset="profile/orbit/activity-dark-small-still.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="profile/orbit/activity-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="profile/orbit/activity-dark-still.svg"><source media="(max-width: 650px) and (prefers-color-scheme: light)" srcset="profile/orbit/activity-light-small.svg"><source media="(max-width: 650px)" srcset="profile/orbit/activity-dark-small.svg"><source media="(prefers-color-scheme: light)" srcset="profile/orbit/activity-light.svg"><img src="profile/orbit/activity-dark.svg" width="100%" alt="Sahil More’s GitHub contributions over 365 complete days, including active days, longest streak and busiest day. Open GitHub activity."></picture></a>
+</p>
+
+<details>
+<summary>Technical stack, languages &amp; achievements</summary>
+
+<p align="center">
 ${pictureTag('stack', `${config.fullName}'s technical stack`, '100%')}
+</p>
 
-${pictureTag('stats', 'GitHub activity over the past 12 months', '49%')}
-${pictureTag('languages', 'Programming languages by repository volume', '49%')}
+<p align="center">
+${pictureTag('languages', 'Programming languages by repository volume', '100%')}
+</p>
 
-${pictureTag('streak', 'Yearly contribution history and longest streak', '100%')}
-
+<p align="center">
 ${pictureTag('achievements', 'GitHub achievements and verified credentials', '100%')}
+</p>
 
-${pictureTag('projects-header', 'Selected work', '100%')}
+[Browse repositories](https://github.com/${esc(username)}?tab=repositories)
 
-<a href="${p[0].url}">${pictureTag('project-1', `${p[0].name}: ${p[0].description}`, '49%')}</a>
-<a href="${p[1].url}">${pictureTag('project-2', `${p[1].name}: ${p[1].description}`, '49%')}</a>
-
-<a href="${p[2].url}">${pictureTag('project-3', `${p[2].name}: ${p[2].description}`, '49%')}</a>
-<a href="${p[3].url}">${pictureTag('project-4', `${p[3].name}: ${p[3].description}`, '49%')}</a>
-
-<a href="${l[0].url}">${pictureTag('link-1', `${l[0].label} (${l[0].handle})`, '24%')}</a>
-<a href="${l[1].url}">${pictureTag('link-2', `${l[1].label} (${l[1].handle})`, '24%')}</a>
-<a href="${l[2].url}">${pictureTag('link-3', `${l[2].label} (${l[2].handle})`, '24%')}</a>
-<a href="${l[3].url}">${pictureTag('link-4', `${l[3].label} (${l[3].handle})`, '24%')}</a>
-
-${pictureTag('footer', `${config.fullName} — ${config.role}`, '100%')}
-
-</div>
+</details>
 `;
 }
 
@@ -1265,7 +1302,7 @@ async function main() {
 
   await fs.writeFile(README_PATH, buildReadme(config), 'utf8');
   console.log(
-    `Rendered ${writes.length} native-880 executive SVG cards (${ghData.isSample ? 'sample data' : 'live GitHub data'}) and updated README.md.`
+    `Rendered ${writes.length} Monochrome Orbit SVG cards (${ghData.isSample ? 'sample data' : 'live GitHub data'}) and updated README.md.`
   );
 }
 

@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="292" viewBox="0 0 432 292" role="img" aria-label="GitHub Activity">
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="292" viewBox="0 0 402 292" role="img" aria-label="GitHub Activity">
   <title>GitHub Activity</title>
   <defs>
     <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F8FAFC"/>
+      <stop offset="0%" stop-color="#F9F9F9"/>
+      <stop offset="100%" stop-color="#F4F4F4"/>
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#CBD5E1"/>
-      <stop offset="28%" stop-color="#E2E8F0"/>
-      <stop offset="100%" stop-color="#E2E8F0"/>
+      <stop offset="0%" stop-color="#C6C6C6"/>
+      <stop offset="28%" stop-color="#D5D5D5"/>
+      <stop offset="100%" stop-color="#D5D5D5"/>
     </linearGradient>
     <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
-      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.035"/>
-      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#353535" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#353535" stop-opacity="0"/>
     </radialGradient>
     
   </defs>
@@ -27,41 +27,41 @@
       * { animation: none !important; }
     }
   </style>
-  <rect x="0.75" y="0.75" width="430.5" height="290.5" rx="12" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="400.5" height="290.5" rx="11" fill="url(#cardBg)" stroke="url(#cardBorder)" stroke-width="1"/>
   
   
-  <text x="24" y="34" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="#090D16">GitHub Activity</text>
-  <text x="408" y="34" text-anchor="end" font-size="12" font-weight="400" fill="#5A6A7E">Past 12 months</text>
-  <line x1="24" y1="50" x2="408" y2="50" stroke="#E2E8F0" stroke-width="1"/>
-  <line x1="216" y1="64" x2="216" y2="274" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="24" y="34" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="#181818">GitHub Activity</text>
+  <text x="378" y="34" text-anchor="end" font-size="12" font-weight="400" fill="#484848">Past 12 months</text>
+  <line x1="24" y1="50" x2="378" y2="50" stroke="#D5D5D5" stroke-width="1"/>
+  <line x1="201" y1="64" x2="201" y2="274" stroke="#D5D5D5" stroke-width="1"/>
   
-    <text x="24" y="80" font-size="11.5" font-weight="400" fill="#5A6A7E">Commits</text>
-    <text class="mono" x="24" y="108" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#090D16">3,451</text>
-    <rect x="24" y="119" width="176" height="3" rx="1.5" fill="#EEF2F6"/>
-    <rect x="24" y="119" width="174" height="3" rx="1.5" fill="#0284C7"/>
+    <text x="24" y="80" font-size="11.5" font-weight="400" fill="#484848">Commits</text>
+    <text class="mono" x="24" y="108" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#181818">3,451</text>
+    <rect x="24" y="119" width="161" height="3" rx="1.5" fill="#EAEAEA"/>
+    <rect x="24" y="119" width="159" height="3" rx="1.5" fill="#353535"/>
   
-    <text x="232" y="80" font-size="11.5" font-weight="400" fill="#5A6A7E">Contributions</text>
-    <text class="mono" x="232" y="108" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#090D16">3,467</text>
-    <rect x="232" y="119" width="176" height="3" rx="1.5" fill="#EEF2F6"/>
-    <rect x="232" y="119" width="174" height="3" rx="1.5" fill="#0284C7"/>
-  <line x1="24" y1="133" x2="200" y2="133" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="24" y="152" font-size="11.5" font-weight="400" fill="#5A6A7E">Active days</text>
-    <text class="mono" x="24" y="180" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#090D16">219</text>
-    <rect x="24" y="191" width="176" height="3" rx="1.5" fill="#EEF2F6"/>
-    <rect x="24" y="191" width="106" height="3" rx="1.5" fill="#0284C7"/>
-  <line x1="232" y1="133" x2="408" y2="133" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="232" y="152" font-size="11.5" font-weight="400" fill="#5A6A7E">Repositories</text>
-    <text class="mono" x="232" y="180" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#090D16">7</text>
-    <rect x="232" y="191" width="176" height="3" rx="1.5" fill="#EEF2F6"/>
-    <rect x="232" y="191" width="62" height="3" rx="1.5" fill="#0284C7"/>
-  <line x1="24" y1="205" x2="200" y2="205" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="24" y="224" font-size="11.5" font-weight="400" fill="#5A6A7E">Pull requests</text>
-    <text class="mono" x="24" y="252" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#090D16">7</text>
-    <rect x="24" y="263" width="176" height="3" rx="1.5" fill="#EEF2F6"/>
-    <rect x="24" y="263" width="62" height="3" rx="1.5" fill="#0284C7"/>
-  <line x1="232" y1="205" x2="408" y2="205" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="232" y="224" font-size="11.5" font-weight="400" fill="#5A6A7E">Stars earned</text>
-    <text class="mono" x="232" y="252" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#090D16">1</text>
-    <rect x="232" y="263" width="176" height="3" rx="1.5" fill="#EEF2F6"/>
-    <rect x="232" y="263" width="14" height="3" rx="1.5" fill="#0284C7"/>
+    <text x="217" y="80" font-size="11.5" font-weight="400" fill="#484848">Contributions</text>
+    <text class="mono" x="217" y="108" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#181818">3,467</text>
+    <rect x="217" y="119" width="161" height="3" rx="1.5" fill="#EAEAEA"/>
+    <rect x="217" y="119" width="159" height="3" rx="1.5" fill="#353535"/>
+  <line x1="24" y1="133" x2="185" y2="133" stroke="#D5D5D5" stroke-width="1"/>
+    <text x="24" y="152" font-size="11.5" font-weight="400" fill="#484848">Active days</text>
+    <text class="mono" x="24" y="180" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#181818">219</text>
+    <rect x="24" y="191" width="161" height="3" rx="1.5" fill="#EAEAEA"/>
+    <rect x="24" y="191" width="97" height="3" rx="1.5" fill="#353535"/>
+  <line x1="217" y1="133" x2="378" y2="133" stroke="#D5D5D5" stroke-width="1"/>
+    <text x="217" y="152" font-size="11.5" font-weight="400" fill="#484848">Repositories</text>
+    <text class="mono" x="217" y="180" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#181818">7</text>
+    <rect x="217" y="191" width="161" height="3" rx="1.5" fill="#EAEAEA"/>
+    <rect x="217" y="191" width="56" height="3" rx="1.5" fill="#353535"/>
+  <line x1="24" y1="205" x2="185" y2="205" stroke="#D5D5D5" stroke-width="1"/>
+    <text x="24" y="224" font-size="11.5" font-weight="400" fill="#484848">Pull requests</text>
+    <text class="mono" x="24" y="252" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#181818">7</text>
+    <rect x="24" y="263" width="161" height="3" rx="1.5" fill="#EAEAEA"/>
+    <rect x="24" y="263" width="56" height="3" rx="1.5" fill="#353535"/>
+  <line x1="217" y1="205" x2="378" y2="205" stroke="#D5D5D5" stroke-width="1"/>
+    <text x="217" y="224" font-size="11.5" font-weight="400" fill="#484848">Stars earned</text>
+    <text class="mono" x="217" y="252" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#181818">1</text>
+    <rect x="217" y="263" width="161" height="3" rx="1.5" fill="#EAEAEA"/>
+    <rect x="217" y="263" width="13" height="3" rx="1.5" fill="#353535"/>
 </svg>

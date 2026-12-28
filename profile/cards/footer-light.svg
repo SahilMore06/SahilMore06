@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="44" viewBox="0 0 880 44" role="img" aria-label="Sahil More — AI &amp; Systems Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="810" height="44" viewBox="0 0 810 44" role="img" aria-label="Sahil More — AI &amp; Systems Engineer">
   <title>Sahil More — AI &amp; Systems Engineer</title>
   <defs>
     <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F8FAFC"/>
+      <stop offset="0%" stop-color="#F9F9F9"/>
+      <stop offset="100%" stop-color="#F4F4F4"/>
     </linearGradient>
     <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#CBD5E1"/>
-      <stop offset="28%" stop-color="#E2E8F0"/>
-      <stop offset="100%" stop-color="#E2E8F0"/>
+      <stop offset="0%" stop-color="#C6C6C6"/>
+      <stop offset="28%" stop-color="#D5D5D5"/>
+      <stop offset="100%" stop-color="#D5D5D5"/>
     </linearGradient>
     <radialGradient id="topSheen" cx="84%" cy="0%" r="68%">
-      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.035"/>
-      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#353535" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#353535" stop-opacity="0"/>
     </radialGradient>
     
   </defs>
@@ -29,9 +29,9 @@
   </style>
   
   
-  <line x1="4" y1="4" x2="876" y2="4" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="4" y="28" font-size="12.5" font-weight="600" fill="#090D16">Sahil More</text>
-  <line x1="98" y1="17" x2="98" y2="30" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="110" y="28" font-size="12" font-weight="400" fill="#5A6A7E">AI &amp; Systems Engineer</text>
-  <text class="mono" x="876" y="28" text-anchor="end" font-size="11" font-weight="400" fill="#5A6A7E">Updated daily via GitHub Actions</text>
+  <line x1="4" y1="4" x2="806" y2="4" stroke="#D5D5D5" stroke-width="1"/>
+  <text x="4" y="28" font-size="12.5" font-weight="600" fill="#181818">Sahil More</text>
+  <line x1="98" y1="17" x2="98" y2="30" stroke="#C6C6C6" stroke-width="1"/>
+  <text x="110" y="28" font-size="12" font-weight="400" fill="#484848">AI &amp; Systems Engineer</text>
+  <text class="mono" x="806" y="28" text-anchor="end" font-size="11" font-weight="400" fill="#484848">Updated daily via GitHub Actions</text>
 </svg>
