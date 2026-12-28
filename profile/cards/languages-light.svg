@@ -2,23 +2,12 @@
   <title>Programming Languages</title>
   <defs>
     <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#EEF1F6" stop-opacity="0.82"/>
-      <stop offset="50%" stop-color="#E3E7EE" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#D8DEE7" stop-opacity="0.78"/>
-    </linearGradient>
-    <linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
-      <stop offset="35%" stop-color="#B0B9C6" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#8F99A8" stop-opacity="0.45"/>
-    </linearGradient>
-    <linearGradient id="cardSheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.85"/>
-      <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0.76"/>
+      <stop offset="55%" stop-color="#E9EDF2" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#E1E5EC" stop-opacity="0.74"/>
     </linearGradient>
     <filter id="glassBlur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="24"/>
+      <feGaussianBlur stdDeviation="26"/>
     </filter>
     <clipPath id="cardClip">
       <rect x="0.75" y="0.75" width="808.5" height="208.5" rx="11"/>
@@ -38,52 +27,51 @@
     }
   </style>
   <rect x="0.75" y="0.75" width="808.5" height="208.5" rx="11" fill="url(#cardBg)"/>
-  <g clip-path="url(#cardClip)" filter="url(#glassBlur)"><ellipse cx="145.8" cy="16.8" rx="210.6" ry="100.8" fill="#FFFFFF" fill-opacity="0.72"/>
-      <ellipse cx="680.4" cy="193.2" rx="194.4" ry="92.4" fill="#B7C0CE" fill-opacity="0.24"/></g>
-  <line x1="16" y1="1.8" x2="794" y2="1.8" stroke="url(#cardSheen)" stroke-width="1"/>
-  <rect x="0.75" y="0.75" width="808.5" height="208.5" rx="11" fill="none" stroke="url(#cardBorder)" stroke-width="1.1"/>
+  <g clip-path="url(#cardClip)" filter="url(#glassBlur)"><ellipse cx="162.0" cy="29.4" rx="226.8" ry="100.8" fill="#FFFFFF" fill-opacity="0.55"/>
+      <ellipse cx="664.2" cy="184.8" rx="210.6" ry="92.4" fill="#AEB6C4" fill-opacity="0.16"/></g>
+  <rect x="0.75" y="0.75" width="808.5" height="208.5" rx="11" fill="none" stroke="#D5D5D5" stroke-width="1"/>
   
-  <text x="28" y="34" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="#14181F">Languages</text>
-  <text x="782" y="34" text-anchor="end" font-size="12" font-weight="400" fill="#4F5868">17 total</text>
-  <line x1="28" y1="50" x2="782" y2="50" stroke="#C5CCD7" stroke-width="1"/>
+  <text x="28" y="34" font-size="15.5" font-weight="600" letter-spacing="-0.015em" fill="#181818">Languages</text>
+  <text x="782" y="34" text-anchor="end" font-size="12" font-weight="400" fill="#484848">17 total</text>
+  <line x1="28" y1="50" x2="782" y2="50" stroke="#D5D5D5" stroke-width="1"/>
   <g clip-path="url(#langBarClip)">
-    <rect x="28" y="66" width="754" height="9" fill="#D8DEE8"/>
-    <rect x="28.0" y="66" width="247.3" height="9" fill="#181C24"/>
-    <rect x="276.8" y="66" width="165.9" height="9" fill="#3B4352"/>
-    <rect x="444.2" y="66" width="163.1" height="9" fill="#60697A"/>
-    <rect x="608.7" y="66" width="110.6" height="9" fill="#858F9F"/>
-    <rect x="720.9" y="66" width="17.4" height="9" fill="#A6B0BF"/>
-    <rect x="739.8" y="66" width="40.7" height="9" fill="#C4CCD8"/>
+    <rect x="28" y="66" width="754" height="9" fill="#EAEAEA"/>
+    <rect x="28.0" y="66" width="247.3" height="9" fill="#181818"/>
+    <rect x="276.8" y="66" width="165.9" height="9" fill="#3B3B3B"/>
+    <rect x="444.2" y="66" width="163.1" height="9" fill="#616161"/>
+    <rect x="608.7" y="66" width="110.6" height="9" fill="#858585"/>
+    <rect x="720.9" y="66" width="17.4" height="9" fill="#A8A8A8"/>
+    <rect x="739.8" y="66" width="40.7" height="9" fill="#C8C8C8"/>
   </g>
-  <line x1="405" y1="96" x2="405" y2="188" stroke="#C5CCD7" stroke-width="1"/>
-  <rect x="28" y="103" width="8" height="8" rx="2" fill="#181C24"/>
-    <text x="44" y="112" font-size="12.5" font-weight="500" fill="#14181F">Python</text>
-    <rect x="142" y="106" width="189" height="4" rx="2" fill="#D8DEE8"/>
-    <rect x="142" y="106" width="189" height="4" rx="2" fill="#181C24"/>
-    <text class="mono" x="385" y="112" text-anchor="end" font-size="12" font-weight="400" fill="#4F5868">33.0%</text>
-  <rect x="28" y="133" width="8" height="8" rx="2" fill="#3B4352"/>
-    <text x="44" y="142" font-size="12.5" font-weight="500" fill="#14181F">JavaScript</text>
-    <rect x="142" y="136" width="189" height="4" rx="2" fill="#D8DEE8"/>
-    <rect x="142" y="136" width="127" height="4" rx="2" fill="#3B4352"/>
-    <text class="mono" x="385" y="142" text-anchor="end" font-size="12" font-weight="400" fill="#4F5868">22.2%</text>
-  <rect x="28" y="163" width="8" height="8" rx="2" fill="#60697A"/>
-    <text x="44" y="172" font-size="12.5" font-weight="500" fill="#14181F">TypeScript</text>
-    <rect x="142" y="166" width="189" height="4" rx="2" fill="#D8DEE8"/>
-    <rect x="142" y="166" width="125" height="4" rx="2" fill="#60697A"/>
-    <text class="mono" x="385" y="172" text-anchor="end" font-size="12" font-weight="400" fill="#4F5868">21.8%</text>
-  <rect x="425" y="103" width="8" height="8" rx="2" fill="#858F9F"/>
-    <text x="441" y="112" font-size="12.5" font-weight="500" fill="#14181F">Dart</text>
-    <rect x="539" y="106" width="189" height="4" rx="2" fill="#D8DEE8"/>
-    <rect x="539" y="106" width="85" height="4" rx="2" fill="#858F9F"/>
-    <text class="mono" x="782" y="112" text-anchor="end" font-size="12" font-weight="400" fill="#4F5868">14.9%</text>
-  <rect x="425" y="133" width="8" height="8" rx="2" fill="#A6B0BF"/>
-    <text x="441" y="142" font-size="12.5" font-weight="500" fill="#14181F">Shell</text>
-    <rect x="539" y="136" width="189" height="4" rx="2" fill="#D8DEE8"/>
-    <rect x="539" y="136" width="14" height="4" rx="2" fill="#A6B0BF"/>
-    <text class="mono" x="782" y="142" text-anchor="end" font-size="12" font-weight="400" fill="#4F5868">2.5%</text>
-  <rect x="425" y="163" width="8" height="8" rx="2" fill="#C4CCD8"/>
-    <text x="441" y="172" font-size="12.5" font-weight="500" fill="#14181F">Other</text>
-    <rect x="539" y="166" width="189" height="4" rx="2" fill="#D8DEE8"/>
-    <rect x="539" y="166" width="32" height="4" rx="2" fill="#C4CCD8"/>
-    <text class="mono" x="782" y="172" text-anchor="end" font-size="12" font-weight="400" fill="#4F5868">5.6%</text>
+  <line x1="405" y1="96" x2="405" y2="188" stroke="#D5D5D5" stroke-width="1"/>
+  <rect x="28" y="103" width="8" height="8" rx="2" fill="#181818"/>
+    <text x="44" y="112" font-size="12.5" font-weight="500" fill="#181818">Python</text>
+    <rect x="142" y="106" width="189" height="4" rx="2" fill="#EAEAEA"/>
+    <rect x="142" y="106" width="189" height="4" rx="2" fill="#181818"/>
+    <text class="mono" x="385" y="112" text-anchor="end" font-size="12" font-weight="400" fill="#484848">33.0%</text>
+  <rect x="28" y="133" width="8" height="8" rx="2" fill="#3B3B3B"/>
+    <text x="44" y="142" font-size="12.5" font-weight="500" fill="#181818">JavaScript</text>
+    <rect x="142" y="136" width="189" height="4" rx="2" fill="#EAEAEA"/>
+    <rect x="142" y="136" width="127" height="4" rx="2" fill="#3B3B3B"/>
+    <text class="mono" x="385" y="142" text-anchor="end" font-size="12" font-weight="400" fill="#484848">22.2%</text>
+  <rect x="28" y="163" width="8" height="8" rx="2" fill="#616161"/>
+    <text x="44" y="172" font-size="12.5" font-weight="500" fill="#181818">TypeScript</text>
+    <rect x="142" y="166" width="189" height="4" rx="2" fill="#EAEAEA"/>
+    <rect x="142" y="166" width="125" height="4" rx="2" fill="#616161"/>
+    <text class="mono" x="385" y="172" text-anchor="end" font-size="12" font-weight="400" fill="#484848">21.8%</text>
+  <rect x="425" y="103" width="8" height="8" rx="2" fill="#858585"/>
+    <text x="441" y="112" font-size="12.5" font-weight="500" fill="#181818">Dart</text>
+    <rect x="539" y="106" width="189" height="4" rx="2" fill="#EAEAEA"/>
+    <rect x="539" y="106" width="85" height="4" rx="2" fill="#858585"/>
+    <text class="mono" x="782" y="112" text-anchor="end" font-size="12" font-weight="400" fill="#484848">14.9%</text>
+  <rect x="425" y="133" width="8" height="8" rx="2" fill="#A8A8A8"/>
+    <text x="441" y="142" font-size="12.5" font-weight="500" fill="#181818">Shell</text>
+    <rect x="539" y="136" width="189" height="4" rx="2" fill="#EAEAEA"/>
+    <rect x="539" y="136" width="14" height="4" rx="2" fill="#A8A8A8"/>
+    <text class="mono" x="782" y="142" text-anchor="end" font-size="12" font-weight="400" fill="#484848">2.5%</text>
+  <rect x="425" y="163" width="8" height="8" rx="2" fill="#C8C8C8"/>
+    <text x="441" y="172" font-size="12.5" font-weight="500" fill="#181818">Other</text>
+    <rect x="539" y="166" width="189" height="4" rx="2" fill="#EAEAEA"/>
+    <rect x="539" y="166" width="32" height="4" rx="2" fill="#C8C8C8"/>
+    <text class="mono" x="782" y="172" text-anchor="end" font-size="12" font-weight="400" fill="#484848">5.6%</text>
 </svg>

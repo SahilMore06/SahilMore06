@@ -283,55 +283,33 @@ function wrapSvg({
   const isLight = mode === 'light';
   const glassFill = isLight
     ? `<linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#EEF1F6" stop-opacity="0.82"/>
-      <stop offset="50%" stop-color="#E3E7EE" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#D8DEE7" stop-opacity="0.78"/>
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0.76"/>
+      <stop offset="55%" stop-color="#E9EDF2" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#E1E5EC" stop-opacity="0.74"/>
     </linearGradient>`
     : `<linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3A404B" stop-opacity="0.54"/>
-      <stop offset="48%" stop-color="#22262E" stop-opacity="0.60"/>
-      <stop offset="100%" stop-color="#171A20" stop-opacity="0.70"/>
-    </linearGradient>`;
-  const glassRim = isLight
-    ? `<linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
-      <stop offset="35%" stop-color="#B0B9C6" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#8F99A8" stop-opacity="0.45"/>
-    </linearGradient>`
-    : `<linearGradient id="cardBorder" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
-      <stop offset="32%" stop-color="#B8C0CC" stop-opacity="0.16"/>
-      <stop offset="76%" stop-color="#8B94A3" stop-opacity="0.11"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.22"/>
-    </linearGradient>`;
-  const glassSheen = `<linearGradient id="cardSheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="${isLight ? '0.85' : '0.26'}"/>
-      <stop offset="80%" stop-color="#FFFFFF" stop-opacity="${isLight ? '0.55' : '0.14'}"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#2A2E35" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#1B1E24" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#14161B" stop-opacity="0.62"/>
     </linearGradient>`;
   const glassOrbs = isLight
-    ? `<ellipse cx="${(width * 0.18).toFixed(1)}" cy="${(height * 0.08).toFixed(1)}" rx="${(width * 0.26).toFixed(1)}" ry="${(height * 0.48).toFixed(1)}" fill="#FFFFFF" fill-opacity="0.72"/>
-      <ellipse cx="${(width * 0.84).toFixed(1)}" cy="${(height * 0.92).toFixed(1)}" rx="${(width * 0.24).toFixed(1)}" ry="${(height * 0.44).toFixed(1)}" fill="#B7C0CE" fill-opacity="0.24"/>`
-    : `<ellipse cx="${(width * 0.18).toFixed(1)}" cy="${(height * 0.08).toFixed(1)}" rx="${(width * 0.26).toFixed(1)}" ry="${(height * 0.48).toFixed(1)}" fill="#FFFFFF" fill-opacity="0.12"/>
-      <ellipse cx="${(width * 0.84).toFixed(1)}" cy="${(height * 0.92).toFixed(1)}" rx="${(width * 0.24).toFixed(1)}" ry="${(height * 0.44).toFixed(1)}" fill="#C4CDD9" fill-opacity="0.09"/>
-      <ellipse cx="${(width * 0.54).toFixed(1)}" cy="${(height * 0.24).toFixed(1)}" rx="${(width * 0.28).toFixed(1)}" ry="${(height * 0.26).toFixed(1)}" fill="#9BA4B3" fill-opacity="0.05"/>`;
+    ? `<ellipse cx="${(width * 0.20).toFixed(1)}" cy="${(height * 0.14).toFixed(1)}" rx="${(width * 0.28).toFixed(1)}" ry="${(height * 0.48).toFixed(1)}" fill="#FFFFFF" fill-opacity="0.55"/>
+      <ellipse cx="${(width * 0.82).toFixed(1)}" cy="${(height * 0.88).toFixed(1)}" rx="${(width * 0.26).toFixed(1)}" ry="${(height * 0.44).toFixed(1)}" fill="#AEB6C4" fill-opacity="0.16"/>`
+    : `<ellipse cx="${(width * 0.20).toFixed(1)}" cy="${(height * 0.14).toFixed(1)}" rx="${(width * 0.28).toFixed(1)}" ry="${(height * 0.48).toFixed(1)}" fill="#C8D0DC" fill-opacity="0.065"/>
+      <ellipse cx="${(width * 0.82).toFixed(1)}" cy="${(height * 0.88).toFixed(1)}" rx="${(width * 0.26).toFixed(1)}" ry="${(height * 0.44).toFixed(1)}" fill="#8E96A4" fill-opacity="0.05"/>`;
 
   const frameMarkup = framed
     ? `<rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="11" fill="url(#cardBg)"/>
   <g clip-path="url(#cardClip)" filter="url(#glassBlur)">${glassOrbs}</g>
-  <line x1="16" y1="1.8" x2="${width - 16}" y2="1.8" stroke="url(#cardSheen)" stroke-width="1"/>
-  <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="11" fill="none" stroke="url(#cardBorder)" stroke-width="1.1"/>`
+  <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="11" fill="none" stroke="${theme.border}" stroke-width="1"/>`
     : '';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">
   <title>${esc(title)}</title>
   <defs>
     ${glassFill}
-    ${glassRim}
-    ${glassSheen}
     <filter id="glassBlur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="24"/>
+      <feGaussianBlur stdDeviation="26"/>
     </filter>
     <clipPath id="cardClip">
       <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="11"/>
