@@ -1215,6 +1215,10 @@ function pictureTag(name, alt, width, dir = 'profile/cards') {
   return `<picture><source media="(prefers-color-scheme: dark)" srcset="${dir}/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${dir}/${name}-light.svg"><img src="${dir}/${name}-dark.svg" width="${width}" alt="${esc(alt)}"></picture>`;
 }
 
+function motionPictureTag(name, alt, width, dir = 'profile/orbit') {
+  return `<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="${dir}/${name}-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="${dir}/${name}-dark-still.svg"><source media="(prefers-color-scheme: dark)" srcset="${dir}/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${dir}/${name}-light.svg"><img src="${dir}/${name}-dark.svg" width="${width}" alt="${esc(alt)}"></picture>`;
+}
+
 export function buildReadme(config) {
   const portfolioUrl = config.website || 'https://sahilxxportfolio.vercel.app/';
   const username = config.username || 'SahilMore06';
@@ -1235,10 +1239,10 @@ export function buildReadme(config) {
 ### Selected work
 
 <p align="center">
-<a href="https://github.com/SahilMore06/Fluxora">${pictureTag('project-1', 'Fluxora — Offline macOS file conversion with 266 format pairs and a Finder drag wheel.', '402', 'profile/orbit')}</a>
-<a href="https://github.com/SahilMore06/AURA-AQI-WEBSITE">${pictureTag('project-2', 'AURA — Real-time air quality forecasts for 60 cities using machine learning.', '402', 'profile/orbit')}</a><br>
-<a href="https://github.com/SahilMore06/Autonomous-Vehicle-Using-RL"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="profile/orbit/project-3-light-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="profile/orbit/project-3-dark-still.svg"><source media="(prefers-color-scheme: dark)" srcset="profile/orbit/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/orbit/project-3-light.svg"><img src="profile/orbit/project-3-dark.svg" width="402" alt="Autonomous Vehicle RL — A 2D driving simulation with Q-learning, LiDAR and live telemetry."></picture></a>
-<a href="https://github.com/SahilMore06/realtime-weather-app">${pictureTag('project-4', 'Realtime Weather — A global weather dashboard with saved locations and instant unit switching.', '402', 'profile/orbit')}</a>
+<a href="https://github.com/SahilMore06/Fluxora">${motionPictureTag('project-1', 'Fluxora — Offline macOS file conversion with 266 format pairs and a Finder drag wheel.', '402')}</a>
+<a href="https://github.com/SahilMore06/AURA-AQI-WEBSITE">${motionPictureTag('project-2', 'AURA — Real-time air quality forecasts for 60 cities using machine learning.', '402')}</a><br>
+<a href="https://github.com/SahilMore06/Autonomous-Vehicle-Using-RL">${motionPictureTag('project-3', 'Autonomous Vehicle RL — A 2D driving simulation with Q-learning, LiDAR and live telemetry.', '402')}</a>
+<a href="https://github.com/SahilMore06/realtime-weather-app">${motionPictureTag('project-4', 'Realtime Weather — A global weather dashboard with saved locations and instant unit switching.', '402')}</a>
 </p>
 
 <p align="center">

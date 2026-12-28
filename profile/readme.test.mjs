@@ -64,12 +64,18 @@ describe('Monochrome Orbit + Activity README QA', async () => {
       assert.match(svg, /prefers-reduced-motion:reduce/, `${f} missing reduced-motion style`);
     }
 
+    for (const n of [1, 2, 3, 4]) {
+      for (const mode of ['dark', 'light']) {
+        const anim = await fs.readFile(path.join(ROOT, `profile/orbit/project-${n}-${mode}.svg`), 'utf8');
+        const still = await fs.readFile(path.join(ROOT, `profile/orbit/project-${n}-${mode}-still.svg`), 'utf8');
+        assert.match(anim, /<animate(?:Transform|Motion)?\b/, `project-${n}-${mode}.svg missing animation`);
+        assert.match(anim, /prefers-reduced-motion:reduce/, `project-${n}-${mode}.svg missing reduced-motion style`);
+        assert.doesNotMatch(still, /<animate(?:Transform|Motion)?\b/, `project-${n}-${mode}-still.svg must be static`);
+        assert.ok(readme.includes(`profile/orbit/project-${n}-${mode}-still.svg`), `README missing still fallback for project-${n}-${mode}`);
+      }
+    }
     const lidarAnimated = await fs.readFile(path.join(ROOT, 'profile/orbit/project-3-dark.svg'), 'utf8');
-    const lidarStill = await fs.readFile(path.join(ROOT, 'profile/orbit/project-3-dark-still.svg'), 'utf8');
     assert.match(lidarAnimated, /<animateTransform[^>]*type="rotate"/);
-    assert.doesNotMatch(lidarStill, /<animateTransform/);
-    assert.ok(readme.includes('profile/orbit/project-3-dark-still.svg'));
-    assert.ok(readme.includes('profile/orbit/project-3-light-still.svg'));
   });
 
   it('preserves exact hero, links, intro, projects, contribution link, and non-duplicate details', () => {
