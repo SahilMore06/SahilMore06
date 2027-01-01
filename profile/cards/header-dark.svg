@@ -45,18 +45,18 @@
   <text x="32" y="98" font-size="17" font-weight="500" letter-spacing="-0.015em" fill="#D9D9D9">AI &amp; Systems Engineer</text>
   <text x="32" y="128" font-size="13.5" font-weight="400" fill="#D9D9D9">I build offline tools for macOS, forecast air quality and train virtual cars to drive.</text>
 
-  <rect x="574.0" y="62" width="12.4" height="56" rx="2.5" fill="#A8A8A8"/>
-  <rect x="591.4" y="64" width="12.4" height="54" rx="2.5" fill="#A8A8A8"/>
-  <rect x="608.8" y="44" width="12.4" height="74" rx="2.5" fill="#A8A8A8"/>
-  <rect x="626.2" y="44" width="12.4" height="74" rx="2.5" fill="#D9D9D9"/>
-  <rect x="643.6" y="82" width="12.4" height="36" rx="2.5" fill="#6B6B6B"/>
-  <rect x="661.0" y="93" width="12.4" height="25" rx="2.5" fill="#383838"/>
-  <rect x="678.4" y="89" width="12.4" height="29" rx="2.5" fill="#383838"/>
-  <rect x="695.8" y="84" width="12.4" height="34" rx="2.5" fill="#6B6B6B"/>
-  <rect x="713.2" y="86" width="12.4" height="32" rx="2.5" fill="#6B6B6B"/>
-  <rect x="730.6" y="79" width="12.4" height="39" rx="2.5" fill="#6B6B6B"/>
-  <rect x="748.0" y="64" width="12.4" height="54" rx="2.5" fill="#A8A8A8"/>
-  <rect x="765.4" y="57" width="12.4" height="61" rx="2.5" fill="#A8A8A8"/>
+  <rect x="574.0" y="64" width="12.4" height="54" rx="2.5" fill="#A8A8A8"/>
+  <rect x="591.4" y="44" width="12.4" height="74" rx="2.5" fill="#A8A8A8"/>
+  <rect x="608.8" y="44" width="12.4" height="74" rx="2.5" fill="#D9D9D9"/>
+  <rect x="626.2" y="82" width="12.4" height="36" rx="2.5" fill="#6B6B6B"/>
+  <rect x="643.6" y="93" width="12.4" height="25" rx="2.5" fill="#383838"/>
+  <rect x="661.0" y="89" width="12.4" height="29" rx="2.5" fill="#383838"/>
+  <rect x="678.4" y="84" width="12.4" height="34" rx="2.5" fill="#6B6B6B"/>
+  <rect x="695.8" y="86" width="12.4" height="32" rx="2.5" fill="#6B6B6B"/>
+  <rect x="713.2" y="79" width="12.4" height="39" rx="2.5" fill="#6B6B6B"/>
+  <rect x="730.6" y="64" width="12.4" height="54" rx="2.5" fill="#A8A8A8"/>
+  <rect x="748.0" y="57" width="12.4" height="61" rx="2.5" fill="#A8A8A8"/>
+  <rect x="765.4" y="112" width="12.4" height="6" rx="2.5" fill="#383838"/>
   <line x1="574" y1="122" x2="778" y2="122" stroke="#292929" stroke-width="1"/>
   <text x="778" y="137" text-anchor="end" font-size="10.5" font-weight="400" fill="#B8B8B8">12-month output</text>
 

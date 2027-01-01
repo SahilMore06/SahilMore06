@@ -419,6 +419,7 @@
   <rect x="770.7" y="110.6" width="11.28" height="11.28" rx="2.2" fill="#181818"/>
   <rect x="770.7" y="124.8" width="11.28" height="11.28" rx="2.2" fill="#181818"/>
   <rect x="770.7" y="139.1" width="11.28" height="11.28" rx="2.2" fill="#C4C4C4"/>
+  <rect x="770.7" y="153.4" width="11.28" height="11.28" rx="2.2" fill="#EAEAEA"/>
   <text x="28" y="206" font-size="11.5" font-weight="400" fill="#484848">Peak streak: Dec 31 – May 3, 2026</text>
   <text x="648" y="206" font-size="10.5" font-weight="400" fill="#484848">Less</text>
   <rect x="680" y="197" width="10" height="10" rx="2" fill="#EAEAEA"/><rect x="694" y="197" width="10" height="10" rx="2" fill="#C4C4C4"/><rect x="708" y="197" width="10" height="10" rx="2" fill="#8E8E8E"/><rect x="722" y="197" width="10" height="10" rx="2" fill="#525252"/><rect x="736" y="197" width="10" height="10" rx="2" fill="#181818"/>
